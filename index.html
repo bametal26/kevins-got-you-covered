@@ -484,6 +484,15 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .kvid-box{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#ffd84d 0,#ffb347 30%,#8f1d17 75%);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .kvid-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px}
 .kvid-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.kv-rays{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);animation:kv-spin 24s linear infinite;pointer-events:none}
+.kvid-poster{animation:kv-bob 3.2s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.kv-spark{position:absolute;width:22px;height:22px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:kv-tw 2.4s ease-in-out infinite;pointer-events:none;z-index:2}
+.kv-spark.k1{left:56%;top:26%}.kv-spark.k2{left:36%;top:16%;animation-delay:.8s;width:16px;height:16px}.kv-spark.k3{left:63%;top:58%;animation-delay:1.6s;width:14px;height:14px;background:#ffd84d}
+.kvid-v:not([hidden])~.kv-spark,.kvid-box:has(.kvid-v:not([hidden])) .kv-rays,.kvid-box:has(.kvid-v:not([hidden])) .kv-spark{display:none}
+@keyframes kv-bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05)}}
+@keyframes kv-spin{to{rotate:360deg}}
+@keyframes kv-tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1.1) rotate(45deg)}60%{opacity:.9;transform:scale(1) rotate(60deg)}}
+@media(prefers-reduced-motion:reduce){.kvid-poster,.kv-rays,.kv-spark{animation:none}.kv-spark{opacity:0}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -550,8 +559,8 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span><span>No markup on materials</span></div>
   </div>
   <figure class="kvid" id="kvid">
-    <div class="kvid-box"><img class="kvid-poster" src="photos/cartoon-kevin-superhero.png" alt="Cartoon Kevin in a red cape, holding a drill and a level in front of a house" width="160" height="199"><video class="kvid-v" muted playsinline preload="none" aria-label="Cartoon Kevin fixing one project after another" hidden></video></div>
-    <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered</span><button type="button" class="toon-btn" id="kvid-btn" aria-label="Pause the video" hidden>❚❚</button></div>
+    <div class="kvid-box"><span class="kv-rays" aria-hidden="true"></span><span class="kv-spark k1" aria-hidden="true"></span><span class="kv-spark k2" aria-hidden="true"></span><span class="kv-spark k3" aria-hidden="true"></span><img class="kvid-poster" src="photos/cartoon-kevin-superhero.png" alt="Cartoon Kevin in a red cape, holding a drill and a level in front of a house" width="160" height="199"><video class="kvid-v" muted playsinline preload="none" aria-label="Cartoon Kevin fixing one project after another" hidden></video></div>
+    <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered · cartoon videos coming soon</span><button type="button" class="toon-btn" id="kvid-btn" aria-label="Pause the video" hidden>❚❚</button></div>
   </figure>
 </header>
 <section class="band save" id="why" aria-labelledby="save-h">
@@ -1312,7 +1321,7 @@ if(v&&KEVIN_CLIPS.length){
   let i=0,paused=rm.matches,inView=true;
   const load=n=>{i=(n+KEVIN_CLIPS.length)%KEVIN_CLIPS.length;v.src=KEVIN_CLIPS[i].src;cap.textContent=KEVIN_CLIPS[i].cap||"Kevin's Got You Covered";if(!paused&&inView)v.play().catch(()=>{paused=true;setBtn()})};
   const setBtn=()=>{btn.textContent=paused?'▶':'❚❚';btn.setAttribute('aria-label',paused?'Play the video':'Pause the video')};
-  v.hidden=false;btn.hidden=false;v.preload='auto';v.poster=poster.getAttribute('src');poster.hidden=true;
+  v.hidden=false;btn.hidden=false;v.preload='auto';for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster=poster.getAttribute('src');poster.hidden=true;
   v.addEventListener('ended',()=>load(i+1));
   v.addEventListener('error',()=>{if(KEVIN_CLIPS.length>1)load(i+1);else{v.hidden=true;poster.hidden=false;btn.hidden=true}});
   btn.addEventListener('click',()=>{paused=!paused;setBtn();if(paused)v.pause();else v.play().catch(()=>{})});
