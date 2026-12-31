@@ -543,6 +543,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 
 
 .mn-card{background:var(--soft);border-radius:16px;padding:18px 20px;border-top:6px solid #0e1726}
+.mn-card{display:flex;flex-direction:column}.mn-card ul{flex:0 0 auto}.mn-best{margin:12px 0 0;padding:10px 12px;background:#fff;border-radius:12px;font-size:15px}.mn-best b,.mn-best span{display:block}.mn-best b{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.mn-sub{display:block;font-size:14px;color:var(--muted);font-weight:400}.mn-food li a{font-weight:700}.mn-btns{margin-top:auto;padding-top:14px;display:flex;gap:8px;flex-wrap:wrap}.mn-btns a{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px}.mn-btns a+a{background:#0e1726}
 .mn-card h3{margin:0 0 10px;font-size:21px}
 .mn-card ul{margin:0;padding-left:18px;display:grid;gap:8px}
 .mn-card a{color:var(--red);font-weight:700}
@@ -633,7 +634,7 @@ details.qa.need{border-color:#e8b800}
 .hubs{padding-block:clamp(22px,3vw,36px)}.hub-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:18px}
 .hub{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--soft);text-decoration:none;color:var(--ink)}.hub:hover{border-color:var(--red)}
 .hub b{font-size:21px;font-weight:900}.hub span:not(.hub-eye){color:var(--muted)}.hub-eye{font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
-.smap-live{margin:0;border:3px solid var(--red);border-radius:18px;overflow:hidden;background:var(--bg)}.smap-live iframe{display:block;width:100%;aspect-ratio:1/1;border:0}.smap-live figcaption{font-size:13px;color:var(--muted);padding:8px 12px}.smap{margin:6px 0 22px}.smap-txt h3{font-size:clamp(22px,2.6vw,30px);margin:0 0 10px}
+.smap-go{margin:12px 0 0}.smap-go .btn{width:100%;text-align:center;justify-content:center}.smap-col .smap-small{text-align:center;margin:6px 0 0}.smap-live{margin:0;border:3px solid var(--red);border-radius:18px;overflow:hidden;background:var(--bg)}.smap-live iframe{display:block;width:100%;aspect-ratio:1/1;border:0}.smap-live figcaption{font-size:13px;color:var(--muted);padding:8px 12px}.smap{margin:6px 0 22px}.smap-txt h3{font-size:clamp(22px,2.6vw,30px);margin:0 0 10px}
 .safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
 .safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
 .safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -954,14 +955,17 @@ document.documentElement.classList.add("js")
   <div class="wrap">
     <div class="safe-top"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="84" height="84" loading="lazy" decoding="async"><div><p class="safe-eye">Family safety</p><h2 id="safe-h">Know who's near your home and school</h2><p class="safe-k">"I've lived in Mount Clemens my whole life, and these are the families I work for. Keeping our kids safe matters to me." · Kevin</p></div></div>
     <div class="smap" id="offender-check">
+      <div class="smap-col">
       <figure class="smap-live">
         <iframe title="Live map of Macomb County" src="https://maps.google.com/maps?q=Macomb+County,+Michigan&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <figcaption>Live map of Macomb County. Pinch or scroll to zoom in on any town or street.</figcaption>
       </figure>
+        <p class="smap-go"><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">See sex offenders on the official State Police map</a></p>
+        <p class="smap-small">Opens the State Police site in a new tab, so this page stays open.</p>
+      </div>
       <div class="smap-txt">
         <h3 id="sexmap-h">Check sex offenders near you</h3>
         <p>The Michigan State Police keep the official list and map. To see all of Macomb County, type <b>Macomb</b> in the <b>County</b> box under <b>Search the Registry</b> and tap Search. For a map around your house, use <b>See a Neighborhood Map</b>: type your address, pick how far around it to look, and tap Search.</p>
-        <p><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">See sex offenders on the official State Police map</a></p>
         <p class="smap-small">Near a state line? Use the <a href="https://www.nsopw.gov/" target="_blank" rel="noopener">national search (NSOPW)</a>. The State Police say registry information must not be used to unlawfully injure, harass, or commit a crime against anyone named in it.</p>
       </div>
     </div>
@@ -1990,17 +1994,15 @@ var MONEY_NEWS={
   ],
   gas:{mi:'3.37',metro:'3.38',week:'3.52',year:'2.75',src:'https://gasprices.aaa.com/?state=MI'},
   tips:[
-    {t:'Meijer mPerks is free. Points can take up to $1 off a gallon of gas at Meijer.',url:'https://www.meijer.com/mperks'},
-    {t:'DTE gas heat customers can get rebates on a home energy assessment and air sealing, through a DTE contractor.',url:'https://www.dteenergy.com/us/en/residential/save-money-energy/get-started-with/home-energy-check-up.html'},
-    {t:'Buy your own materials and skip the contractor markup. Kevin tells you exactly what to get.',url:'#cost'},
-    {t:'Store brands are usually cheaper than name brands for the same basics.'},
-    {t:'Need help with a bill or rent? Dial 2-1-1 for free local help, any time.',url:'https://mi211.org/'}
+    {t:'Meijer mPerks is free and can take up to $1 off a gallon at Meijer.',url:'https://www.meijer.com/mperks'},
+    {t:'DTE gas heat? You can get rebates on a home energy check-up.',url:'https://www.dteenergy.com/us/en/residential/save-money-energy/get-started-with/home-energy-check-up.html'},
+    {t:'Buy your own materials and skip the markup. Kevin tells you what to get.'},
+    {t:'Store brands cost less for the same basics.'}
   ],
   food:[
-    {t:'Community Food Bank of Macomb County (Macomb Community Action), Clinton Township',ph:'586-469-6004',url:'https://www.macombgov.org/departments/macomb-community-action/macomb-food-program',d:'Supplies 55+ pantries in Macomb County. Its mobile pantry is open to anyone who needs help.'},
-    {t:'Find a food pantry near you (Macomb County map)',url:'https://gis.macombgov.org/go/foodpantries'},
-    {t:'The Salvation Army, Mt. Clemens Corps',ph:'586-469-6712',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/',d:'Care Center open Monday to Friday, 8 am to 1 pm, with breakfast.'},
-    {t:'Michigan 2-1-1: call or text 2-1-1',url:'https://mi211.org/',d:'Free, confidential help finding food, rent and utility help.'}
+    {t:'Macomb County Food Bank',ph:'586-469-6004',url:'https://www.macombgov.org/departments/macomb-community-action/macomb-food-program',d:'Mobile pantry is open to anyone.'},
+    {t:'Salvation Army, Mt. Clemens',ph:'586-469-6712',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/',d:'Care Center Mon to Fri, 8 am to 1 pm.'},
+    {t:'Michigan 2-1-1',ph:'211',url:'https://mi211.org/',d:'Call or text for food, rent and utility help.'}
   ],
   movers:[],
   salvation:{show:true,t:'Kevin spent 15 years as Maintenance Manager at The Salvation Army. If you can, support your local corps.',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/'}
@@ -2049,9 +2051,12 @@ draw();
 $('gas-foot').textContent='Club prices checked '+GAS.checked+' on each club\'s own website, and may change. Club pumps are for members. Metro Detroit average $'+GAS.avg.toFixed(2)+' (AAA).'+(GAS.note?' '+GAS.note:'')+' Brand buttons open Google Maps, which shows the stations closest to you.'}
 const g=$('mn-gas'),G=N.gas;g.append(mk('h3','','Gas prices'));const big=mk('div','gasbig');big.append(mk('b','','$'+G.metro),mk('span','','Metro Detroit average, regular'));g.append(big);
 const row=mk('div','gasrow');row.append(mk('span','','Michigan $'+G.mi),mk('span','','Week ago $'+G.week),mk('span','','Year ago $'+G.year));g.append(row);
-const gp=mk('p','');gp.append('For the cheapest stations near you, check the free GasBuddy app. ');gp.append(link(G.src,'AAA Michigan prices'));g.append(gp);
+try{const lo=GAS.stations.filter(x=>x.reg).sort((x,y)=>x.reg-y.reg)[0];if(lo){const c=mk('p','mn-best');c.append(mk('b','','Cheapest club near Mount Clemens'),mk('span','',lo.name+' '+lo.city+', $'+lo.reg.toFixed(3)+', '+Math.round((G.metro-lo.reg)*100)+'\u00a2 under average'));g.append(c)}}catch(e){}
+const gb=mk('div','mn-btns');gb.append(link('https://www.gasbuddy.com/','GasBuddy app'),link(G.src,'AAA prices'));g.append(gb);
 const t=$('mn-tips');t.append(mk('h3','','Ways to save'));const tu=mk('ul');for(const x of N.tips){const li=mk('li');li.append(x.t+' ');if(x.url)li.append(link(x.url,'More'));tu.append(li)}t.append(tu);
-const f=$('mn-food');f.append(mk('h3','','Local food help'));const fu=mk('ul');for(const x of N.food){const li=mk('li');li.append(link(x.url,x.t));if(x.ph){li.append(' · ');const a=link('tel:'+x.ph.replace(/\D/g,''),x.ph);li.append(a)}if(x.d)li.append(mk('div','note',x.d));fu.append(li)}f.append(fu);
+const tb=mk('div','mn-btns');tb.append(link('/real-cost','Kevin\u2019s cost tool'));t.append(tb);
+const f=$('mn-food');f.append(mk('h3','','Local food help'));const fu=mk('ul','mn-food');for(const x of N.food){const li=mk('li');li.append(link(x.url,x.t));if(x.ph){li.append(' \u00b7 ');li.append(link('tel:'+x.ph.replace(/\D/g,''),x.ph))}if(x.d)li.append(mk('span','mn-sub',x.d));fu.append(li)}f.append(fu);
+const fb=mk('div','mn-btns');fb.append(link('https://gis.macombgov.org/go/foodpantries','Find a pantry near you'));f.append(fb);
 if(N.movers.length){const m=$('mn-movers');m.hidden=false;m.append(mk('h3','','Market movers this week'));const mu=mk('ul');for(const x of N.movers){const li=mk('li');li.append(x.t+' ');if(x.url)li.append(link(x.url,'Source'));mu.append(li)}m.append(mu,mk('p','note','Not investment advice.'))}
 if(N.salvation.show){const s=$('mn-salv');s.hidden=false;s.append(N.salvation.t+' ');s.append(link(N.salvation.url,'The Salvation Army, Mt. Clemens'))}
 }
