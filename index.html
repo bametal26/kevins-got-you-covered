@@ -144,7 +144,12 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .towns li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 0}
 figure{margin:0;background:var(--soft);border-radius:16px;overflow:hidden}
-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:24px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.ba>div{position:relative}
+.ba span{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:800;padding:3px 9px;border-radius:999px}
+.ba>div:last-child span{background:var(--red)}
 figcaption{padding:10px 14px;font-weight:700;font-size:15px}
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figcaption{font-size:14px;padding:8px 10px}}
 .quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -270,8 +275,19 @@ footer a{color:#fff}
 <section class="band" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <h2 id="work-h">Kevin's recent work</h2>
-    <p class="sub">These are real jobs Kevin did, with more photos coming.</p>
+    <p class="sub">These are real jobs Kevin did, with more photos coming. Before and after shots first.</p>
+    <div class="pairs">
+      <figure class="pair"><div class="ba"><div><img src="photos/yard-before.jpg" alt="Backyard before: bare dirt and dead grass" width="900" height="1200" loading="lazy" decoding="async"><span>Before</span></div><div><img src="photos/yard-after-fence-lawn.jpg" alt="Backyard after: regraded with new lawn and a privacy fence" width="900" height="1200" loading="lazy" decoding="async"><span>After</span></div></div><figcaption>Yard regraded, new lawn and privacy fence</figcaption></figure>
+      <figure class="pair"><div class="ba"><div><img src="photos/hot-tub-pad-before.jpg" alt="Hot tub pad frame with base panels laid, before the tub" width="1200" height="900" loading="lazy" decoding="async"><span>Before</span></div><div><img src="photos/hot-tub-pad-after.jpg" alt="Hot tub sitting level on the finished pad" width="1200" height="900" loading="lazy" decoding="async"><span>After</span></div></div><figcaption>Hot tub pad built and leveled</figcaption></figure>
+      <figure class="pair"><div class="ba"><div><img src="photos/basement-floor-coating-in-progress.jpg" alt="Basement floor mid-job, being cleaned and prepped" width="1200" height="1600" loading="lazy" decoding="async"><span>Before</span></div><div><img src="photos/basement-floor-coating-done.jpg" alt="Basement floor finished with a gray coating" width="1200" height="1600" loading="lazy" decoding="async"><span>After</span></div></div><figcaption>Basement floor coating</figcaption></figure>
+    </div>
     <div class="gallery">
+      <figure><img src="photos/garage-storage-build.jpg" alt="Garage with overhead storage racks and metal shelving" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Garage overhead storage and shelving</figcaption></figure>
+      <figure><img src="photos/new-flooring.jpg" alt="Room with new wood-look flooring" width="1200" height="900" loading="lazy" decoding="async"><figcaption>New flooring</figcaption></figure>
+      <figure><img src="photos/backyard-deck.jpg" alt="New wood deck behind a house" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Backyard deck</figcaption></figure>
+      <figure><img src="photos/fence-and-deck.jpg" alt="Wood privacy fence and deck corner over a green lawn" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Fence and deck corner</figcaption></figure>
+      <figure><img src="photos/tree-planting.jpg" alt="Young tree planted in a backyard" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Tree planting</figcaption></figure>
+      <figure><img src="photos/kitchen-cabinets.jpg" alt="Kitchen with white cabinets" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>Kitchen cabinets</figcaption></figure>
       <figure><img src="photos/shower-tile-niches.jpg" alt="Tiled shower walls with two built-in shelf niches" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Shower tile and built-in niches</figcaption></figure>
       <figure><img src="photos/door.jpg" alt="Entry door with trim and a keypad deadbolt" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Door, trim and smart lock</figcaption></figure>
       <figure><img src="photos/smart-lock.jpg" alt="Keypad smart deadbolt and matching knob installed on a door" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Smart lock installed</figcaption></figure>
