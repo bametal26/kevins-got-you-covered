@@ -498,7 +498,40 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .btn.gold{background:#b89b5e;color:#0e1726;font-weight:900;padding:8px 14px;font-size:14px;border-radius:10px;text-decoration:none}
 .gb-src{font-size:12px;color:#c9d3e0!important;font-weight:600!important}
 .gb-row.other{grid-template-columns:1.2fr 2fr}
+.gb-ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 0 4px}
+.gb-zip{display:flex;gap:6px}.gb-zip input{width:90px;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid #b89b5e;background:#16223a;color:#fff}
+.gb-zip button,.gb-sort button{font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid #b89b5e;background:transparent;color:#e8d6a0;cursor:pointer}
+.gb-sort{display:flex;gap:4px;margin-left:auto}.gb-sort button[aria-pressed="true"]{background:#b89b5e;color:#0e1726}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gb-from{margin:4px 0 0;font-size:12px;opacity:.75}
+.gb-mi{color:#e8d6a0!important;opacity:1!important;font-weight:800}
+.gb-brands{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 6px 4px;font-size:14px}.gb-brands b{flex:1 1 100%;color:#fff}
+.gb-brand{display:inline-block;padding:8px 14px;border-radius:999px;background:#16223a;border:1px solid #b89b5e;color:#e8d6a0!important;font-weight:800;text-decoration:none}
 .gb-foot{margin:10px 0 0;font-size:12px;opacity:.75}
+.gb-row{grid-template-columns:minmax(0,1fr) auto 52px 40px;gap:4px 10px;padding:8px 6px}
+.gb-n{gap:0;min-width:0}.gb-nm{color:#fff!important;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb-c{font-size:12px;opacity:.8}.gb-best{background:#2ecc71;color:#0e1726;padding:0 6px;border-radius:999px;font-size:11px}
+.gb-pr{flex-direction:column;align-items:flex-end;gap:0}.gb-p{font-size:20px}
+.gb-pr .gb-d{font-size:11px}.gb-pr.na .gb-d{color:#9aa6b8}
+.gb-avg{color:#9aa6b8;font-weight:800;font-size:13px}
+.gb-mi{font-weight:800;font-size:13px;color:#e8d6a0;text-align:right}
+.gb-go{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#b89b5e;color:#0e1726!important}
+.gb-brands{padding:10px 6px 4px;gap:6px}.gb-bh{flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}.gb-bh b{color:#fff;font-size:14px}
+.gb-bl{display:flex;flex-wrap:wrap;gap:6px}.gb-brand{padding:6px 12px;font-size:13px}
+.gb-ctl{margin:8px 0 2px;gap:6px}.gb-ctl .btn.gold{min-height:38px;padding:0 12px;font-size:14px}
+.gasboard{padding:12px 12px 8px}
+@media(max-width:560px){.gb-row{grid-template-columns:minmax(0,1fr) auto 46px 40px}.gb-pr{grid-column:auto;grid-row:auto}.gb-sort{margin-left:0}}
+/* compact deals */
+.deals{gap:10px}.deal{padding:0 0 8px}.deal .tape{margin:8px 0 6px -6px;padding:6px 18px}
+.deal ul{gap:6px;padding:0 10px}
+.deal-card{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px;align-items:center}
+.deal-card .dt{grid-column:1/-1;padding-right:70px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deal-card .pr{margin:0;font-size:13px;gap:2px 8px}.deal-card .now{font-size:17px}
+.deal-card .note{display:none}
+.deal-card .vd{grid-column:2;grid-row:2;margin:0;padding:6px 12px;font-size:13px}
+.deal .pick{top:6px;right:6px;font-size:10px}
+.deal .soon{font-size:14px}
+
 @media(max-width:560px){.gb-row{grid-template-columns:1fr auto}.gb-pr{grid-column:1/-1;grid-row:2}.gb-a{grid-row:1;grid-column:2}.gb-row.other{grid-template-columns:1fr}}
 .mn-card{background:var(--soft);border-radius:16px;padding:18px 20px;border-top:6px solid #0e1726}
 .mn-card h3{margin:0 0 10px;font-size:21px}
@@ -693,7 +726,14 @@ document.documentElement.classList.add("js")
     <p class="sub" id="mn-checked"></p>
     <div class="gasboard" id="gas-board" aria-labelledby="gas-h">
       <div class="gb-top"><span class="gb-dot" aria-hidden="true"></span><h3 id="gas-h">Kevin's Gas Watch</h3><span class="gb-sub">Warehouse clubs near Mount Clemens · regular gas</span></div>
+      <div class="gb-ctl">
+        <button type="button" class="btn gold" id="gas-me">📍 Near me</button>
+        <form id="gas-zip" class="gb-zip"><label for="gas-zip-in" class="sr">Or type your ZIP</label><input id="gas-zip-in" inputmode="numeric" maxlength="5" placeholder="or ZIP"><button type="submit">Go</button></form>
+        <div class="gb-sort" role="group" aria-label="Sort"><button type="button" data-s="price" aria-pressed="true">Cheapest</button><button type="button" data-s="dist" aria-pressed="false">Closest</button></div>
+      </div>
+      <p class="gb-from" id="gas-from" aria-live="polite"></p>
       <ol class="gb-list" id="gas-list"></ol>
+      <div class="gb-brands"><div class="gb-bh"><b>Marathon · BP · Speedway · Shell</b><span class="gb-avg" id="gas-bavg"></span></div><span id="gas-brands" class="gb-bl"></span></div>
       <p class="gb-foot" id="gas-foot"></p>
     </div>
     <h3 class="mn-h">Kevin's deals of the week</h3>
@@ -1523,12 +1563,13 @@ var GAS={
   checked:'Dec 31, 3:25 PM',
   note:'Costco and Sam\'s Club gas stations are closed New Year\'s Day, Jan 1.', /* set to '' when it no longer applies */
   avg:3.38, /* Metro Detroit average, regular, from AAA */
+  home:{lat:42.5753,lon:-82.8870,label:'Mount Clemens 48043'}, /* default spot for 'miles away' */
   stations:[
-    {name:'Costco',city:'Roseville',addr:'27118 Gratiot Ave, Roseville, MI 48066',reg:2.999,prem:4.099,src:'https://www.costco.com/w/-/mi/roseville/394',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2027118%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
-    {name:'Sam\'s Club',city:'Roseville',addr:'31720 Gratiot Ave, Roseville, MI 48066',reg:3.029,prem:4.189,src:'https://www.samsclub.com/club/6662-roseville-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2031720%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
-    {name:'Sam\'s Club',city:'Utica',addr:'45600 Utica Park Blvd, Utica, MI 48315',reg:3.059,prem:4.169,src:'https://www.samsclub.com/club/6664-utica-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2045600%20Utica%20Park%20Blvd%2C%20Utica%2C%20MI%2048315'},
-    {name:'Costco',city:'Shelby Twp (Lakeside)',addr:'45460 Market St, Shelby Township, MI 48315',reg:3.099,prem:4.189,src:'https://www.costco.com/w/-/mi/shelby-township/374',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2045460%20Market%20St%2C%20Shelby%20Township%2C%20MI%2048315'},
-    {name:'BJ\'s',city:'Chesterfield',addr:'45101 Towne Center Blvd, Chesterfield, MI 48047',reg:null,prem:null,src:'https://www.bjs.com/cl/chesterfield/0385',dir:'https://www.google.com/maps/dir/?api=1&destination=BJ%27s%2C%2045101%20Towne%20Center%20Blvd%2C%20Chesterfield%2C%20MI%2048047',note:'Price shows in the BJ\'s app, not on its website. Gas hours Mon to Sat 6:30 am to 10 pm, Sun 6:30 am to 9 pm.'}
+    {name:'Costco',city:'Roseville',addr:'27118 Gratiot Ave, Roseville, MI 48066',lat:42.4957,lon:-82.9365,reg:2.999,prem:4.099,src:'https://www.costco.com/w/-/mi/roseville/394',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2027118%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
+    {name:'Sam\'s Club',city:'Roseville',addr:'31720 Gratiot Ave, Roseville, MI 48066',lat:42.5292,lon:-82.9128,reg:3.029,prem:4.189,src:'https://www.samsclub.com/club/6662-roseville-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2031720%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
+    {name:'Sam\'s Club',city:'Utica',addr:'45600 Utica Park Blvd, Utica, MI 48315',lat:42.6309,lon:-83.0077,reg:3.059,prem:4.169,src:'https://www.samsclub.com/club/6664-utica-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2045600%20Utica%20Park%20Blvd%2C%20Utica%2C%20MI%2048315'},
+    {name:'Costco',city:'Shelby Twp (Lakeside)',addr:'45460 Market St, Shelby Township, MI 48315',lat:42.6298,lon:-82.9791,reg:3.099,prem:4.189,src:'https://www.costco.com/w/-/mi/shelby-township/374',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2045460%20Market%20St%2C%20Shelby%20Township%2C%20MI%2048315'},
+    {name:'BJ\'s',city:'Chesterfield',addr:'45101 Towne Center Blvd, Chesterfield, MI 48047',lat:42.6315,lon:-82.8444,reg:null,prem:null,src:'https://www.bjs.com/cl/chesterfield/0385',dir:'https://www.google.com/maps/dir/?api=1&destination=BJ%27s%2C%2045101%20Towne%20Center%20Blvd%2C%20Chesterfield%2C%20MI%2048047',note:'Price shows in the BJ\'s app, not on its website. Gas hours Mon to Sat 6:30 am to 10 pm, Sun 6:30 am to 9 pm.'}
   ]
 };
 var MONEY_NEWS={
@@ -1572,21 +1613,34 @@ const box=$('mn-deals');
 for(const k of ['hd','lw','mn']){const st=N.deals[k],card=mk('div','deal '+k);card.append(mk('span','tape',st.name));
   if(st.items.length){const ul=mk('ul');for(const it of st.items){const li=mk('li');const a=link(it.url,'');a.className='deal-card';a.setAttribute('aria-label',it.t+', '+money(it.now)+' at '+st.name+'. Opens the store page.');a.append(mk('span','dt',it.t));
       const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)),mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
-      if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal at '+st.name+' →'));li.append(a);ul.append(li)}
+      if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal →'));li.append(a);ul.append(li)}
     card.append(ul);const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
   else{const p=mk('p','soon','Deals coming soon. ');p.append(link(st.more,'See '+st.name+' deals now'));card.append(p)}
   box.append(card)}
-{const L=$('gas-list'),Gs=GAS.stations,priced=Gs.filter(x=>x.reg).sort((a,b)=>a.reg-b.reg),rest=Gs.filter(x=>!x.reg),low=priced.length?priced[0].reg:0;
+{const L=$('gas-list'),Gs=GAS.stations,priced=Gs.filter(x=>x.reg),low=priced.length?Math.min(...priced.map(x=>x.reg)):0;
+let org={lat:GAS.home.lat,lon:GAS.home.lon,label:'from '+GAS.home.label},sortBy='price';
+const mi=(a,b)=>{const R=3958.8,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const fmt=v=>{const c=Math.round(v*1000),d=Math.floor(c/1000),m=String(Math.floor((c%1000)/10)).padStart(2,'0'),t=c%10;const e=mk('span','gb-p');e.append('$'+d+'.'+m);if(t)e.append(mk('sup','',String(t)));return e};
-for(const x of priced.concat(rest)){const li=mk('li','gb-row'+(x.reg&&x.reg===low?' best':''));
-  const nm=mk('div','gb-n');nm.append(mk('b','',x.name),mk('span','',x.city));if(x.reg&&x.reg===low)nm.append(mk('span','gb-best','Cheapest right now'));li.append(nm);
-  const pr=mk('div','gb-pr');
-  if(x.reg){pr.append(fmt(x.reg));const df=Math.round((GAS.avg-x.reg)*100);pr.append(mk('span','gb-d'+(df>=0?' dn':' up'),(df>=0?'▼ ':'▲ ')+Math.abs(df)+'¢ vs avg'));if(x.prem){const pp=mk('span','gb-prem','Premium ');pp.append(fmt(x.prem));pr.append(pp)}}
-  else pr.append(mk('span','gb-na',x.note||'No price posted'));
-  li.append(pr);
-  const ac=mk('div','gb-a');const dr=link(x.dir,'Directions');dr.className='btn gold';ac.append(dr);const sr=link(x.src,'Club page');sr.className='gb-src';ac.append(sr);li.append(ac);L.append(li)}
-const oth=mk('li','gb-row other');const on=mk('div','gb-n');on.append(mk('b','','Marathon, BP, Speedway and others'),mk('span','','Prices change by the hour at regular stations'));oth.append(on,mk('div','gb-pr gb-na','Check the free GasBuddy app for the cheapest one near you right now.'));L.append(oth);
-$('gas-foot').textContent='Prices checked '+GAS.checked+' on each club\'s own website, and may change. Club pumps are for members. Metro Detroit average $'+GAS.avg.toFixed(2)+' (AAA).'+(GAS.note?' '+GAS.note:'')}
+const draw=()=>{L.innerHTML='';const rows=Gs.map(x=>({x,d:mi(org,x)}));
+  rows.sort((a,b)=>sortBy==='dist'?a.d-b.d:((a.x.reg||99)-(b.x.reg||99))||a.d-b.d);
+  for(const {x,d} of rows){const li=mk('li','gb-row'+(x.reg&&x.reg===low?' best':''));
+    const nm=mk('div','gb-n');const nl=link(x.src,x.name);nl.className='gb-nm';nm.append(nl);const sub=mk('span','gb-c',x.city+(x.reg&&x.reg===low?' · ':''));if(x.reg&&x.reg===low)sub.append(mk('b','gb-best','Cheapest'));nm.append(sub);li.append(nm);
+    const pr=mk('div','gb-pr');
+    if(x.reg){pr.append(fmt(x.reg));const df=Math.round((GAS.avg-x.reg)*100);pr.append(mk('span','gb-d'+(df>=0?' dn':' up'),(df>=0?'▼':'▲')+Math.abs(df)+'¢'))}
+    else{pr.classList.add('na');pr.append(mk('span','gb-avg','Area avg $'+GAS.avg.toFixed(2)),mk('span','gb-d',x.note?'Price in app':'No price posted'))}
+    li.append(pr);
+    li.append(mk('span','gb-mi',d.toFixed(1)+' mi'));
+    const dr=link(x.dir,'');dr.className='gb-go';dr.setAttribute('aria-label','Directions to '+x.name+' '+x.city);dr.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg>';li.append(dr);L.append(li)}
+  $('gas-from').textContent='Miles are a straight line '+org.label+'.'};
+const setOrg=(lat,lon,label)=>{org={lat,lon,label};sortBy='dist';for(const b of document.querySelectorAll('.gb-sort button'))b.setAttribute('aria-pressed',String(b.dataset.s==='dist'));draw()};
+for(const b of document.querySelectorAll('.gb-sort button'))b.addEventListener('click',()=>{sortBy=b.dataset.s;for(const c of document.querySelectorAll('.gb-sort button'))c.setAttribute('aria-pressed',String(c===b));draw()});
+$('gas-me').addEventListener('click',()=>{const f=$('gas-from');if(!navigator.geolocation){f.textContent='Your browser can\'t share location. Type your ZIP instead.';return}
+  f.textContent='Finding you...';navigator.geolocation.getCurrentPosition(p=>setOrg(p.coords.latitude,p.coords.longitude,'from where you are now (your location stays on your phone)'),()=>{f.textContent='Location is off. Type your ZIP instead.'},{maximumAge:600000,timeout:10000})});
+$('gas-zip').addEventListener('submit',e=>{e.preventDefault();const z=$('gas-zip-in').value.trim(),f=$('gas-from');if(!/^\d{5}$/.test(z)){f.textContent='Type a 5-digit ZIP.';return}
+  f.textContent='Looking up '+z+'...';fetch('https://nominatim.openstreetmap.org/search?postalcode='+z+'&country=us&format=json&limit=1').then(r=>r.json()).then(j=>{if(j&&j[0])setOrg(+j[0].lat,+j[0].lon,'from ZIP '+z);else f.textContent='Couldn\'t find ZIP '+z+'.'}).catch(()=>{f.textContent='Couldn\'t look up that ZIP right now.'})});
+$('gas-bavg').textContent='Area avg $'+GAS.avg.toFixed(2)+' · tap for the nearest';const BR=$('gas-brands');for(const n of ['Marathon','BP','Speedway','Shell','Any gas']){const a=link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n==='Any gas'?'gas station':n+' gas station'),n);a.className='gb-brand';BR.append(a)}
+draw();
+$('gas-foot').textContent='Club prices checked '+GAS.checked+' on each club\'s own website, and may change. Club pumps are for members. Metro Detroit average $'+GAS.avg.toFixed(2)+' (AAA).'+(GAS.note?' '+GAS.note:'')+' Brand buttons open Google Maps, which shows the stations closest to you.'}
 const g=$('mn-gas'),G=N.gas;g.append(mk('h3','','Gas prices'));const big=mk('div','gasbig');big.append(mk('b','','$'+G.metro),mk('span','','Metro Detroit average, regular'));g.append(big);
 const row=mk('div','gasrow');row.append(mk('span','','Michigan $'+G.mi),mk('span','','Week ago $'+G.week),mk('span','','Year ago $'+G.year));g.append(row);
 const gp=mk('p','');gp.append('For the cheapest stations near you, check the free GasBuddy app. ');gp.append(link(G.src,'AAA Michigan prices'));g.append(gp);
