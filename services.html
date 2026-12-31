@@ -1542,9 +1542,10 @@ window.KGYC={getClient,kind,noSwears,hasContact,shrink,say,friendly,mk,ago,pic,d
 let all=[],live=false,failed=false,cur='all',PROS={};
 const fromFaq=()=>{const out=[];let n=0;for(const r of ROOMS)for(const [q,a] of (ROOM_FAQ[r.s]||[]))out.push({id:'faq'+(n++),room:r.s,q,seed:true,order:n,kev:[{body:a}],nb:[]});return out};
 const load=async()=>{const c=await getClient();
-  const [qs,as,ps]=await Promise.all([c.from('questions').select('id,created_at,topic,body,name,town,photo_url,seed_order').order('created_at',{ascending:false}).limit(500),
+  let [qs,as,ps]=await Promise.all([c.from('questions').select('id,created_at,topic,body,name,town,photo_url,seed_order').order('created_at',{ascending:false}).limit(500),
     c.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin,pro_id').order('created_at',{ascending:true}).limit(3000),
     c.from('pros').select('id,name,trade,business,town,phone,website,license').limit(500)]);
+  if(as.error&&!qs.error)as=await c.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin').order('created_at',{ascending:true}).limit(3000); /* before the Local Pro update runs */
   if(qs.error||as.error)throw (qs.error||as.error);
   PROS={};if(!ps.error)for(const p of ps.data)PROS[p.id]=p;
   const byQ={};for(const a of as.data){(byQ[a.question_id]=byQ[a.question_id]||[]).push(a)}
