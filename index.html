@@ -439,6 +439,15 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .meetpic .tint{position:absolute;inset:0;background-color:var(--wall);mix-blend-mode:color;-webkit-mask:url(photos/shirt-mask.png) center/100% 100% no-repeat;mask:url(photos/shirt-mask.png) center/100% 100% no-repeat;transition:background-color 1.2s ease}
 @media(max-width:760px){.paint .roller{width:44px}}
 @media(max-width:420px){.meetpic{width:88px;height:88px}}
+.pros{margin-top:28px;background:var(--soft);border-radius:18px;padding:22px 24px;border-left:6px solid var(--red)}
+.pros-k{font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:14px;margin:0 0 4px}
+.pros h3{margin:0 0 12px;font-size:clamp(19px,2.2vw,24px)}
+.pros-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pros-list li{background:var(--bg);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pros-list .what{display:block;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pros-list .who{display:block;font-size:20px;font-weight:900;margin:2px 0 4px}
+.pros-list p{margin:0}
+.pros-list .go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:800;color:var(--red)}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -502,6 +511,11 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
       <div class="c"><h3>He knows people</h3><p>Need something bigger than a handyman job? Kevin will point you to licensed pros he trusts, so you don't get overcharged.</p></div>
       <div class="c"><h3>Real work, fair price</h3><p>No sales pitch and no padding the bill. Solid work done right, at a price that makes sense.</p></div>
     </div>
+    <aside class="pros" aria-labelledby="pros-h1">
+      <p class="pros-k">Kevin's trusted pros</p>
+      <h3 id="pros-h1">Need someone Kevin doesn't do? Here's who he sends people to.</h3>
+      <ul class="pros-list"></ul>
+    </aside>
   </div>
 </section>
 </div>
@@ -841,6 +855,15 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
       <div class="step"><div class="n">2</div><h3>Get your price</h3><p>Kevin tells you the cost and a time that works before any work starts.</p></div>
       <div class="step"><div class="n">3</div><h3>Consider it covered</h3><p>Kevin shows up, does the job right and cleans up after.</p></div>
     </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="pros-h2">
+  <div class="wrap">
+    <aside class="pros" aria-labelledby="pros-h2">
+      <p class="pros-k">Kevin's trusted pros</p>
+      <h3 id="pros-h2">Need someone Kevin doesn't do? Here's who he sends people to.</h3>
+      <ul class="pros-list"></ul>
+    </aside>
   </div>
 </section>
 <section class="band area" id="area" aria-labelledby="area-h">
@@ -1257,6 +1280,22 @@ const pass=()=>{const n=(i+1)%WALLS.length;root.style.setProperty('--next',WALLS
   setTimeout(()=>{i=n;root.style.setProperty('--wall',WALLS[i]);requestAnimationFrame(()=>paint.classList.remove('go'))},5650)};
 if(paint&&coat){setTimeout(function loop(){if(!document.hidden)pass();setTimeout(loop,12000)},4000)}
 }
+</script>
+<script>
+/* Kevin's trusted pros. One line per pro. Add phone:'586-555-1234' or link:'https://...' when you have them.
+   Only list licensed pros for licensed trades (electric, plumbing, HVAC). */
+const PROS=[
+  {what:'Auto repair',who:'Joe Vitale, JV Auto',say:"Need a good auto guy? Kevin's pick for the best auto repair in Macomb County."},
+];
+document.querySelectorAll('.pros-list').forEach(ul=>{
+  PROS.forEach(p=>{const li=document.createElement('li');
+    const e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;n.textContent=x;return n};
+    li.append(e('span','what',p.what),e('span','who',p.who),e('p','',p.say));
+    if(p.phone){const a=e('a','go','Call '+p.phone);a.href='tel:'+p.phone.replace(/[^0-9+]/g,'');li.append(a)}
+    if(p.link&&/^https:\/\//.test(p.link)){const a=e('a','go','Visit website');a.href=p.link;a.target='_blank';a.rel='noopener';li.append(a)}
+    ul.append(li)});
+  if(!PROS.length)ul.closest('.pros').hidden=true;
+});
 </script>
 </body>
 </html>

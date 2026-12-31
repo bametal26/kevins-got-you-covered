@@ -60,3 +60,6 @@ The top of the Home tab has a video player. Clips play in order, then loop back 
 2. In index.html, search `const KEVIN_CLIPS=[` and add one line per clip:
    `{src:'video/kevin-tv-mount.mp4',cap:'Mounting a TV'},`
 With no clips, the still picture `photos/cartoon-kevin-superhero.png` shows.
+
+## Kevin's trusted pros
+Shown on Home (under "Why people call Kevin") and on About. Edit the `PROS` list near the end of index.html: one line per pro, with `what`, `who`, `say`, and optional `phone:'586-...'` or `link:'https://...'`. List only licensed pros for licensed trades (electric, plumbing, HVAC). No logos.
