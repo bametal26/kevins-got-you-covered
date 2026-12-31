@@ -63,3 +63,6 @@ With no clips, the still picture `photos/cartoon-kevin-superhero.png` shows.
 
 ## Kevin's trusted pros
 Shown on Home (under "Why people call Kevin") and on About. Edit the `PROS` list near the end of index.html: one line per pro, with `what`, `who`, `say`, and optional `phone:'586-...'` or `link:'https://...'`. List only licensed pros for licensed trades (electric, plumbing, HVAC). No logos.
+
+## Kevin's Money News (Real cost tab, top; teaser on Home)
+Edit `MONEY_NEWS` near the end of index.html once a week: `checked` date, store `deals` (real prices from the store's own page only: t, now, was, url, note, pick:1 for Kevin's pick; empty list shows "Deals coming soon"), `gas` (AAA Michigan page), `tips`, `food`, `movers` (empty = hidden; facts with a source, "Not investment advice"), `salvation.show` (false until Kevin OKs it).

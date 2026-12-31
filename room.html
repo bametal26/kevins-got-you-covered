@@ -11,7 +11,7 @@
 <div id="cusdis_thread"></div>
 <script>
 {
-const ROOMS={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor & Yard","fences-decks":"Fences & Decks",tools:"Tools & Tips",contractors:"Contractors: Need a Hand / Got Time",other:"Anything Else"};
+const ROOMS={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor & Yard","fences-decks":"Fences & Decks",deals:"Money-Saving Deals",tools:"Tools & Tips",contractors:"Contractors: Need a Hand / Got Time",other:"Anything Else"};
 const q=new URLSearchParams(location.search),slug=q.get('room'),app=q.get('app')||'';
 const el=document.getElementById('cusdis_thread');
 if(ROOMS[slug]&&/^[A-Za-z0-9-]{8,64}$/.test(app)){

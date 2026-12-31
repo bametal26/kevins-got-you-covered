@@ -456,6 +456,32 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .pros-list .art{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:-16px -18px 12px;border-radius:14px 14px 0 0}
 .pros-list li{overflow:hidden;transition:transform .2s ease}.pros-list li:hover{transform:translateY(-3px)}
 .pros-list .go{display:inline-flex;align-items:center;min-height:44px;margin:6px 18px 0 0;font-weight:800;color:var(--red)}
+
+.money .sub{margin-bottom:6px}
+.mn-h{margin:22px 0 10px;font-size:clamp(20px,2.4vw,26px)}
+.deals{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.deal{background:var(--soft);border-radius:16px;padding:0 0 14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.deal .tape{--tape:#888;display:block;margin:12px 0 10px -6px;padding:10px 22px;width:max-content;max-width:100%;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;font-stretch:condensed;font-weight:900;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#fff;transform:rotate(-2deg);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(0,0,0,.12)),var(--tape);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 25%,100% 50%,calc(100% - 8px) 75%,100% 100%,0 100%,8px 75%,0 50%,8px 25%)}
+.deal.hd .tape{--tape:#F96302}.deal.lw .tape{--tape:#004990}.deal.mn .tape{--tape:#00843D;color:#FFD200}
+.deal ul{list-style:none;margin:0;padding:0 16px;display:grid;gap:10px}
+.deal li{position:relative;background:var(--bg);border-radius:12px;padding:12px 14px}
+.deal li a{font-weight:800;text-decoration:none;display:block;padding-right:76px}
+.deal li a:hover{text-decoration:underline}
+.deal .pr{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px}
+.deal .now{font-weight:900;font-size:19px;color:var(--red)}.deal .was{text-decoration:line-through;color:var(--muted)}.deal .save{font-weight:800;color:#1e7a3c}
+.deal .note{font-size:13px;color:var(--muted);margin-top:2px}
+.deal .pick{position:absolute;top:10px;right:10px;transform:rotate(8deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 6px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
+.deal .soon{padding:0 16px;color:var(--muted)}.deal .soon a{color:var(--red);font-weight:800}
+.mn-grid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mn-card{background:var(--soft);border-radius:16px;padding:18px 20px;border-top:6px solid #0e1726}
+.mn-card h3{margin:0 0 10px;font-size:21px}
+.mn-card ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.mn-card a{color:var(--red);font-weight:700}
+.gasbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.gasbig b{font-size:40px;font-weight:900;line-height:1}
+.gasrow{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:6px 0 8px}
+.mn-salv{margin-top:18px;font-weight:700}
+.mn-teaser{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding:16px 20px;border-radius:16px;background:#0e1726;color:#fff;text-decoration:none;border-left:6px solid #b89b5e;transition:transform .2s}
+.mn-teaser b{font-size:20px;color:#e8d6a0}.mn-teaser span{opacity:.9}.mn-teaser:hover{transform:translateY(-2px)}
 </style>
 <script>try{
 document.documentElement.classList.add("js")
@@ -521,6 +547,7 @@ document.documentElement.classList.add("js")
       <div class="c"><h3>He knows people</h3><p>Need something bigger than a handyman job? Kevin will point you to licensed pros he trusts, so you don't get overcharged.</p></div>
       <div class="c"><h3>Real work, fair price</h3><p>No sales pitch and no padding the bill. Solid work done right, at a price that makes sense.</p></div>
     </div>
+    <a class="mn-teaser" href="#money"><b>Kevin's Money News</b><span>Deals of the week, gas prices, ways to save and local food help</span></a>
     <aside class="pros" aria-labelledby="pros-h1">
       <p class="pros-k">Kevin's family of trusted pros</p>
       <h3 id="pros-h1">Kevin supports them, and they back Kevin.</h3>
@@ -596,6 +623,23 @@ document.documentElement.classList.add("js")
 </section>
 </div>
 <div class="view" id="v-cost" data-view="v-cost" aria-label="Real cost">
+<section class="band money" id="money" aria-labelledby="money-h">
+  <div class="wrap">
+    <p class="pros-k">Kevin's Money News</p>
+    <h2 id="money-h">Save a few bucks this week</h2>
+    <p class="sub" id="mn-checked"></p>
+    <h3 class="mn-h">Kevin's deals of the week</h3>
+    <div class="deals" id="mn-deals"></div>
+    <div class="mn-grid">
+      <div class="mn-card" id="mn-gas"></div>
+      <div class="mn-card" id="mn-tips"></div>
+      <div class="mn-card" id="mn-food"></div>
+      <div class="mn-card" id="mn-movers" hidden></div>
+    </div>
+    <p class="mn-salv" id="mn-salv" hidden></p>
+    <p><a class="btn red" href="#community/deals">Got a deal? Share it with your neighbors</a></p>
+  </div>
+</section>
 <section class="band cost" id="cost" aria-labelledby="cost-h">
   <div class="wrap">
     <figure class="talk" data-lines="[&quot;Measure twice, buy once.&quot;, &quot;Add about 10% extra for cuts.&quot;, &quot;Check the store price, then text me.&quot;, &quot;Buy the materials, skip the markup.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Measure twice, buy once.</figcaption></figure>
@@ -826,8 +870,8 @@ document.documentElement.classList.add("js")
     <div id="com-lobby">
     <figure class="talk" data-lines="[&quot;Ask your fix-it question here.&quot;, &quot;Neighbors helping neighbors.&quot;, &quot;Got a tip? Share it with the rest.&quot;, &quot;Pros with spare time, jump in.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Ask your fix-it question here.</figcaption></figure>
       <h2 id="com-h">Community Center · Neighbors helping neighbors</h2>
-      <p class="sub">Pick a room. Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful.</p>
-      <div class="rooms"><a class="room-tile" href="#community/windows" data-room="windows"><b>Windows &amp; Doors</b><span>Sticky windows, drafts, storm doors, locks</span></a><a class="room-tile" href="#community/floors" data-room="floors"><b>Floors</b><span>Vinyl plank, laminate, squeaks, transitions</span></a><a class="room-tile" href="#community/paint-drywall" data-room="paint-drywall"><b>Paint &amp; Drywall</b><span>Holes, cracks, color, prep</span></a><a class="room-tile" href="#community/kitchen-bath" data-room="kitchen-bath"><b>Kitchen &amp; Bath</b><span>Cabinets, tile, hardware, caulk (no plumbing)</span></a><a class="room-tile" href="#community/outdoor" data-room="outdoor"><b>Outdoor &amp; Yard</b><span>Drainage, gutters, planting, cleanup</span></a><a class="room-tile" href="#community/fences-decks" data-room="fences-decks"><b>Fences &amp; Decks</b><span>Boards, posts, stain, repairs</span></a><a class="room-tile" href="#community/tools" data-room="tools"><b>Tools &amp; Tips</b><span>What to buy, how to use it, money savers</span></a><a class="room-tile" href="#community/contractors" data-room="contractors"><b>Contractors: Need a Hand / Got Time</b><span>Find help for a job, or offer your time</span></a><a class="room-tile" href="#community/other" data-room="other"><b>Anything Else</b><span>Any other fix-it question</span></a></div>
+      <p class="sub">Pick a room. Anyone can ask and anyone can answer, not just Kevin. Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful.</p>
+      <div class="rooms"><a class="room-tile" href="#community/windows" data-room="windows"><b>Windows &amp; Doors</b><span>Sticky windows, drafts, storm doors, locks</span></a><a class="room-tile" href="#community/floors" data-room="floors"><b>Floors</b><span>Vinyl plank, laminate, squeaks, transitions</span></a><a class="room-tile" href="#community/paint-drywall" data-room="paint-drywall"><b>Paint &amp; Drywall</b><span>Holes, cracks, color, prep</span></a><a class="room-tile" href="#community/kitchen-bath" data-room="kitchen-bath"><b>Kitchen &amp; Bath</b><span>Cabinets, tile, hardware, caulk (no plumbing)</span></a><a class="room-tile" href="#community/outdoor" data-room="outdoor"><b>Outdoor &amp; Yard</b><span>Drainage, gutters, planting, cleanup</span></a><a class="room-tile" href="#community/fences-decks" data-room="fences-decks"><b>Fences &amp; Decks</b><span>Boards, posts, stain, repairs</span></a><a class="room-tile" href="#community/tools" data-room="tools"><b>Tools &amp; Tips</b><span>What to buy, how to use it, money savers</span></a><a class="room-tile" href="#community/contractors" data-room="contractors"><b>Contractors: Need a Hand / Got Time</b><span>Find help for a job, or offer your time</span></a><a class="room-tile" href="#community/deals" data-room="deals"><b>Money-Saving Deals</b><span>Neighbors share local deals and savings tips</span></a><a class="room-tile" href="#community/other" data-room="other"><b>Anything Else</b><span>Any other fix-it question</span></a></div>
       <p class="hint">Newest posts show after a quick spam check. Plumbing, gas and electrical questions: call a licensed pro.</p>
     </div>
     <div id="com-room" hidden>
@@ -1186,7 +1230,7 @@ for(const b of document.querySelectorAll('[data-car]'))b.addEventListener('click
    Each room loads room.html in a frame, so every room keeps its own thread (page id community-<room>). */
 const CUSDIS_APP_ID='CUSDIS_APP_ID';
 {
-const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
+const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"deals",t:"Money-Saving Deals",d:"Neighbors share local deals and savings tips. Posts are reviewed before they show. No paid ads, no personal info."},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
 const live=CUSDIS_APP_ID&&CUSDIS_APP_ID!=='CUSDIS_APP_ID';
 const $=id=>document.getElementById(id),lobby=$('com-lobby'),room=$('com-room'),board=$('room-board');
 const sms=t=>'sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I have a '+t+' question: ');
@@ -1368,6 +1412,58 @@ const setH=()=>{if(nav)document.documentElement.style.setProperty('--navh',(nav.
 setH();addEventListener('resize',setH);
 const top=()=>{const h=location.hash.split('/')[0],el=h&&document.getElementById(h.slice(1));if(!h||(el&&(el.classList.contains('view')||el.matches('.view > :first-child'))))window.scrollTo(0,0)};
 addEventListener('load',()=>{setH();setTimeout(top,0)});addEventListener('pageshow',()=>setTimeout(top,0));
+}catch(err){console.warn("Site feature skipped:",err)}</script>
+<script>try{
+/* Kevin's Money News. Refresh this list weekly: only real prices read from the stores' own pages, with the date checked. */
+var MONEY_NEWS={
+  checked:'Dec 31, 2026',
+  deals:{
+    hd:{name:'Home Depot',items:[
+      {t:'Glacier Bay 36 in. x 26 in. Medicine Cabinet with Mirror',now:137.70,was:275.40,url:'https://www.homedepot.com/p/Glacier-Bay-36-in-W-x-26-in-H-Rectangular-Medicine-Cabinet-with-Mirror-SP4585/202588214',note:'Clearance. Kevin can hang it.',pick:1},
+      {t:'Milwaukee M12 FUEL 1/4 in. Straight Die Grinder (tool only)',now:160.30,was:229.00,url:'https://www.homedepot.com/p/Milwaukee-M12-FUEL-12V-Lithium-Ion-Brushless-Cordless-1-4-in-Straight-Die-Grinder-Tool-Only-2486-20/311646209',note:'Clearance.'},
+      {t:'StyleWell Bainport 48 in. Kitchen Island with Butcher Block Top',now:274.45,was:499.00,url:'https://www.homedepot.com/p/StyleWell-Bainport-Ivory-Wooden-Kitchen-Island-with-Natural-Butcher-Block-Top-and-Storage-48-W-SK19238Dr1/309458680',note:'Clearance. Kevin does the assembly.'}
+    ],more:'https://www.homedepot.com/b/Special-Values/N-5yc1vZ1z11adf'},
+    lw:{name:"Lowe's",items:[],more:'https://www.lowes.com/savings'},
+    mn:{name:'Menards',items:[],more:'https://www.menards.com'}
+  },
+  gas:{mi:'3.37',metro:'3.38',week:'3.46',year:'2.78',src:'https://gasprices.aaa.com/?state=MI'},
+  tips:[
+    {t:'Meijer mPerks is free. Points can take up to $1 off a gallon of gas at Meijer.',url:'https://www.meijer.com/mperks'},
+    {t:'DTE gas heat customers can get rebates on a home energy assessment and air sealing, through a DTE contractor.',url:'https://www.dteenergy.com/us/en/residential/save-money-energy/get-started-with/home-energy-check-up.html'},
+    {t:'Buy your own materials and skip the contractor markup. Kevin tells you exactly what to get.',url:'#cost'},
+    {t:'Store brands are usually cheaper than name brands for the same basics.'},
+    {t:'Need help with a bill or rent? Dial 2-1-1 for free local help, any time.',url:'https://mi211.org/'}
+  ],
+  food:[
+    {t:'Community Food Bank of Macomb County (Macomb Community Action), Clinton Township',ph:'586-469-6004',url:'https://www.macombgov.org/departments/macomb-community-action/macomb-food-program',d:'Supplies 55+ pantries in Macomb County. Its mobile pantry is open to anyone who needs help.'},
+    {t:'Find a food pantry near you (Macomb County map)',url:'https://gis.macombgov.org/go/foodpantries'},
+    {t:'The Salvation Army, Mt. Clemens Corps',ph:'586-469-6712',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/',d:'Care Center open Monday to Friday, 8 am to 1 pm, with breakfast.'},
+    {t:'Michigan 2-1-1: call or text 2-1-1',url:'https://mi211.org/',d:'Free, confidential help finding food, rent and utility help.'}
+  ],
+  movers:[],
+  salvation:{show:false,t:'Kevin spent years working with The Salvation Army. If you can, support your local corps.',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/'}
+};
+{
+const N=MONEY_NEWS,$=id=>document.getElementById(id),mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const money=v=>'$'+v.toFixed(2);
+const link=(u,txt)=>{const a=mk('a','',txt);a.href=u;if(/^https:/.test(u)){a.target='_blank';a.rel='noopener'}return a};
+$('mn-checked').textContent='Prices checked '+N.checked+'. Prices change and can differ by store, so check before you go.';
+const box=$('mn-deals');
+for(const k of ['hd','lw','mn']){const st=N.deals[k],card=mk('div','deal '+k);card.append(mk('span','tape',st.name));
+  if(st.items.length){const ul=mk('ul');for(const it of st.items){const li=mk('li');li.append(link(it.url,it.t));
+      const pr=mk('div','pr');pr.append(mk('span','now',money(it.now)),mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));li.append(pr);
+      if(it.note)li.append(mk('div','note',it.note));if(it.pick)li.append(mk('span','pick',"Kevin's pick"));ul.append(li)}
+    card.append(ul);const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
+  else{const p=mk('p','soon','Deals coming soon. ');p.append(link(st.more,'See '+st.name+' deals now'));card.append(p)}
+  box.append(card)}
+const g=$('mn-gas'),G=N.gas;g.append(mk('h3','','Gas prices'));const big=mk('div','gasbig');big.append(mk('b','','$'+G.metro),mk('span','','Metro Detroit average, regular'));g.append(big);
+const row=mk('div','gasrow');row.append(mk('span','','Michigan $'+G.mi),mk('span','','Week ago $'+G.week),mk('span','','Year ago $'+G.year));g.append(row);
+const gp=mk('p','');gp.append('For the cheapest stations near you, check the free GasBuddy app. ');gp.append(link(G.src,'AAA Michigan prices'));g.append(gp);
+const t=$('mn-tips');t.append(mk('h3','','Ways to save'));const tu=mk('ul');for(const x of N.tips){const li=mk('li');li.append(x.t+' ');if(x.url)li.append(link(x.url,'More'));tu.append(li)}t.append(tu);
+const f=$('mn-food');f.append(mk('h3','','Local food help'));const fu=mk('ul');for(const x of N.food){const li=mk('li');li.append(link(x.url,x.t));if(x.ph){li.append(' · ');const a=link('tel:'+x.ph.replace(/\D/g,''),x.ph);li.append(a)}if(x.d)li.append(mk('div','note',x.d));fu.append(li)}f.append(fu);
+if(N.movers.length){const m=$('mn-movers');m.hidden=false;m.append(mk('h3','','Market movers this week'));const mu=mk('ul');for(const x of N.movers){const li=mk('li');li.append(x.t+' ');if(x.url)li.append(link(x.url,'Source'));mu.append(li)}m.append(mu,mk('p','note','Not investment advice.'))}
+if(N.salvation.show){const s=$('mn-salv');s.hidden=false;s.append(N.salvation.t+' ');s.append(link(N.salvation.url,'The Salvation Army, Mt. Clemens'))}
+}
 }catch(err){console.warn("Site feature skipped:",err)}</script>
 </body>
 </html>
