@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Construction Calculator | Kevin's Got You Covered</title>
+<meta name="description" content="Free construction calculator from Kevin's Got You Covered: feet and inch math, paint, drywall, concrete bags, flooring, mulch and gravel, deck boards, fence and stairs. Works offline. Add it to your phone's home screen.">
+<link rel="canonical" href="https://kevinsgotyoucoveredmi.com/calculator">
+<meta name="theme-color" content="#b3261e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin's Got You Covered">
+<meta property="og:title" content="Free Construction Calculator | Kevin's Got You Covered">
+<meta property="og:description" content="Paint, drywall, concrete, flooring, mulch, deck, fence, stairs and feet-inch math. Free, works offline, goes on your home screen.">
+<meta property="og:url" content="https://kevinsgotyoucoveredmi.com/calculator">
+<meta property="og:image" content="https://kevinsgotyoucoveredmi.com/icons/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/calc-192.png">
+<link rel="apple-touch-icon" href="/icons/calc-apple-touch.png">
+<link rel="manifest" href="/calculator.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kevin's Calc">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#b3261e;--red2:#8f1d17;--ink:#1c1c1c;--bg:#ffffff;--soft:#f4f1ec;--line:#d9d3c9;--blue:#1f5fa0;--muted:#555;--field:#fff;--gold:#ffd84d}
+@media(prefers-color-scheme:dark){:root{--red2:#2a0f0d;--ink:#f2efe9;--bg:#141313;--soft:#1f1d1c;--line:#3a3532;--blue:#7fb2e6;--muted:#b9b3ab;--field:#262322}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0}
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:17px;color:#fff}
+.logo svg{width:32px;height:32px;flex:0 0 auto}
+.call{background:#fff;color:var(--red);text-decoration:none;font-weight:900;border-radius:12px;padding:9px 14px;font-size:15px;white-space:nowrap}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.hero{display:flex;gap:16px;align-items:center;margin:6px 0 14px}
+.hero img{width:96px;height:96px;border-radius:50%;border:4px solid var(--red);object-fit:cover;flex:0 0 auto}
+.hero h1{font-size:clamp(28px,6vw,42px)}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.install{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.install b{display:block;font-size:18px;margin-bottom:4px}
+.install ol{margin:6px 0 0;padding-left:22px}.install li{margin:3px 0}
+.install .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:13px 18px;font:900 17px Archivo,system-ui,sans-serif;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1c1c1c}
+.btn:focus-visible,.pick button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 20px}
+.pick button{appearance:none;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:16px;padding:14px 12px;font:800 16px Archivo,system-ui,sans-serif;text-align:left;cursor:pointer;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.pick button small{font-weight:600;color:var(--muted);font-size:13px}
+.pick button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.pick button[aria-pressed=true] small{color:#ffe9e7}
+.calc{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:18px 16px}
+.calc h2{font-size:clamp(24px,5vw,32px);margin-bottom:4px}
+.calc .lead{margin:0 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 12px;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px}
+input,select{font:700 19px Archivo,system-ui,sans-serif;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);width:100%;min-height:50px}
+.fi{display:flex;gap:6px}.fi input{width:50%}
+.fi3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px}
+.room{border:2px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:10px;position:relative}
+.room .rx{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer;line-height:1;padding:4px 8px}
+.room h3{font-size:15px;margin:0 0 8px;color:var(--red)}
+.check{flex-direction:row;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:4px 0 12px}
+.check input{width:26px;height:26px;min-height:0;accent-color:var(--red);flex:0 0 auto}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.ops button{appearance:none;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;font:900 30px Archivo,system-ui,sans-serif;min-height:62px;cursor:pointer}
+.ops button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.out{background:var(--bg);border:3px solid var(--red);border-radius:16px;padding:16px;margin-top:14px}
+.big{font-size:clamp(30px,8vw,46px);font-weight:900;line-height:1.05;color:var(--red);margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-weight:600}
+.list{margin:12px 0 0;padding-left:22px}.list li{margin:4px 0;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{flex:1 1 140px}
+details.how{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.how summary{font-weight:900;cursor:pointer;color:var(--blue)}
+details.how p,details.how li{font-size:15px;color:var(--muted)}
+.kev{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px;border-radius:14px;background:var(--red);color:#fff}
+.kev img{width:54px;height:54px;border-radius:50%;border:3px solid #fff;object-fit:cover;flex:0 0 auto}
+.kev p{margin:0;font-weight:700}.kev a{color:#fff;font-weight:900;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c1c1c;color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.err{color:var(--red);font-weight:800;margin:8px 0 0}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 30px}
+footer a{font-weight:800}
+[hidden]{display:none!important}
+.standalone .install{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="Kevin's Got You Covered, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
+    <span>Kevin's Got You Covered</span>
+  </a>
+  <a class="call" href="sms:+15862757067">Text Kevin</a>
+</header>
+
+<main class="wrap" id="main">
+  <div class="hero">
+    <img src="/photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="96" height="96">
+    <div>
+      <h1>Kevin's Construction Calculator</h1>
+      <p>Free for everyone. Big buttons, works with no signal, and it goes right on your phone's home screen.</p>
+    </div>
+  </div>
+
+  <section class="install" id="install" aria-labelledby="inst-h">
+    <b id="inst-h">Put it on your phone</b>
+    <div class="row" id="inst-btn-row" hidden><button type="button" class="btn gold" id="inst-btn">Install the calculator</button></div>
+    <div id="inst-ios">
+      <span><strong>iPhone or iPad (Safari):</strong></span>
+      <ol><li>Tap the <strong>Share</strong> button (the square with the arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>. Kevin's Calc shows up with your apps.</li></ol>
+    </div>
+    <div id="inst-and">
+      <span><strong>Android (Chrome):</strong></span>
+      <ol><li>Tap the <strong>⋮</strong> menu at the top right.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong>.</li></ol>
+    </div>
+    <p class="note">After the first visit it works with no internet, like in a basement or out in the yard.</p>
+  </section>
+
+  <nav class="pick" aria-label="Pick a calculator" id="pick">
+    <button type="button" data-c="tape">Feet &amp; inches<small>Add, subtract, split</small></button>
+    <button type="button" data-c="paint">Paint<small>Walls, ceilings, coats</small></button>
+    <button type="button" data-c="drywall">Drywall<small>Sheets, mud, tape</small></button>
+    <button type="button" data-c="concrete">Concrete<small>Slabs, footings, posts</small></button>
+    <button type="button" data-c="floor">Flooring &amp; tile<small>Sq ft and boxes</small></button>
+    <button type="button" data-c="yard">Mulch, gravel, soil<small>Yards and bags</small></button>
+    <button type="button" data-c="deck">Deck boards<small>Boards and screws</small></button>
+    <button type="button" data-c="fence">Fence<small>Posts, rails, pickets</small></button>
+    <button type="button" data-c="stairs">Stairs<small>Rise, run, steps</small></button>
+  </nav>
+
+  <!-- FEET & INCHES -->
+  <section class="calc" id="c-tape" hidden aria-labelledby="h-tape">
+    <h2 id="h-tape">Feet &amp; inches math</h2>
+    <p class="lead">Tape measure math down to 1/16 in. Use × and ÷ to multiply a length or split it into equal parts.</p>
+    <div class="grid" style="grid-template-columns:1fr">
+      <label>First length<span class="fi3"><input inputmode="decimal" id="ta-ft" placeholder="ft" aria-label="First length feet"><input inputmode="decimal" id="ta-in" placeholder="in" aria-label="First length inches"><select id="ta-fr" aria-label="First length fraction"></select></span></label>
+    </div>
+    <div class="ops" role="group" aria-label="Math">
+      <button type="button" data-op="+" aria-pressed="true" aria-label="Add">+</button><button type="button" data-op="-" aria-pressed="false" aria-label="Subtract">−</button><button type="button" data-op="*" aria-pressed="false" aria-label="Multiply">×</button><button type="button" data-op="/" aria-pressed="false" aria-label="Divide">÷</button>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr" id="tb-len">
+      <label>Second length<span class="fi3"><input inputmode="decimal" id="tb-ft" placeholder="ft" aria-label="Second length feet"><input inputmode="decimal" id="tb-in" placeholder="in" aria-label="Second length inches"><select id="tb-fr" aria-label="Second length fraction"></select></span></label>
+    </div>
+    <div class="grid" id="tb-num" hidden>
+      <label><span id="tb-num-l">Times how many?</span><input inputmode="decimal" id="tb-n" placeholder="2"></label>
+    </div>
+    <div class="out" aria-live="polite"><p class="big" id="t-big">0"</p><p class="sub" id="t-sub"></p>
+      <div class="acts"><button type="button" class="btn ghost" id="t-use">Use as first length</button><button type="button" class="btn ghost" id="t-clear">Clear</button></div>
+    </div>
+    <details class="how"><summary>How it works</summary><p>Everything is turned into inches, worked out, then shown back as feet, inches and the nearest 1/16 in. Splitting into equal parts divides the length by the number of parts. The decimal and millimeter lines are there for saws and tools that read decimals.</p></details>
+  </section>
+
+  <!-- PAINT -->
+  <section class="calc" id="c-paint" hidden aria-labelledby="h-paint">
+    <h2 id="h-paint">Paint</h2>
+    <p class="lead">Enter each room's size. Doors and windows come off the wall area.</p>
+    <div id="p-rooms"></div>
+    <button type="button" class="btn ghost" id="p-add">+ Add another room</button>
+    <div class="grid" style="margin-top:12px">
+      <label>Coats<select id="p-coats"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <label>Coverage (sq ft per gallon)<input inputmode="decimal" id="p-cov" value="350"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="p-ceil">Paint the ceilings too</label>
+    <label class="check"><input type="checkbox" id="p-prime">Add one coat of primer</label>
+    <label class="check"><input type="checkbox" id="p-waste" checked>Add 10% extra for touch-ups and spills</label>
+    <div class="out" aria-live="polite"><p class="big" id="p-big"></p><p class="sub" id="p-sub"></p><ul class="list" id="p-list"></ul><div class="acts" data-acts="paint"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Wall area = 2 × (length + width) × height, for each room.</li><li>Each door takes off 21 sq ft (3 ft × 7 ft). Each window takes off 15 sq ft (3 ft × 5 ft).</li><li>Ceiling area = length × width.</li><li>Gallons = area × coats ÷ coverage.</li><li>Most cans say 250 to 400 sq ft per gallon. Check the label on your can and type that number in. Rough or new drywall soaks up more.</li></ul></details>
+  </section>
+
+  <!-- DRYWALL -->
+  <section class="calc" id="c-drywall" hidden aria-labelledby="h-drywall">
+    <h2 id="h-drywall">Drywall</h2>
+    <p class="lead">Sheets, joint compound, tape and screws for the walls and ceilings you're hanging.</p>
+    <div id="d-rooms"></div>
+    <button type="button" class="btn ghost" id="d-add">+ Add another room</button>
+    <div class="grid" style="margin-top:12px">
+      <label>Sheet size<select id="d-sheet"><option value="32">4 × 8 ft</option><option value="40">4 × 10 ft</option><option value="48">4 × 12 ft</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="d-ceil">Ceilings too</label>
+    <label class="check"><input type="checkbox" id="d-open">Take off doors and windows</label>
+    <label class="check"><input type="checkbox" id="d-waste" checked>Add 10% for waste and cuts</label>
+    <div class="out" aria-live="polite"><p class="big" id="d-big"></p><p class="sub" id="d-sub"></p><ul class="list" id="d-list"></ul><div class="acts" data-acts="drywall"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Area = walls (2 × (length + width) × height) plus ceilings (length × width) if checked.</li><li>Sheets = area ÷ sheet size (32, 40 or 48 sq ft), rounded up.</li><li>Per 1,000 sq ft of drywall, USG's finishing guide lists about 370 ft of paper tape, 138 lb of regular all-purpose ready-mix compound and 2.7 lb of drywall screws (screws 16 in apart on walls, 12 in on ceilings). These are rough figures and change with how you finish.</li><li>A 4.5-gallon pail of regular all-purpose compound weighs about 63 lb (Lowe's listing). Lightweight mud weighs less per pail, so check the label.</li><li>Many pros don't take off small openings, because those cut pieces turn into scrap anyway.</li></ul></details>
+  </section>
+
+  <!-- CONCRETE -->
+  <section class="calc" id="c-concrete" hidden aria-labelledby="h-concrete">
+    <h2 id="h-concrete">Concrete</h2>
+    <p class="lead">Cubic yards for a truck, or how many bags to grab.</p>
+    <div class="grid"><label>What are you pouring?<select id="k-shape"><option value="slab">Slab or pad</option><option value="footing">Footing (long trench)</option><option value="post">Post holes</option></select></label></div>
+    <div id="k-slab">
+      <div class="grid">
+        <label>Length<span class="fi"><input inputmode="decimal" id="k-l-ft" placeholder="ft"><input inputmode="decimal" id="k-l-in" placeholder="in"></span></label>
+        <label>Width<span class="fi"><input inputmode="decimal" id="k-w-ft" placeholder="ft"><input inputmode="decimal" id="k-w-in" placeholder="in"></span></label>
+        <label><span id="k-t-l">Thickness (in)</span><input inputmode="decimal" id="k-t" value="4"></label>
+      </div>
+    </div>
+    <div id="k-post" hidden>
+      <div class="grid">
+        <label>Hole width (in)<input inputmode="decimal" id="k-dia" value="10"></label>
+        <label>Hole depth (in)<input inputmode="decimal" id="k-dep" value="42"></label>
+        <label>Number of holes<input inputmode="numeric" id="k-n" value="1"></label>
+        <label>Post in the hole<select id="k-pst"><option value="0">None (solid pier)</option><option value="3.5" selected>4×4 post</option><option value="5.5">6×6 post</option></select></label>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="k-waste" checked>Add 10% for spills and uneven ground</label>
+    <div class="out" aria-live="polite"><p class="big" id="k-big"></p><p class="sub" id="k-sub"></p><ul class="list" id="k-list"></ul><div class="acts" data-acts="concrete"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Slab or footing: length × width × (thickness ÷ 12) = cubic feet. Cubic feet ÷ 27 = cubic yards.</li><li>Post hole: 3.1416 × (width ÷ 2)² × depth, minus the post, in cubic inches. Divide by 1,728 for cubic feet.</li><li>Bag yields from Quikrete's Concrete Mix data sheet: 80 lb ≈ 0.60 cu ft, 60 lb ≈ 0.45 cu ft, 50 lb ≈ 0.375 cu ft. Other brands and fast-setting mixes can differ, so check the bag.</li><li>Michigan's building code puts footings for buildings at least 42 in below grade (Mich. Admin. Code R 408.30449). For fence posts and small jobs, check with your city.</li></ul></details>
+  </section>
+
+  <!-- FLOORING -->
+  <section class="calc" id="c-floor" hidden aria-labelledby="h-floor">
+    <h2 id="h-floor">Flooring &amp; tile</h2>
+    <p class="lead">Square feet and boxes for vinyl plank, laminate, tile, carpet tile and more.</p>
+    <div id="f-rooms"></div>
+    <button type="button" class="btn ghost" id="f-add">+ Add another room</button>
+    <div class="grid" style="margin-top:12px">
+      <label>Sq ft per box (on the box)<input inputmode="decimal" id="f-box" placeholder="e.g. 23.4"></label>
+      <label>Extra for cuts<select id="f-w"><option value="0">None</option><option value="0.10" selected>10% (straight lay)</option><option value="0.15">15% (diagonal or pattern)</option></select></label>
+    </div>
+    <div class="out" aria-live="polite"><p class="big" id="f-big"></p><p class="sub" id="f-sub"></p><ul class="list" id="f-list"></ul><div class="acts" data-acts="floor"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Area = length × width for each room, added up.</li><li>Order = area × (1 + extra). 10% covers cuts on a straight lay. Diagonal tile and patterns waste more, so use 15%.</li><li>Boxes = order ÷ sq ft per box, rounded up. The sq ft per box is printed on every box and changes by product.</li><li>Buy all your boxes from the same lot number so the color matches.</li></ul></details>
+  </section>
+
+  <!-- YARD -->
+  <section class="calc" id="c-yard" hidden aria-labelledby="h-yard">
+    <h2 id="h-yard">Mulch, gravel &amp; topsoil</h2>
+    <p class="lead">Cubic yards for a delivery, or bags from the store.</p>
+    <div class="grid">
+      <label>Material<select id="y-mat"><option value="mulch">Mulch</option><option value="soil">Topsoil</option><option value="gravel">Gravel or stone</option></select></label>
+      <label>Length<span class="fi"><input inputmode="decimal" id="y-l-ft" placeholder="ft"><input inputmode="decimal" id="y-l-in" placeholder="in"></span></label>
+      <label>Width<span class="fi"><input inputmode="decimal" id="y-w-ft" placeholder="ft"><input inputmode="decimal" id="y-w-in" placeholder="in"></span></label>
+      <label>Depth (in)<input inputmode="decimal" id="y-d" value="3"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="y-waste" checked>Add 10% for settling and spreading</label>
+    <div class="out" aria-live="polite"><p class="big" id="y-big"></p><p class="sub" id="y-sub"></p><ul class="list" id="y-list"></ul><div class="acts" data-acts="yard"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Cubic feet = length × width × (depth ÷ 12). Cubic yards = cubic feet ÷ 27.</li><li>Bags: cubic feet ÷ the bag size (bagged mulch is usually 2 or 3 cu ft, bagged stone often 0.5 cu ft). Check the bag.</li><li>Gravel weighs roughly 1.4 tons per cubic yard, but it changes with the stone, so ask the yard if they sell by the ton.</li><li>Typical depths: mulch 2 to 3 in, gravel paths 2 to 4 in.</li></ul></details>
+  </section>
+
+  <!-- DECK -->
+  <section class="calc" id="c-deck" hidden aria-labelledby="h-deck">
+    <h2 id="h-deck">Deck boards</h2>
+    <p class="lead">Boards and screws for the deck surface. Boards run the long way, across the joists.</p>
+    <div class="grid">
+      <label>Deck length (the way boards run)<span class="fi"><input inputmode="decimal" id="e-l-ft" placeholder="ft"><input inputmode="decimal" id="e-l-in" placeholder="in"></span></label>
+      <label>Deck depth (across the boards)<span class="fi"><input inputmode="decimal" id="e-w-ft" placeholder="ft"><input inputmode="decimal" id="e-w-in" placeholder="in"></span></label>
+      <label>Board width<select id="e-bw"><option value="5.5">6 in board (5-1/2 in actual)</option><option value="3.5">4 in board (3-1/2 in actual)</option></select></label>
+      <label>Gap between boards<select id="e-gap"><option value="0.125">1/8 in (wood)</option><option value="0.1875">3/16 in (composite)</option><option value="0.25">1/4 in</option></select></label>
+      <label>Board length<select id="e-bl"><option>8</option><option>10</option><option selected>12</option><option>16</option><option>20</option></select></label>
+      <label>Joist spacing<select id="e-js"><option value="16">16 in</option><option value="12">12 in</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="e-waste" checked>Add 10% for bad boards and cuts</label>
+    <div class="out" aria-live="polite"><p class="big" id="e-big"></p><p class="sub" id="e-sub"></p><ul class="list" id="e-list"></ul><div class="acts" data-acts="deck"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Rows of boards = deck depth in inches ÷ (board width + gap), rounded up.</li><li>Boards per row = deck length ÷ board length, rounded up. Ends need to meet over a joist.</li><li>Joists = deck length in inches ÷ joist spacing + 1.</li><li>Screws = 2 per board at every joist. Composite boards often need 12 in joist spacing and their own screws or hidden clips, so check the maker's install guide.</li></ul></details>
+  </section>
+
+  <!-- FENCE -->
+  <section class="calc" id="c-fence" hidden aria-labelledby="h-fence">
+    <h2 id="h-fence">Fence</h2>
+    <p class="lead">Posts, rails, pickets and concrete for a wood fence.</p>
+    <div class="grid">
+      <label>Fence length (ft)<input inputmode="decimal" id="n-len" placeholder="ft"></label>
+      <label>Post spacing<select id="n-sp"><option value="8" selected>8 ft</option><option value="6">6 ft</option></select></label>
+      <label>Extra posts (gates, corners)<input inputmode="numeric" id="n-x" value="0"></label>
+      <label>Rails per section<select id="n-r"><option>2</option><option selected>3</option></select></label>
+      <label>Picket width<select id="n-pw"><option value="5.5" selected>6 in (5-1/2 in actual)</option><option value="3.5">4 in (3-1/2 in actual)</option></select></label>
+      <label>Gap between pickets (in)<input inputmode="decimal" id="n-gap" value="0"></label>
+      <label>Hole width (in)<input inputmode="decimal" id="n-hw" value="10"></label>
+      <label>Hole depth (in)<input inputmode="decimal" id="n-hd" value="36"></label>
+      <label>Concrete bag<select id="n-bag"><option value="0.6">80 lb</option><option value="0.45">60 lb</option><option value="0.375" selected>50 lb</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="n-waste" checked>Add 10% extra pickets</label>
+    <div class="out" aria-live="polite"><p class="big" id="n-big"></p><p class="sub" id="n-sub"></p><ul class="list" id="n-list"></ul><div class="acts" data-acts="fence"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Sections = fence length ÷ post spacing, rounded up. Posts = sections + 1 + extra posts.</li><li>Rails = sections × rails per section.</li><li>Pickets = fence length in inches ÷ (picket width + gap), rounded up.</li><li>Concrete per post = hole volume minus a 4×4 post (3-1/2 in square), then divided by the bag yield.</li><li>Call MISS DIG 811 a few days before you dig, it's free and the law in Michigan. Check your city's fence height and permit rules too.</li></ul></details>
+  </section>
+
+  <!-- STAIRS -->
+  <section class="calc" id="c-stairs" hidden aria-labelledby="h-stairs">
+    <h2 id="h-stairs">Stairs</h2>
+    <p class="lead">How many steps, how tall each one is, and how long the stringer runs.</p>
+    <div class="grid">
+      <label>Total rise (floor to floor)<span class="fi"><input inputmode="decimal" id="s-ft" placeholder="ft"><input inputmode="decimal" id="s-in" placeholder="in"></span></label>
+      <label>Tallest step allowed (in)<input inputmode="decimal" id="s-max" value="7.75"></label>
+      <label>Tread depth (in)<input inputmode="decimal" id="s-tr" value="10"></label>
+    </div>
+    <div class="out" aria-live="polite"><p class="big" id="s-big"></p><p class="sub" id="s-sub"></p><ul class="list" id="s-list"></ul><div class="acts" data-acts="stairs"></div></div>
+    <details class="how"><summary>The math behind it</summary><ul><li>Number of risers = total rise ÷ tallest step allowed, rounded up. Each riser = total rise ÷ number of risers.</li><li>Treads = risers − 1 (the top floor is the last step).</li><li>Total run = treads × tread depth. Stringer length = √(rise² + run²).</li><li>The house code most places use (IRC R311.7) allows steps up to 7-3/4 in tall and treads at least 10 in deep. Check with your building department before you build.</li></ul></details>
+  </section>
+
+  <div class="kev" id="kev" hidden>
+    <img src="/photos/kevin-cartoon-thumbs-v2.jpg" alt="" width="54" height="54">
+    <p>Rather not do it yourself? Text Kevin <a href="sms:+15862757067">(586) 275-7067</a> for a free quote.</p>
+  </div>
+  <p class="note">Numbers are estimates from standard figures. Always check the label, the box and your local code before you buy or build.</p>
+</main>
+<footer><a href="/">Kevin's Got You Covered</a> · Macomb County Handyman · <a href="tel:+15862757067">(586) 275-7067</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const v=id=>{const e=$(id);if(!e)return 0;const n=parseFloat(String(e.value).replace(/,/g,''));return isFinite(n)?n:0};
+const ftin=p=>v(p+'-ft')+v(p+'-in')/12;
+const up=n=>Math.ceil(n-1e-9);
+const r1=n=>Math.round(n*10)/10, r2=n=>Math.round(n*100)/100;
+const fmtN=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const plural=(n,a,b)=>n===1?a:(b||a+'s');
+const STORE='kgyc-calc-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(saved))}catch(e){}};
+
+/* fractions */
+const FR=['0','1/16','1/8','3/16','1/4','5/16','3/8','7/16','1/2','9/16','5/8','11/16','3/4','13/16','7/8','15/16'];
+for(const id of ['ta-fr','tb-fr']){const s=$(id);FR.forEach((f,i)=>{const o=document.createElement('option');o.value=i/16;o.textContent=i?f+'"':'0';s.appendChild(o)})}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fmtFI(inches){
+  const neg=inches<0;let t=Math.round(Math.abs(inches)*16);
+  const ft=Math.floor(t/192);t-=ft*192;const i=Math.floor(t/16);let f=t%16;
+  let fs='';if(f){const g=gcd(f,16);fs=(f/g)+'/'+(16/g)}
+  let s='';if(ft)s+=ft+"' ";
+  if(i||fs||!ft)s+=(i?i:(fs?'':'0'))+(i&&fs?' ':'')+fs+'"';
+  return (neg?'−':'')+s.trim();
+}
+
+/* room rows */
+function rooms(prefix,withH,defH){
+  const box=$(prefix+'-rooms');let n=0;
+  function add(vals){
+    n++;const d=document.createElement('div');d.className='room';const k=prefix+'r'+n;
+    d.innerHTML='<h3>Room '+(box.children.length+1)+'</h3><button type="button" class="rx" aria-label="Remove room">×</button><div class="grid">'+
+     '<label>Length<span class="fi"><input inputmode="decimal" data-k="l-ft" placeholder="ft"><input inputmode="decimal" data-k="l-in" placeholder="in"></span></label>'+
+     '<label>Width<span class="fi"><input inputmode="decimal" data-k="w-ft" placeholder="ft"><input inputmode="decimal" data-k="w-in" placeholder="in"></span></label>'+
+     (withH?'<label>Wall height (ft)<input inputmode="decimal" data-k="h" value="'+defH+'"></label><label>Doors<input inputmode="numeric" data-k="dr" value="1"></label><label>Windows<input inputmode="numeric" data-k="wn" value="1"></label>':'')+
+     '</div>';
+    if(vals)for(const inp of d.querySelectorAll('input'))if(vals[inp.dataset.k]!=null)inp.value=vals[inp.dataset.k];
+    d.querySelector('.rx').addEventListener('click',()=>{if(box.children.length>1){d.remove();renum();run()}else{for(const i of d.querySelectorAll('input'))if(i.dataset.k!=='h')i.value='';run()}});
+    box.appendChild(d);
+  }
+  function renum(){[...box.children].forEach((d,i)=>d.querySelector('h3').textContent='Room '+(i+1))}
+  function read(){return [...box.children].map(d=>{const g=k=>{const e=d.querySelector('[data-k="'+k+'"]');const x=e?parseFloat(e.value):0;return isFinite(x)?x:0};
+    return {L:g('l-ft')+g('l-in')/12,W:g('w-ft')+g('w-in')/12,H:g('h'),dr:g('dr'),wn:g('wn')}})}
+  function dump(){return [...box.children].map(d=>{const o={};for(const i of d.querySelectorAll('input'))o[i.dataset.k]=i.value;return o})}
+  const s=saved['rooms-'+prefix];if(s&&s.length)s.forEach(add);else add();
+  $(prefix+'-add').addEventListener('click',()=>{add();box.lastElementChild.querySelector('input').focus();run()});
+  return {read,dump};
+}
+const R={p:rooms('p',true,8),d:rooms('d',true,8),f:rooms('f',false)};
+
+/* output helpers */
+const lists={};
+function show(key,big,sub,items,title){
+  const pre={paint:'p',drywall:'d',concrete:'k',floor:'f',yard:'y',deck:'e',fence:'n',stairs:'s'}[key];
+  $(pre+'-big').textContent=big;$(pre+'-sub').textContent=sub||'';
+  const ul=$(pre+'-list');ul.textContent='';for(const t of items){const li=document.createElement('li');li.textContent=t;ul.appendChild(li)}
+  lists[key]={title,items:[big].concat(items)};
+}
+function listText(key){const L=lists[key];if(!L)return '';return "Kevin's Construction Calculator: "+L.title+'\n'+L.items.map(t=>'- '+t).join('\n')+'\n\nkevinsgotyoucoveredmi.com/calculator'}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+for(const box of document.querySelectorAll('[data-acts]')){
+  const key=box.dataset.acts;
+  const c=document.createElement('button');c.type='button';c.className='btn';c.textContent='Copy shopping list';
+  c.addEventListener('click',async()=>{toast(await copy(listText(key))?'Shopping list copied':'Could not copy, try Share')});
+  const s=document.createElement('button');s.type='button';s.className='btn ghost';s.textContent=navigator.share?'Share list':'Text list to myself';
+  s.addEventListener('click',()=>{const t=listText(key);if(navigator.share){navigator.share({title:"Shopping list",text:t}).catch(()=>{})}else{location.href='sms:?&body='+encodeURIComponent(t)}});
+  box.append(c,s);
+}
+
+/* FEET & INCHES */
+let op='+';
+const opBtns=[...document.querySelectorAll('.ops button')];
+opBtns.forEach(b=>b.addEventListener('click',()=>{op=b.dataset.op;opBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));saved.op=op;save();tape()}));
+const lenOf=p=>v(p+'-ft')*12+v(p+'-in')+parseFloat($(p+'-fr').value||0);
+let tapeAns=0;
+function tape(){
+  const a=lenOf('ta');const lenMode=op==='+'||op==='-';
+  $('tb-len').hidden=!lenMode;$('tb-num').hidden=lenMode;$('tb-num-l').textContent=op==='*'?'Times how many?':'Split into how many equal parts?';
+  let r,sub='';
+  if(lenMode){const b=lenOf('tb');r=op==='+'?a+b:a-b}
+  else{const n=v('tb-n');if(!n){r=a;sub=op==='*'?'Type how many times.':'Type how many parts.'}else r=op==='*'?a*n:a/n;
+    if(op==='/'&&n>1)sub='Each part. Marks from the start: '+Array.from({length:Math.min(n-1,12)},(_,i)=>fmtFI(r*(i+1))).join(', ')+(n-1>12?' …':'')}
+  tapeAns=r;$('t-big').textContent=fmtFI(r);
+  const line=r2(r)+' in · '+(Math.round(r/12*1000)/1000)+' ft · '+Math.round(r*25.4)+' mm';
+  $('t-sub').textContent=sub?line+'\n'+sub:line;$('t-sub').style.whiteSpace='pre-line';
+}
+$('t-use').addEventListener('click',()=>{const t=Math.round(Math.abs(tapeAns)*16)/16;const ft=Math.floor(t/12);let rem=t-ft*12;const i=Math.floor(rem);const f=Math.round((rem-i)*16)/16;
+  $('ta-ft').value=ft||'';$('ta-in').value=i||'';$('ta-fr').value=f;for(const id of ['tb-ft','tb-in','tb-n'])$(id).value='';$('tb-fr').value=0;remember();tape();$('tb-ft').focus()});
+$('t-clear').addEventListener('click',()=>{for(const id of ['ta-ft','ta-in','tb-ft','tb-in','tb-n'])$(id).value='';$('ta-fr').value=0;$('tb-fr').value=0;remember();tape()});
+
+/* PAINT */
+function paint(){
+  const rs=R.p.read();let walls=0,ceil=0;
+  for(const r of rs){if(!r.L||!r.W)continue;walls+=Math.max(0,2*(r.L+r.W)*(r.H||8)-21*r.dr-15*r.wn);ceil+=r.L*r.W}
+  const coats=+$('p-coats').value,cov=v('p-cov')||350,w=$('p-waste').checked?1.1:1;
+  const doCeil=$('p-ceil').checked;
+  if(!walls){show('paint','Enter a room size','Length and width, in feet and inches.',[],'Paint');return}
+  const wg=walls*coats/cov*w, cg=doCeil?ceil*coats/cov*w:0, pg=$('p-prime').checked?(walls+(doCeil?ceil:0))/cov*w:0;
+  const buy=g=>{if(g<=0)return'';const q=up(g*4);const gal=Math.floor(q/4),qt=q%4;if(qt>=3)return (gal+1)+' '+plural(gal+1,'gallon');return (gal?gal+' '+plural(gal,'gallon'):'')+(gal&&qt?' + ':'')+(qt?qt+' '+plural(qt,'quart'):'')};
+  const items=['Wall paint: '+buy(wg)+' ('+r1(wg)+' gal needed)'];
+  if(cg)items.push('Ceiling paint: '+buy(cg)+' ('+r1(cg)+' gal needed)');
+  if(pg)items.push('Primer: '+buy(pg)+' ('+r1(pg)+' gal needed)');
+  if(wg>=4.5)items.push('Tip: at this size, compare the price of a 5-gallon bucket.');
+  items.push('Rollers, roller covers, a brush, tape, drop cloths');
+  show('paint',r1(wg+cg+pg)+' gallons total',fmtN(Math.round(walls))+' sq ft of walls'+(doCeil?' + '+fmtN(Math.round(ceil))+' sq ft of ceiling':'')+', '+coats+' '+plural(coats,'coat'),items,'Paint');
+}
+/* DRYWALL */
+function drywall(){
+  const rs=R.d.read();let a=0;const open=$('d-open').checked,ce=$('d-ceil').checked;
+  for(const r of rs){if(!r.L||!r.W)continue;a+=2*(r.L+r.W)*(r.H||8);if(open)a-=21*r.dr+15*r.wn;if(ce)a+=r.L*r.W}
+  a=Math.max(0,a);
+  if(!a){show('drywall','Enter a room size','Length and width, in feet and inches.',[],'Drywall');return}
+  const w=$('d-waste').checked?1.1:1,sz=+$('d-sheet').value,sheets=up(a*w/sz);
+  const mud=a*0.138*w,tape=a*0.37*w,scr=a*0.0027*w;
+  const lbl={32:'4×8',40:'4×10',48:'4×12'}[sz];
+  show('drywall',sheets+' '+lbl+' '+plural(sheets,'sheet'),fmtN(Math.round(a))+' sq ft to cover',
+   [sheets+' sheets of '+lbl+' drywall',up(mud/63)+' '+plural(up(mud/63),'pail')+' of all-purpose joint compound (about '+Math.round(mud)+' lb)',up(tape/250)+' '+plural(up(tape/250),'roll')+' of 250 ft paper tape (about '+Math.round(tape)+' ft)',r1(Math.max(scr,0.1))+' lb of drywall screws','Corner bead for outside corners (measure them)'],'Drywall');
+}
+/* CONCRETE */
+function concrete(){
+  const shape=$('k-shape').value;$('k-slab').hidden=shape==='post';$('k-post').hidden=shape!=='post';
+  $('k-t-l').textContent=shape==='footing'?'Depth (in)':'Thickness (in)';
+  let cf=0,desc='';
+  if(shape==='post'){const d=v('k-dia'),dp=v('k-dep'),n=Math.max(0,Math.round(v('k-n'))),ps=+$('k-pst').value;
+    cf=Math.max(0,(Math.PI*(d/2)**2-ps*ps)*dp)/1728*n;desc=n+' '+plural(n,'hole')+', '+d+' in wide × '+dp+' in deep'}
+  else{const L=ftin('k-l'),W=ftin('k-w'),T=v('k-t');cf=L*W*T/12;desc=fmtN(r1(L*W))+' sq ft, '+T+' in '+(shape==='footing'?'deep':'thick')}
+  if(!cf){show('concrete','Enter your sizes','',[],'Concrete');return}
+  cf*=$('k-waste').checked?1.1:1;const yd=cf/27;
+  const b80=up(cf/0.6),b60=up(cf/0.45),b50=up(cf/0.375);
+  const items=[b80+' bags of 80 lb concrete mix','or '+b60+' bags of 60 lb','or '+b50+' bags of 50 lb'];
+  if(shape==='post'){const n=Math.max(1,Math.round(v('k-n')));items.push('That is about '+r1(cf/n/0.6)+' bags of 80 lb per hole')}
+  if(yd>=1)items.push('A yard or more: ask about a ready-mix truck, it can beat bags.');
+  show('concrete',r2(yd)+' cubic yards',desc+' · '+r1(cf)+' cu ft',items,'Concrete');
+}
+/* FLOOR */
+function floor(){
+  const rs=R.f.read();let a=0;for(const r of rs)a+=r.L*r.W;
+  if(!a){show('floor','Enter a room size','Length and width, in feet and inches.',[],'Flooring');return}
+  const w=+$('f-w').value,need=a*(1+w),box=v('f-box');
+  const items=['Order '+fmtN(Math.ceil(need))+' sq ft of flooring'];
+  if(box)items.unshift(up(need/box)+' '+plural(up(need/box),'box','boxes')+' at '+box+' sq ft per box');
+  else items.push('Type the sq ft per box to get the box count');
+  items.push('Underlayment, transitions and quarter round as needed');
+  show('floor',box?up(need/box)+' '+plural(up(need/box),'box','boxes'):fmtN(Math.ceil(need))+' sq ft',fmtN(r1(a))+' sq ft of floor + '+Math.round(w*100)+'% for cuts',items,'Flooring');
+}
+/* YARD */
+function yard(){
+  const L=ftin('y-l'),W=ftin('y-w'),D=v('y-d'),m=$('y-mat').value;
+  let cf=L*W*D/12;if(!cf){show('yard','Enter your sizes','',[],'Mulch, gravel and topsoil');return}
+  cf*=$('y-waste').checked?1.1:1;const yd=cf/27;
+  const name={mulch:'mulch',soil:'topsoil',gravel:'gravel'}[m];
+  const items=[r2(yd)+' cubic yards of '+name+' delivered'];
+  if(m==='gravel'){items.push('About '+r1(yd*1.4)+' tons if sold by weight (ask the yard)');items.push('or '+up(cf/0.5)+' bags of 0.5 cu ft')}
+  else{items.push('or '+up(cf/2)+' bags of 2 cu ft');items.push('or '+up(cf/3)+' bags of 3 cu ft')}
+  show('yard',r2(yd)+' cubic yards',fmtN(r1(L*W))+' sq ft, '+D+' in deep · '+r1(cf)+' cu ft',items,'Mulch, gravel and topsoil');
+}
+/* DECK */
+function deck(){
+  const L=ftin('e-l'),W=ftin('e-w'),bw=+$('e-bw').value,gap=+$('e-gap').value,bl=+$('e-bl').value,js=+$('e-js').value;
+  if(!L||!W){show('deck','Enter your deck size','',[],'Deck boards');return}
+  const rows=up(W*12/(bw+gap)),per=up(L/bl),w=$('e-waste').checked?1.1:1,boards=up(rows*per*w);
+  const joists=Math.floor(L*12/js)+1,screws=rows*joists*2;
+  show('deck',boards+' '+plural(boards,'board')+' ('+bl+' ft)',fmtN(r1(L*W))+' sq ft · '+rows+' rows · '+joists+' joists at '+js+' in',
+   [boards+' deck boards, '+bl+' ft long',fmtN(Math.round(screws*w))+' deck screws (2 per board at each joist)','About '+fmtN(Math.round(rows*L*w))+' linear ft of decking'],'Deck boards');
+}
+/* FENCE */
+function fence(){
+  const len=v('n-len');if(!len){show('fence','Enter the fence length','',[],'Fence');return}
+  const sp=+$('n-sp').value,x=Math.max(0,Math.round(v('n-x'))),rp=+$('n-r').value,pw=+$('n-pw').value,gap=v('n-gap'),hw=v('n-hw'),hd=v('n-hd'),bag=+$('n-bag').value;
+  const sec=up(len/sp),posts=sec+1+x,rails=sec*rp,w=$('n-waste').checked?1.1:1,pk=up(len*12/(pw+gap)*w);
+  const perPost=Math.max(0,(Math.PI*(hw/2)**2-3.5*3.5)*hd)/1728,bags=up(perPost*posts/bag);
+  const bl={0.6:'80',0.45:'60',0.375:'50'}[bag];
+  show('fence',posts+' posts · '+pk+' pickets',len+' ft of fence, '+sec+' '+plural(sec,'section'),
+   [posts+' 4×4 posts',rails+' 2×4 rails, '+sp+' ft long',pk+' pickets',bags+' bags of '+bl+' lb concrete ('+r1(perPost/bag)+' per post)','Exterior screws or nails, and a gate kit if you need one'],'Fence');
+}
+/* STAIRS */
+function stairs(){
+  const rise=v('s-ft')*12+v('s-in'),mx=v('s-max')||7.75,tr=v('s-tr')||10;
+  if(!rise){show('stairs','Enter the total rise','Measure from the lower floor to the top of the upper floor.',[],'Stairs');return}
+  const n=up(rise/mx),rh=rise/n,t=n-1,run=t*tr,str=Math.sqrt(rise*rise+run*run),ang=Math.atan2(rise,run||1)*180/Math.PI;
+  const ok=rh<=7.75+1e-9&&tr>=10;
+  show('stairs',n+' steps up, '+fmtFI(rh)+' each',t+' '+plural(t,'tread')+' at '+fmtFI(tr)+' · '+Math.round(ang)+'° slope',
+   [n+' risers at '+fmtFI(rh)+' ('+r2(rh)+' in)',t+' treads at '+fmtFI(tr),'Total run: '+fmtFI(run),'Stringer length: about '+fmtFI(str)+' (buy longer boards to cut from)',(ok?'Fits the common house code: steps 7-3/4 in or less, treads 10 in or more':'Check this: the common house code wants steps 7-3/4 in or less and treads 10 in or more')],'Stairs');
+}
+
+const RUN={tape,paint,drywall,concrete,floor,yard,deck,fence,stairs};
+let cur=null;
+function run(){if(cur)RUN[cur]();remember()}
+function remember(){
+  for(const e of document.querySelectorAll('.calc [id]')){if((e.tagName==='INPUT'||e.tagName==='SELECT')&&!e.closest('.room'))saved[e.id]=e.type==='checkbox'?e.checked:e.value}
+  saved['rooms-p']=R.p.dump();saved['rooms-d']=R.d.dump();saved['rooms-f']=R.f.dump();save();
+}
+/* restore */
+for(const [k,val] of Object.entries(saved)){const e=$(k);if(!e||k.startsWith('rooms-'))continue;if(e.type==='checkbox')e.checked=!!val;else e.value=val}
+if(saved.op){op=saved.op;opBtns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.op===op))}
+document.querySelector('main').addEventListener('input',run);
+document.querySelector('main').addEventListener('change',run);
+
+/* picker */
+const pickBtns=[...document.querySelectorAll('#pick button')];
+function open(c,scroll){
+  if(!RUN[c])c='tape';cur=c;
+  pickBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+  for(const s of document.querySelectorAll('.calc'))s.hidden=s.id!=='c-'+c;
+  $('kev').hidden=false;RUN[c]();
+  if(scroll){const s=$('c-'+c);s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});s.querySelector('h2').setAttribute('tabindex','-1');s.querySelector('h2').focus({preventScroll:true})}
+}
+pickBtns.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.c);open(b.dataset.c,true)}));
+open((location.hash||'').slice(1)||saved.cur||'tape',false);
+window.addEventListener('hashchange',()=>open(location.hash.slice(1),true));
+pickBtns.forEach(b=>b.addEventListener('click',()=>{saved.cur=b.dataset.c;save()}));
+
+/* install */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone)document.documentElement.classList.add('standalone');
+const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/.test(ua);
+if(ios)$('inst-and').hidden=true;else if(android)$('inst-ios').hidden=true;
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst-btn-row').hidden=false});
+$('inst-btn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null;$('inst-btn-row').hidden=true});
+window.addEventListener('appinstalled',()=>{toast('Installed. Look for Kevin\'s Calc on your home screen.');$('install').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('/calc-sw.js',{scope:'/calculator'}).catch(()=>{})})}
+})();
+</script>
+</body>
+</html>

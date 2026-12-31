@@ -616,6 +616,7 @@ details.qa.need{border-color:#e8b800}
 .qa-pro{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.qa-probadge{background:#1d1d1f;color:#ffd84d;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}.qa-probiz,.qa-prolic{font-size:13px;color:var(--muted);font-weight:700}.qa-procta{display:flex;gap:8px;flex-wrap:wrap}.qa-procta .btn{font-size:13px;padding:6px 12px;min-height:0}
 .projoin{margin-top:28px;padding-top:20px;border-top:2px solid var(--line)}.projoin h3{margin:0 0 6px}
 .safety{background:var(--soft)}
+.calcp{display:flex;gap:18px;align-items:center}.calcp img{width:84px;height:84px;border-radius:20px;flex:0 0 auto;border:3px solid var(--red)}.calcp p{margin:6px 0 12px}@media(max-width:520px){.calcp{align-items:flex-start}.calcp img{width:64px;height:64px}}
 .safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
 .safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
 .safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -649,7 +650,7 @@ document.documentElement.classList.add("js")
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
     <span>Kevin's Got You Covered</span>
   </a></div>
-  <div class="links" role="list"><a role="listitem" href="/" data-tab="home">Home</a><a role="listitem" href="/services" data-tab="services">Services</a><a role="listitem" href="/our-work" data-tab="work">Our work</a><a role="listitem" href="/real-cost" data-tab="cost">Real cost</a><a role="listitem" href="/send-photos" data-tab="send">Send photos</a><a role="listitem" href="/ask-a-pro" data-tab="community">Ask a Pro</a><a role="listitem" href="/jobs" data-tab="jobs">Jobs</a><a role="listitem" href="/about" data-tab="about">About</a></div>
+  <div class="links" role="list"><a role="listitem" href="/" data-tab="home">Home</a><a role="listitem" href="/services" data-tab="services">Services</a><a role="listitem" href="/our-work" data-tab="work">Our work</a><a role="listitem" href="/real-cost" data-tab="cost">Real cost</a><a role="listitem" href="/send-photos" data-tab="send">Send photos</a><a role="listitem" href="/ask-a-pro" data-tab="community">Ask a Pro</a><a role="listitem" href="/jobs" data-tab="jobs">Jobs</a><a role="listitem" href="/calculator">Calculator</a><a role="listitem" href="/about" data-tab="about">About</a></div>
   <div class="navr">
     <a class="btn solid ncall" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(586) 275-7067</span></a>
   </div>
@@ -657,7 +658,7 @@ document.documentElement.classList.add("js")
 <div class="menu-shade" id="menu-shade" hidden></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-head"><b>Menu</b><button type="button" class="menu-x" id="menu-x" aria-label="Close menu">×</button></div>
-  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro (community)</a></li><li><a href="/jobs" data-tab="jobs">Local Jobs</a></li><li><a href="/about" data-tab="about">About Kevin</a></li></ul>
+  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro (community)</a></li><li><a href="/jobs" data-tab="jobs">Local Jobs</a></li><li><a href="/calculator">Free Calculator</a></li><li><a href="/about" data-tab="about">About Kevin</a></li></ul>
   <div class="menu-cta">
     <a class="btn yellow" href="tel:+15862757067">Call Kevin</a>
     <a class="btn red" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20">Text Kevin</a>
@@ -706,6 +707,9 @@ document.documentElement.classList.add("js")
       <ul class="pros-list"></ul>
     </aside>
   </div>
+</section>
+<section class="band calcpromo" aria-labelledby="calcp-h">
+  <div class="wrap calcp"><img src="icons/calc-192.png" alt="" width="84" height="84" loading="lazy" decoding="async"><div><h2 id="calcp-h">Free construction calculator</h2><p>Paint, drywall, concrete bags, flooring, mulch, deck boards, fence and stairs, plus feet-and-inch math. Free, works with no signal, and goes on your phone's home screen.</p><a class="btn solid" href="/calculator">Open the calculator</a></div></div>
 </section>
 <section class="band safety" id="family-safety" aria-labelledby="safe-h">
   <div class="wrap">
@@ -1830,13 +1834,13 @@ addEventListener('load',()=>{setH();setTimeout(top,0)});addEventListener('pagesh
 /* Kevin's Money News. Refresh this list weekly: only real prices read from the stores' own pages, with the date checked. */
 /* GAS board. Prices read from each club's own website. Update the time and prices each check. reg/prem in dollars, e.g. 2.999 */
 var GAS={
-  checked:'Dec 31, 3:25 PM',
+  checked:'Dec 31, 4:50 PM',
   note:'Costco and Sam\'s Club gas stations are closed New Year\'s Day, Jan 1.', /* set to '' when it no longer applies */
   avg:3.38, /* Metro Detroit average, regular, from AAA */
   home:{lat:42.5753,lon:-82.8870,label:'Mount Clemens 48043'}, /* default spot for 'miles away' */
   stations:[
-    {name:'Costco',city:'Roseville',addr:'27118 Gratiot Ave, Roseville, MI 48066',lat:42.4957,lon:-82.9365,reg:2.999,prem:4.099,src:'https://www.costco.com/w/-/mi/roseville/394',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2027118%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
-    {name:'Sam\'s Club',city:'Roseville',addr:'31720 Gratiot Ave, Roseville, MI 48066',lat:42.5292,lon:-82.9128,reg:3.029,prem:4.189,src:'https://www.samsclub.com/club/6662-roseville-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2031720%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
+    {name:'Costco',city:'Roseville',addr:'27118 Gratiot Ave, Roseville, MI 48066',lat:42.4957,lon:-82.9365,reg:3.049,prem:4.199,src:'https://www.costco.com/w/-/mi/roseville/394',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2027118%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
+    {name:'Sam\'s Club',city:'Roseville',addr:'31720 Gratiot Ave, Roseville, MI 48066',lat:42.5292,lon:-82.9128,reg:2.979,prem:4.089,src:'https://www.samsclub.com/club/6662-roseville-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2031720%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
     {name:'Sam\'s Club',city:'Utica',addr:'45600 Utica Park Blvd, Utica, MI 48315',lat:42.6309,lon:-83.0077,reg:3.059,prem:4.169,src:'https://www.samsclub.com/club/6664-utica-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2045600%20Utica%20Park%20Blvd%2C%20Utica%2C%20MI%2048315'},
     {name:'Costco',city:'Shelby Twp (Lakeside)',addr:'45460 Market St, Shelby Township, MI 48315',lat:42.6298,lon:-82.9791,reg:3.099,prem:4.189,src:'https://www.costco.com/w/-/mi/shelby-township/374',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2045460%20Market%20St%2C%20Shelby%20Township%2C%20MI%2048315'},
     {name:'BJ\'s',city:'Chesterfield',addr:'45101 Towne Center Blvd, Chesterfield, MI 48047',lat:42.6315,lon:-82.8444,reg:null,prem:null,src:'https://www.bjs.com/cl/chesterfield/0385',dir:'https://www.google.com/maps/dir/?api=1&destination=BJ%27s%2C%2045101%20Towne%20Center%20Blvd%2C%20Chesterfield%2C%20MI%2048047',note:'Price shows in the BJ\'s app, not on its website. Gas hours Mon to Sat 6:30 am to 10 pm, Sun 6:30 am to 9 pm.'}
