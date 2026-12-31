@@ -27,3 +27,27 @@ Customers send photos, screenshots, sketches and store links through a free Tall
 - Full-size form link: https://tally.so/r/X5EyGd
 - Form id: X5EyGd (embedded in the "Found something you want installed?" box, `id="buy"`)
 - To change the questions, sign in to Tally with Kevin's Gmail and edit the form. The site picks up changes on its own.
+
+## Page layout (tabs)
+
+The page is one file, split into tabs: Home, Services, Our work, Real cost, Send photos, Ask a Pro, About.
+Each tab is a `<div class="view">` in index.html. All the text is in the HTML, so Google can read it. JavaScript shows one tab at a time.
+Links like `#services`, `#cost`, `#buy` or `#measure` open the right tab.
+
+## Real cost calculator
+
+Materials only. Kevin quotes labor job by job, so the tool never shows a labor dollar amount.
+Customers type their own measurements and store prices; nothing is made up.
+
+## Market watch ticker
+
+TradingView ticker tape, loaded only when the visitor scrolls near the bottom. Symbols are in the `cfg` list in the ticker script (search `embed-widget-ticker-tape`).
+If TradingView doesn't load, the ticker hides itself. The green KGYC chip is our own and is not a real stock.
+
+## Ask a Pro (community board)
+
+Uses Cusdis comments. Steps:
+1. Make a free account at cusdis.com with Kevin's Gmail and add a website.
+2. Copy the App ID from the Cusdis dashboard.
+3. In index.html, search `CUSDIS_APP_ID='CUSDIS_APP_ID'` and paste the App ID in place of the second `CUSDIS_APP_ID`.
+Until then, the tab says "Community board opening soon" with a Text Kevin link. Approve or delete posts in the Cusdis dashboard.

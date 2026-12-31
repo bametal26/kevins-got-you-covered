@@ -232,16 +232,14 @@ footer a{color:#fff}
 .tk-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd84d}
 .ticker .tradingview-widget-container{min-height:46px;margin-top:6px}
 .ticker .tradingview-widget-copyright{font-size:11px;padding:0 max(5vw,16px);color:#999}.ticker .tradingview-widget-copyright a{color:#999}
-.callbar{display:none}
+
 .photo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border:2px dashed var(--red);border-radius:18px;padding:clamp(16px,3vw,24px);margin-top:22px}
 .photo>svg{width:56px;height:56px;color:var(--red)}
 .photo h3{margin-bottom:6px}
 .photo .actions{margin-top:14px}
 .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.btn.store{min-height:56px;font-size:18px;color:#fff;border-color:transparent}
-.btn.store.hd{background:#f96302}
-.btn.store.lw{background:#004990}
-.btn.store.mn{background:#0a7a3e}
+.btn.store{min-height:56px;font-size:18px;color:var(--red);border-color:var(--red);background:var(--bg)}
+.btn.store:hover{background:var(--red);color:#fff}
 .tally{margin-top:10px;background:#fff;border-radius:12px;padding:8px}
 .tally iframe{display:block;width:100%;border:0}
 .small{font-size:14px;margin-top:8px}
@@ -253,28 +251,137 @@ footer a{color:#fff}
 @media(max-width:760px){
   .hero,.why,.quote{grid-template-columns:minmax(0,1fr)}
   .row2{grid-template-columns:minmax(0,1fr)}
-  nav .links,nav .btn{display:none}
-  .callbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
-  .callbar a{min-height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:16px;text-decoration:none}
-  .callbar svg{width:20px;height:20px}
-  .callbar .c{background:#ffd84d;color:#1c1c1c}
-  .callbar .t,.callbar .p{background:#fff;color:var(--red)}
+  nav .links{display:none}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+}
+.cost{background:var(--bg)}
+.cost .chips{margin-top:20px}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:20px;align-items:start}
+.calc-in,.calc-out{background:var(--soft);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.calc-in h3{margin:18px 0 8px}.calc-in h3:first-child{margin-top:0}
+.calc-in label{display:grid;gap:6px;font-weight:700;font-size:15px;margin-top:10px}
+.row3{display:grid;gap:10px;grid-template-columns:1fr 1fr 1fr}.calc .row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}
+.room{display:grid;grid-template-columns:1fr 1fr 44px;gap:10px;align-items:end}
+.room button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.btn.ghost{margin-top:12px;color:var(--red);min-height:44px}
+.tick{display:flex!important;align-items:center;gap:10px;margin-top:14px}.tick input{width:22px;height:22px;min-height:0}
+.hint{color:var(--muted);font-size:14px;margin-top:6px}.hint a{color:var(--red);font-weight:700}
+.calc-out{position:sticky;top:76px;border-top:6px solid var(--red)}
+.measure-line{font-weight:800;font-size:17px}
+.bd{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.bd th,.bd td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.bd td{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px}
+.bd td.tbd{font-weight:600;color:var(--muted);white-space:normal;font-size:14px}
+.bd small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.bd tfoot th,.bd tfoot td{border-bottom:0;font-size:20px;font-weight:900;padding-top:14px}
+.nomark{margin-top:14px;font-weight:800;color:var(--red)}
+.labor{margin-top:12px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.labor summary{cursor:pointer;font-weight:800;color:var(--red);min-height:44px;display:flex;align-items:center}
+.labor ul{margin:4px 0 0;padding-left:20px}
+.calc-out .actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:20px;align-items:start}
+.m{background:var(--bg);border-radius:16px;padding:0 16px;border:1px solid var(--line)}
+.m summary{cursor:pointer;font-weight:800;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}.m summary::-webkit-details-marker{display:none}
+.m summary::after{content:"+";font-size:24px;color:var(--red);font-weight:900}.m[open] summary::after{content:"\2212"}
+.m[open]{padding-bottom:16px}.m ol{margin:4px 0 8px;padding-left:22px;display:grid;gap:6px}
+.m svg{width:100%;height:auto;display:block;color:var(--ink)}
+.m p{color:var(--muted);font-size:15px;margin-top:8px}
+@media(max-width:420px){.calc .row2{grid-template-columns:1fr}}
+html.js .view:not(.on){display:none}
+html.js .view.on{animation:vin .3s ease}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.js .view.on{animation:none}}
+nav.top .links{gap:4px}
+nav.top .links a{padding:8px 12px;border-radius:999px;opacity:1;font-weight:700}
+nav.top .links a[aria-current="page"]{background:#fff;color:var(--red);text-decoration:none}
+nav.top .links a:hover{text-decoration:none;background:rgba(255,255,255,.16)}
+nav.top .links a[aria-current="page"]:hover{background:#fff}
+.navr{display:flex;align-items:center;gap:10px}
+.ncall{min-height:44px;padding:0 16px}
+.menu-btn{width:48px;height:48px;border-radius:12px;border:2px solid #fff;background:transparent;display:grid;place-content:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:22px;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
+.menu{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--bg);color:var(--ink);z-index:31;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:-8px 0 28px rgba(0,0,0,.3);overflow-y:auto;animation:slin .25s ease}
+@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.menu{animation:none}.menu-btn span{transition:none}}
+.menu-head{display:flex;align-items:center;justify-content:space-between}
+.menu-x{width:48px;height:48px;border:0;background:var(--soft);color:var(--ink);border-radius:12px;font-size:28px;cursor:pointer}
+.menu ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}
+.menu ul a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:800;font-size:18px}
+.menu ul a[aria-current="page"]{background:var(--red);color:#fff}
+.menu ul a:not([aria-current]):hover{background:var(--soft)}
+.menu-cta{display:grid;gap:10px;margin-top:6px}
+.menu-note{color:var(--muted);font-size:14px;text-align:center}
+.tabbar{display:none}
+.pairs,.gallery{display:grid;grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 2px 14px;gap:14px;scrollbar-width:thin}
+.pairs{grid-auto-columns:min(86%,420px)}
+.gallery{grid-auto-columns:min(64%,270px)}
+.pairs>*,.gallery>*{scroll-snap-align:start}
+.car-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.car-h h3{font-size:20px}
+.car-b{display:flex;gap:8px}
+.car-b button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;font-weight:900;cursor:pointer}
+@media(max-width:900px){.gallery{grid-template-columns:none;gap:12px}}
+@media(max-width:760px){
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:6px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#fff;text-decoration:none;font-weight:800;font-size:11px;text-align:center;line-height:1.1}
+  .tabbar svg{width:22px;height:22px}
+  .tabbar a[aria-current="page"]{background:#fff;color:var(--red)}
+  nav.top .ncall{display:inline-flex;width:48px;padding:0;border-radius:12px}
+  nav.top .ncall span{display:none}
+  nav.top .logo span{font-size:16px}
+  .car-b{display:none}
+}
+
+@media(max-width:760px){.calc{grid-template-columns:1fr}.calc-out{position:static}}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:15px;text-decoration:none;background:var(--bg)}
+.chip:hover{background:var(--red);color:#fff}
+.board{margin-top:18px;background:var(--soft);border-radius:18px;padding:clamp(16px,3vw,26px);min-height:120px}
+.soon{font-size:18px}.soon a{color:var(--red);font-weight:800}
+@media(min-width:761px) and (max-width:1380px){nav.top .ncall span{display:none}nav.top .ncall{width:48px;padding:0;border-radius:12px}}
+@media(min-width:1001px) and (max-width:1200px){nav.top .links a{padding:8px 8px;font-size:14px}nav.top .logo span{display:none}}
+@media(min-width:761px) and (max-width:1000px){
+  nav.top .links{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
+  .tabbar svg{width:22px;height:22px}
+  .tabbar a[aria-current="page"]{background:#fff;color:var(--red)}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav aria-label="Main">
-  <a class="logo" href="#top" aria-label="Kevin's Got You Covered, back to top">
+<nav aria-label="Main" class="top">
+  <a class="logo" href="#home" aria-label="Kevin's Got You Covered, home">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
-    Kevin's Got You Covered
+    <span>Kevin's Got You Covered</span>
   </a>
-  <div class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#buy">Send photos</a><a href="#quote">Free quote</a></div>
-  <a class="btn solid" href="tel:+15862757067">(586) 275-7067</a>
+  <div class="links" role="list"><a role="listitem" href="#home" data-tab="home">Home</a><a role="listitem" href="#services" data-tab="services">Services</a><a role="listitem" href="#work" data-tab="work">Our work</a><a role="listitem" href="#cost" data-tab="cost">Real cost</a><a role="listitem" href="#send" data-tab="send">Send photos</a><a role="listitem" href="#community" data-tab="community">Ask a Pro</a><a role="listitem" href="#about" data-tab="about">About</a></div>
+  <div class="navr">
+    <a class="btn solid ncall" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(586) 275-7067</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
 </nav>
+<div class="menu-shade" id="menu-shade" hidden></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-head"><b>Menu</b><button type="button" class="menu-x" id="menu-x" aria-label="Close menu">×</button></div>
+  <ul><li><a href="#home" data-tab="home">Home</a></li><li><a href="#services" data-tab="services">Services</a></li><li><a href="#work" data-tab="work">Our work</a></li><li><a href="#cost" data-tab="cost">Real cost</a></li><li><a href="#send" data-tab="send">Send photos</a></li><li><a href="#community" data-tab="community">Ask a Pro (community)</a></li><li><a href="#about" data-tab="about">About Kevin</a></li></ul>
+  <div class="menu-cta">
+    <a class="btn yellow" href="tel:+15862757067">Call Kevin</a>
+    <a class="btn red" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20">Text Kevin</a>
+  </div>
+  <p class="menu-note">Open 24/7 · Macomb County</p>
+</div>
 
+
+<main id="main">
+<div class="view on" id="home" data-view="home" aria-label="Home">
 <header class="hero band" id="top">
   <div>
     <h1>Kevin's Got You Covered</h1>
@@ -282,11 +389,11 @@ footer a{color:#fff}
     <p class="lead">Honest handyman work in Macomb County. Kevin helps you save money on materials and gets the job done right.</p>
     <div class="cta">
       <a class="btn yellow" href="tel:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call (586) 275-7067</a>
-      <a class="btn" href="#quote">Get a free quote</a>
+      <a class="btn solid" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20">Text Kevin</a>
+      <a class="btn" href="#buy">Send photos</a>
     </div>
-    <p class="photo-line">Got a photo or a sketch of the job? <a href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20Here%20are%20photos%20of%20a%20job%20I%20need%20done%20%28photos%20attached%29.%20My%20town%20is%3A%20">Text it to Kevin</a> for a faster, more accurate price.</p>
     <p class="proud"><span class="flag" role="img" aria-label="American flag"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i></span>Proudly serving Macomb County · Locally owned</p>
-    <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span></div>
+    <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span><span>No markup on materials</span></div>
   </div>
   <svg class="art" viewBox="0 0 520 400" role="img" aria-label="Drawing of a house with a ladder, a toolbox and tools">
     <defs>
@@ -312,8 +419,6 @@ footer a{color:#fff}
     <g transform="translate(300 322) rotate(8)"><rect x="0" y="0" width="64" height="9" rx="4" fill="#8e9aa6"/><path d="M62 -6a12 12 0 1 1 0 21l6-6v-9z" fill="#8e9aa6"/></g>
   </svg>
 </header>
-
-<main id="main">
 <section class="band save" id="why" aria-labelledby="save-h">
   <div class="wrap">
     <h2 id="save-h">Why people call Kevin</h2>
@@ -326,7 +431,8 @@ footer a{color:#fff}
     </div>
   </div>
 </section>
-
+</div>
+<div class="view" id="v-services" data-view="v-services" aria-label="Services">
 <section class="band" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <h2 id="svc-h">Handyman services in Macomb County</h2>
@@ -352,7 +458,7 @@ footer a{color:#fff}
       <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="in"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 46h12V34h12V22h12V10h8" fill="none" stroke="#9a6a3a" stroke-width="5" stroke-linejoin="round"/><path d="M10 34 42 6" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Stair repair</h3><p>Squeaky or loose treads fixed, and railings and handrails tightened or replaced.</p></div></div>
       <div class="svc has-img" tabindex="0" role="button" aria-expanded="false" data-cat="in" data-img="photos/door.jpg"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M6 30h30l8-8v-6H6z" fill="#8e9aa6"/><rect x="34" y="12" width="14" height="22" rx="5" fill="#b3261e"/><path d="M8 30l3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4" stroke="#8e9aa6" stroke-width="2" fill="none"/></svg><div><h3>Small carpentry and trim</h3><p>Baseboard, door and window trim, loose boards and small builds around the house.</p></div></div>
       <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="inst"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="16" width="28" height="22" rx="2" fill="#c99a62"/><path d="M32 22h8l6 8v8H32z" fill="#b3261e"/><circle cx="14" cy="40" r="5" fill="#2b2b2b"/><circle cx="38" cy="40" r="5" fill="#2b2b2b"/></svg><div><h3>Moving help, heavy items too</h3><p>Tool boxes, shop equipment and appliances moved and set in place, plus an extra set of hands to load and unload.</p></div></div>
-      <div class="svc has-img" tabindex="0" role="button" aria-expanded="false" data-cat="in pop" data-img="photos/basement-floor-coating-done.jpg"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 34 26 22l22 12-22 12z" fill="#8e9aa6"/><path d="M4 34 26 22l22 12" fill="none" stroke="#5f6b76" stroke-width="2"/><rect x="30" y="4" width="10" height="16" rx="2" fill="#b3261e"/><path d="M35 20v10" stroke="#2b2b2b" stroke-width="3"/></svg><div><h3>Garage floor epoxy</h3><p>Garage floors cleaned, prepped and coated for a tough, easy-to-clean finish.</p></div></div>
+      <div class="svc has-img" tabindex="0" role="button" aria-expanded="false" data-cat="in" data-img="photos/basement-floor-coating-done.jpg"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 34 26 22l22 12-22 12z" fill="#8e9aa6"/><path d="M4 34 26 22l22 12" fill="none" stroke="#5f6b76" stroke-width="2"/><rect x="30" y="4" width="10" height="16" rx="2" fill="#b3261e"/><path d="M35 20v10" stroke="#2b2b2b" stroke-width="3"/></svg><div><h3>Garage floor epoxy</h3><p>Garage floors cleaned, prepped and coated for a tough, easy-to-clean finish.</p></div></div>
       <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="in out"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="6" width="36" height="40" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><path d="M26 6v40M8 26h36" stroke="#2b2b2b" stroke-width="3"/><rect x="11" y="9" width="12" height="14" fill="#bfe0f5"/><rect x="29" y="29" width="12" height="14" fill="#bfe0f5"/></svg><div><h3>Window repair</h3><p>Stuck, drafty or hard-to-lock windows fixed: hardware, balances, screens and seals.</p></div></div>
       <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="out"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 8h44v36H4z" fill="#d9d3c9"/><path d="M4 16h44M4 24h44M4 32h44M4 40h44" stroke="#8e9aa6" stroke-width="2"/><rect x="18" y="20" width="16" height="8" fill="#b3261e"/></svg><div><h3>Siding repair</h3><p>Loose, cracked or missing siding pieces replaced and secured.</p></div></div>
       <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="in inst"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="22" r="16" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><circle cx="26" cy="22" r="6" fill="none" stroke="#8e9aa6" stroke-width="2"/><circle cx="36" cy="14" r="2.5" fill="#b3261e"/><path d="M14 44h24" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Smoke and CO detectors</h3><p>Battery and plug-in smoke and carbon monoxide detectors installed, tested and given fresh batteries.</p></div></div>
@@ -364,13 +470,14 @@ footer a{color:#fff}
       <div class="svc has-img" tabindex="0" role="button" aria-expanded="false" data-cat="out" data-img="photos/yard-after-fence-lawn.jpg"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M2 30c8-4 16 4 24 0s16-4 24 0v16H2z" fill="#3f7d3a"/><path d="M6 38h40" stroke="#8e9aa6" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M14 8c0 6-5 8-5 12a5 5 0 0 0 10 0c0-4-5-6-5-12z" fill="#1f5fa0"/></svg><div><h3>Yard drainage fixes</h3><p>Soggy or flooding yard? Downspout extensions, low spots regraded, and small French drain or dry well trenches to move water away from the house.</p></div></div>
       <div class="svc has-img" tabindex="0" role="button" aria-expanded="false" data-cat="out" data-img="photos/tree-planting.jpg"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 6c10 0 16 8 14 16-1 6-7 10-14 10s-13-4-14-10C10 14 16 6 26 6z" fill="#3f7d3a"/><rect x="23" y="30" width="6" height="14" fill="#7a4a24"/><path d="M8 46h36" stroke="#7a4a24" stroke-width="4" stroke-linecap="round"/></svg><div><h3>Tree planting and yard cleanup</h3><p>New trees planted, plus small branch and brush cleanup from the ground. No big removals or climbing.</p></div></div>
       <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="in out"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="6" width="36" height="40" rx="3" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><path d="M15 18l4 4 8-8M15 32l4 4 8-8" fill="none" stroke="#b3261e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 20h8M31 34h8" stroke="#2b2b2b" stroke-width="3"/></svg><div><h3>Project planning help</h3><p>Planning a bigger job? Kevin helps you map it out, explains which city permits it may need, and points you to licensed electricians, plumbers or the power company for the parts he can't do. He's been through a full home renovation from start to finish.</p></div></div>
-      <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="in out pop"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="3" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><path d="M16 18h20M16 26h20M16 34h12" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Honey-do lists</h3><p>Save up the small stuff and get the whole list done in one visit.</p></div></div>
+      <div class="svc" tabindex="0" role="button" aria-expanded="false" data-cat="in out"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="3" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><path d="M16 18h20M16 26h20M16 34h12" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Honey-do lists</h3><p>Save up the small stuff and get the whole list done in one visit.</p></div></div>
     </div>
     <p class="svc-more"><button type="button" class="btn ghost" id="svc-all">See all 25 services</button></p>
     <p class="note"><b>Bigger electrical, plumbing or remodel work?</b> Kevin takes the small stuff himself and points you to a licensed pro for the big jobs.</p>
   </div>
 </section>
-
+</div>
+<div class="view" id="v-work" data-view="v-work" aria-label="Our work">
 <section class="band" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <h2 id="work-h">Kevin's recent work</h2>
@@ -381,60 +488,110 @@ footer a{color:#fff}
       <button type="button" data-f="outdoor" aria-pressed="false">Outdoor</button>
       <button type="button" data-f="indoor" aria-pressed="false">Indoor</button>
     </div>
+    <div class="car-h"><h3>Before and after</h3><div class="car-b"><button type="button" data-car="pairs" data-d="-1" aria-label="Previous">‹</button><button type="button" data-car="pairs" data-d="1" aria-label="Next">›</button></div></div>
     <div class="pairs" id="pairs"></div>
+    <div class="car-h"><h3>More of Kevin's work <span class="hint">· swipe for more</span></h3><div class="car-b"><button type="button" data-car="gallery" data-d="-1" aria-label="Previous">‹</button><button type="button" data-car="gallery" data-d="1" aria-label="Next">›</button></div></div>
     <div class="gallery" id="gallery"></div>
     <noscript><p class="sub">Turn on JavaScript to see Kevin's job photos.</p></noscript>
   </div>
 </section>
-
-<section class="band" style="background:var(--soft)" aria-labelledby="why-h">
-  <div class="wrap why">
-    <div>
-      <h2 id="why-h">One guy you can count on</h2>
-      <ul>
-        <li><span class="check" aria-hidden="true">✓</span><span><b>The guy you call is the guy who shows up</b>Kevin works on his own, so you always know who's in your home.</span></li>
-        <li><span class="check" aria-hidden="true">✓</span><span><b>Call any time, day or night</b>Open 24 hours, 7 days a week. Something goes wrong at 2 AM? Call Kevin. After-hours rates apply.</span></li>
-        <li><span class="check" aria-hidden="true">✓</span><span><b>Small jobs welcome</b>The fixes bigger outfits won't bother with are exactly what Kevin likes to do.</span></li>
-        <li><span class="check" aria-hidden="true">✓</span><span><b>Price first, then the work</b>You know the cost before anything starts. No surprises.</span></li>
-        <li><span class="check" aria-hidden="true">✓</span><span><b>Local</b>Based in Macomb County and working for neighbors.</span></li>
-      </ul>
-    </div>
-    <svg viewBox="0 0 420 300" role="img" aria-label="Drawing of a tool belt with a tape measure, screwdriver and level">
-      <ellipse cx="210" cy="272" rx="170" ry="14" fill="#000" opacity=".12"/>
-      <path d="M40 110q170 40 340 0v40q-170 40-340 0z" fill="#7a4a24"/>
-      <path d="M40 110q170 40 340 0v12q-170 40-340 0z" fill="#9a6a3a"/>
-      <rect x="196" y="122" width="30" height="30" rx="4" fill="none" stroke="#c9c2b6" stroke-width="6"/>
-      <path d="M80 140h90l-10 110H90z" fill="#b3261e"/><path d="M80 140h90l-3 30H83z" fill="#8f1d17"/>
-      <path d="M250 140h95l-12 105h-72z" fill="#b3261e"/><path d="M250 140h95l-3 30h-89z" fill="#8f1d17"/>
-      <rect x="100" y="60" width="12" height="90" rx="5" fill="#ffd84d"/><rect x="103" y="40" width="6" height="28" fill="#8e9aa6"/>
-      <circle cx="148" cy="120" r="28" fill="#ffd84d"/><circle cx="148" cy="120" r="11" fill="#2b2b2b"/>
-      <rect x="270" y="70" width="60" height="18" rx="3" fill="#1f5fa0" transform="rotate(-70 300 79)"/>
-      <rect x="292" y="74" width="16" height="9" rx="2" fill="#bfe0f5" transform="rotate(-70 300 79)"/>
-    </svg>
-  </div>
-</section>
-
-<section class="band" id="how" aria-labelledby="how-h">
+</div>
+<div class="view" id="v-cost" data-view="v-cost" aria-label="Real cost">
+<section class="band cost" id="cost" aria-labelledby="cost-h">
   <div class="wrap">
-    <h2 id="how-h">How it works</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Tell Kevin what needs doing</h3><p>Call, text or send the quote form below. Photos or a quick sketch of the job are encouraged: they help Kevin give you the right price.</p></div>
-      <div class="step"><div class="n">2</div><h3>Get your price</h3><p>Kevin tells you the cost and a time that works before any work starts.</p></div>
-      <div class="step"><div class="n">3</div><h3>Consider it covered</h3><p>Kevin shows up, does the job right and cleans up after.</p></div>
+    <h2 id="cost-h">See the real cost</h2>
+    <p class="sub">No made-up numbers. Measure your room, look up the price at Home Depot, Lowe's or Menards, and see exactly where your money goes before you call.</p>
+    <div class="stores">
+      <a class="btn store" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot ↗</a>
+      <a class="btn store" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's ↗</a>
+      <a class="btn store" href="https://www.menards.com" target="_blank" rel="noopener">Menards ↗</a>
+    </div>
+    <div class="chips" role="group" aria-label="Pick a job">
+      <button type="button" data-job="floor" aria-pressed="true">New flooring</button>
+      <button type="button" data-job="paint" aria-pressed="false">Paint a room</button>
+      <button type="button" data-job="drywall" aria-pressed="false">Drywall patch</button>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <div data-panel="floor">
+          <h3>1. Measure each room</h3>
+          <p class="hint">Measure wall to wall in feet. 10 ft 6 in = 10.5. L-shaped room? Split it into two rectangles. <a href="#measure">How to measure</a></p>
+          <div id="rooms"></div>
+          <button type="button" class="btn ghost" id="add-room">+ Add another room</button>
+          <h3>2. From the product page</h3>
+          <div class="row2">
+            <label>Sq ft per box<input id="f-box" inputmode="decimal" placeholder="e.g. 20.5"></label>
+            <label>Extra for cuts and waste (%)<input id="f-waste" inputmode="decimal" value="10"></label>
+          </div>
+          <div class="row2">
+            <label>Store price<input id="f-price" inputmode="decimal" placeholder="Type the price"></label>
+            <label>Price is
+              <select id="f-unit"><option value="sqft">per sq ft</option><option value="box">per box</option></select>
+            </label>
+          </div>
+          <label>Supplies: underlayment, transitions, trim ($)<input id="f-sup" inputmode="decimal" placeholder="Add these up from the store, or leave blank"></label>
+        </div>
+        <div data-panel="paint" hidden>
+          <h3>1. Measure the room</h3>
+          <p class="hint">In feet. <a href="#measure">How to measure</a></p>
+          <div class="row3">
+            <label>Length<input id="p-l" inputmode="decimal" placeholder="ft"></label>
+            <label>Width<input id="p-w" inputmode="decimal" placeholder="ft"></label>
+            <label>Wall height<input id="p-h" inputmode="decimal" value="8"></label>
+          </div>
+          <div class="row3">
+            <label>Doors<input id="p-doors" inputmode="numeric" value="1"></label>
+            <label>Windows<input id="p-win" inputmode="numeric" value="1"></label>
+            <label>Coats<input id="p-coats" inputmode="numeric" value="2"></label>
+          </div>
+          <label class="tick"><input type="checkbox" id="p-ceil"> Paint the ceiling too</label>
+          <h3>2. From the paint can or product page</h3>
+          <div class="row2">
+            <label>Sq ft per gallon<input id="p-cov" inputmode="decimal" placeholder="Printed on the can"></label>
+            <label>Price per gallon<input id="p-price" inputmode="decimal" placeholder="Type the price"></label>
+          </div>
+          <label>Supplies: tape, rollers, plastic, patch ($)<input id="p-sup" inputmode="decimal" placeholder="Add these up from the store, or leave blank"></label>
+        </div>
+        <div data-panel="drywall" hidden>
+          <h3>1. Count the holes</h3>
+          <div class="row2">
+            <label>How many patches<input id="d-n" inputmode="numeric" value="1"></label>
+            <label>Biggest one is
+              <select id="d-size"><option value="small">Small (under 6 in)</option><option value="medium">Medium (6 to 16 in)</option><option value="large">Large (bigger than 16 in)</option></select>
+            </label>
+          </div>
+          <h3>2. From the store</h3>
+          <div class="row2">
+            <label>Patch kit or drywall piece, each ($)<input id="d-price" inputmode="decimal" placeholder="Type the price"></label>
+            <label>Mud, tape and sanding sponge ($)<input id="d-sup" inputmode="decimal" placeholder="Or leave blank"></label>
+          </div>
+          <p class="hint">Patches usually need a second visit after the mud dries.</p>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="measure-line" id="c-sum">Enter your measurements to see the numbers.</p>
+        <table class="bd">
+          <tbody id="c-rows"></tbody>
+          <tfoot><tr><th scope="row">Materials total</th><td id="c-total">$0.00</td></tr></tfoot>
+        </table>
+        <p class="nomark">Buy it yourself at store price. No markup on materials.</p>
+        <div class="labor">
+          <p><b>Labor:</b> Kevin quotes each job after a quick look, with a straight price and no surprises.</p>
+          <details><summary>What goes into a labor price</summary>
+            <ul><li>Time on the job</li><li>Trips and gas</li><li>Tools and wear</li><li>Insurance</li><li>Cleanup and haul-away</li></ul>
+          </details>
+        </div>
+        <p class="hint">Prices come from what you type. Nothing here is made up.</p>
+        <div class="actions">
+          <a class="btn red" id="c-sms" href="sms:+15862757067">Send this to Kevin for a labor quote</a>
+          <a class="btn" id="c-form" href="https://tally.so/r/X5EyGd" target="_blank" rel="noopener" style="color:var(--red)">Send with photos</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<section class="band area" id="area" aria-labelledby="area-h">
-  <div class="wrap">
-    <h2 id="area-h">Serving all of Macomb County, Michigan</h2>
-    <p class="sub">Not sure if you're in the area? Just ask.</p>
-    <ul class="towns">
-      <li>Mount Clemens</li><li>Clinton Township</li><li>Sterling Heights</li><li>Warren</li><li>Shelby Township</li><li>Macomb Township</li><li>Chesterfield</li><li>Harrison Township</li><li>St. Clair Shores</li><li>Roseville</li><li>Fraser</li><li>Eastpointe</li><li>Utica</li><li>New Baltimore</li><li>Washington Township</li><li>Romeo</li>
-    </ul>
-  </div>
-</section>
-
+</div>
+<div class="view" id="send" data-view="send" aria-label="Send photos">
 <section class="band" id="quote" aria-labelledby="quote-h">
   <div class="wrap quote">
     <div>
@@ -457,9 +614,9 @@ footer a{color:#fff}
           <h3>Found something you want installed?</h3>
           <p>Find it at the store, copy the link or take a screenshot, then send it to Kevin below. Buy it yourself and Kevin installs it, or ask Kevin to pick it up for you (small pickup fee).</p>
           <div class="stores">
-            <a class="btn store hd" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot</a>
-            <a class="btn store lw" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's</a>
-            <a class="btn store mn" href="https://www.menards.com" target="_blank" rel="noopener">Menards</a>
+            <a class="btn store" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot ↗</a>
+            <a class="btn store" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's ↗</a>
+            <a class="btn store" href="https://www.menards.com" target="_blank" rel="noopener">Menards ↗</a>
           </div>
           <h3 id="send-h" style="margin-top:22px">Send Kevin your project</h3>
           <p>Upload photos, screenshots, sketches or store links. It goes straight to Kevin.</p>
@@ -498,7 +655,133 @@ footer a{color:#fff}
     </form>
   </div>
 </section>
-
+<section class="band" id="measure" aria-labelledby="measure-h" style="background:var(--soft)">
+  <div class="wrap">
+    <h2 id="measure-h">How to measure and take photos</h2>
+    <p class="sub">Tap a card. A few numbers and good photos let Kevin price the job without a trip out.</p>
+    <div class="mgrid">
+      <details class="m">
+        <summary>Measure a room (floors, paint)</summary>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Room seen from above with length and width arrows">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b3261e"/></marker></defs>
+          <rect x="30" y="20" width="180" height="110" fill="#b3261e" fill-opacity=".08" stroke="currentColor" stroke-width="4"/>
+          <path d="M30 145H210" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <path d="M224 20V130" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <text x="120" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Length</text>
+          <text x="120" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">L x W = sq ft</text>
+        </svg>
+        <p>Measure wall to wall at the longest point, both ways. Multiply length by width. Do each room or closet on its own.</p>
+      </details>
+      <details class="m">
+        <summary>Measure a doorway</summary>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Doorway with width measured at top, middle and bottom">
+          <path d="M80 150V20H160V150" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path d="M84 32H156M84 85H156M84 140H156" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <path d="M178 20V150" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <text x="186" y="90" font-size="13" font-weight="700" fill="currentColor">Height</text>
+        </svg>
+        <p>Measure the width at the top, middle and bottom, and the height on both sides. Send the smallest numbers.</p>
+      </details>
+      <details class="m">
+        <summary>Measure a wall for a TV or shelf</summary>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Wall with a TV outline and a measurement from the floor">
+          <path d="M20 150H220" stroke="currentColor" stroke-width="4"/>
+          <rect x="70" y="35" width="110" height="64" rx="4" fill="none" stroke="currentColor" stroke-width="4"/>
+          <circle cx="125" cy="67" r="4" fill="#b3261e"/>
+          <path d="M50 148V67" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <rect x="190" y="118" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>
+          <text x="197" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Outlet</text>
+        </svg>
+        <p>Measure from the floor to where you want the middle of it. Note the screen size and where the outlet is.</p>
+      </details>
+      <details class="m">
+        <summary>Measure a window or screen</summary>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Window with width and height measured in three places">
+          <rect x="60" y="20" width="120" height="120" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path d="M120 20V140M60 80H180" stroke="currentColor" stroke-width="2"/>
+          <path d="M64 30H176M64 132H176" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <path d="M70 24V136M170 24V136" stroke="#b3261e" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        </svg>
+        <p>Measure inside the frame: width at the top, middle and bottom, height on the left, middle and right. Send the smallest of each.</p>
+      </details>
+      <details class="m tips">
+        <summary>Photo tips so Kevin can price it</summary>
+        <ol>
+          <li><b>One wide shot</b> from the doorway so he sees the whole space.</li>
+          <li><b>One close-up</b> of the problem: the hole, the damage, the old part.</li>
+          <li><b>Tape measure in the shot</b>, pulled out across the thing you measured.</li>
+          <li><b>Show the corners and outlets</b> near the work, and any label or model number.</li>
+          <li><b>Turn the lights on</b> or shoot in daylight.</li>
+        </ol>
+        <p>iPhones have a built-in Measure app for a quick check. Use a tape for the final numbers.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+<div class="view" id="community" data-view="community" aria-label="Ask a Pro">
+<section class="band" aria-labelledby="com-h">
+  <div class="wrap">
+    <h2 id="com-h">Ask a Pro · Neighbors helping neighbors</h2>
+    <p class="sub">Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful; posts are reviewed to keep out spam.</p>
+    <div class="chips" id="com-chips" role="group" aria-label="Start a post">
+      <a class="chip" data-start="Fix-it question: " href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20have%20a%20fix-it%20question%3A%20">Ask a fix-it question</a>
+      <a class="chip" data-start="Contractor looking for help: " href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%27m%20a%20contractor%20looking%20for%20help%20with%20a%20job%3A%20">Contractor looking for help</a>
+      <a class="chip" data-start="Got time to help: " href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%27m%20a%20local%20tradesperson%20with%20some%20time%20to%20help%3A%20">Got time to help</a>
+    </div>
+    <p class="hint" id="com-tip" hidden></p>
+    <div class="board" id="com-board">
+      <p class="soon" id="com-soon"><b>Community board opening soon.</b> <a href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20have%20a%20question%3A%20">Text Kevin your question.</a></p>
+    </div>
+  </div>
+</section>
+</div>
+<div class="view" id="about" data-view="about" aria-label="About Kevin">
+<section class="band" style="background:var(--soft)" aria-labelledby="why-h">
+  <div class="wrap why">
+    <div>
+      <h2 id="why-h">One guy you can count on</h2>
+      <ul>
+        <li><span class="check" aria-hidden="true">✓</span><span><b>The guy you call is the guy who shows up</b>Kevin works on his own, so you always know who's in your home.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span><b>Call any time, day or night</b>Open 24 hours, 7 days a week. Something goes wrong at 2 AM? Call Kevin. After-hours rates apply.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span><b>Small jobs welcome</b>The fixes bigger outfits won't bother with are exactly what Kevin likes to do.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span><b>Price first, then the work</b>You know the cost before anything starts. No surprises.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span><b>Local</b>Based in Macomb County and working for neighbors.</span></li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 420 300" role="img" aria-label="Drawing of a tool belt with a tape measure, screwdriver and level">
+      <ellipse cx="210" cy="272" rx="170" ry="14" fill="#000" opacity=".12"/>
+      <path d="M40 110q170 40 340 0v40q-170 40-340 0z" fill="#7a4a24"/>
+      <path d="M40 110q170 40 340 0v12q-170 40-340 0z" fill="#9a6a3a"/>
+      <rect x="196" y="122" width="30" height="30" rx="4" fill="none" stroke="#c9c2b6" stroke-width="6"/>
+      <path d="M80 140h90l-10 110H90z" fill="#b3261e"/><path d="M80 140h90l-3 30H83z" fill="#8f1d17"/>
+      <path d="M250 140h95l-12 105h-72z" fill="#b3261e"/><path d="M250 140h95l-3 30h-89z" fill="#8f1d17"/>
+      <rect x="100" y="60" width="12" height="90" rx="5" fill="#ffd84d"/><rect x="103" y="40" width="6" height="28" fill="#8e9aa6"/>
+      <circle cx="148" cy="120" r="28" fill="#ffd84d"/><circle cx="148" cy="120" r="11" fill="#2b2b2b"/>
+      <rect x="270" y="70" width="60" height="18" rx="3" fill="#1f5fa0" transform="rotate(-70 300 79)"/>
+      <rect x="292" y="74" width="16" height="9" rx="2" fill="#bfe0f5" transform="rotate(-70 300 79)"/>
+    </svg>
+  </div>
+</section>
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Tell Kevin what needs doing</h3><p>Call, text or send the quote form below. Photos or a quick sketch of the job are encouraged: they help Kevin give you the right price.</p></div>
+      <div class="step"><div class="n">2</div><h3>Get your price</h3><p>Kevin tells you the cost and a time that works before any work starts.</p></div>
+      <div class="step"><div class="n">3</div><h3>Consider it covered</h3><p>Kevin shows up, does the job right and cleans up after.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band area" id="area" aria-labelledby="area-h">
+  <div class="wrap">
+    <h2 id="area-h">Serving all of Macomb County, Michigan</h2>
+    <p class="sub">Not sure if you're in the area? Just ask.</p>
+    <ul class="towns">
+      <li>Mount Clemens</li><li>Clinton Township</li><li>Sterling Heights</li><li>Warren</li><li>Shelby Township</li><li>Macomb Township</li><li>Chesterfield</li><li>Harrison Township</li><li>St. Clair Shores</li><li>Roseville</li><li>Fraser</li><li>Eastpointe</li><li>Utica</li><li>New Baltimore</li><li>Washington Township</li><li>Romeo</li>
+    </ul>
+  </div>
+</section>
 <section class="band contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <h2 id="contact-h">Reach Kevin</h2>
@@ -510,6 +793,14 @@ footer a{color:#fff}
     </div>
   </div>
 </section>
+</div>
+
+
+
+
+
+
+
 </main>
 
 <section class="ticker" id="ticker" aria-label="Market watch">
@@ -529,11 +820,8 @@ footer a{color:#fff}
   <button type="button" class="next" id="lb-n" aria-label="Next photo">&#8250;</button>
 </div>
 
-<div class="callbar" aria-label="Contact Kevin">
-  <a class="c" href="tel:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
-  <a class="t" href="sms:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z"/></svg>Text</a>
-  <a class="p" href="#buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4zm3 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Send photos</a>
-</div>
+
+<nav class="tabbar" aria-label="Sections"><a href="#services" data-tab="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.7 19 13.6 9.9c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Services</a><a href="#work" data-tab="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/></svg>Our work</a><a href="#cost" data-tab="cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h8V5zm0 7v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2zm-6 4v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2z"/></svg>Real cost</a><a href="#send" data-tab="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4zm3 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Photos</a><a href="#community" data-tab="community"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 5v2h10V8zm0 4v2h7v-2z"/></svg>Ask a Pro</a><a href="#about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>About</a></nav>
 
 <script>
 {
@@ -617,9 +905,9 @@ for(const r of document.querySelectorAll('.ba input'))r.addEventListener('input'
 /* filters */
 let filter='all';
 const cards=()=>[...document.querySelectorAll('#work .card')];
-for(const b of document.querySelectorAll('.chips button'))b.addEventListener('click',()=>{
+for(const b of document.querySelectorAll('#work .chips button'))b.addEventListener('click',()=>{
   filter=b.dataset.f;
-  for(const o of document.querySelectorAll('.chips button'))o.setAttribute('aria-pressed',String(o===b));
+  for(const o of document.querySelectorAll('#work .chips button'))o.setAttribute('aria-pressed',String(o===b));
   for(const c of cards())c.hidden=!(filter==='all'||c.dataset.tags.split(' ').includes(filter));
 });
 /* fade in */
@@ -682,5 +970,113 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 }
 }
 </script>
+<script>
+/* "See the real cost" calculator. Materials only: Kevin quotes labor job by job,
+   so this tool never shows a labor dollar amount. */
+{
+const $=id=>document.getElementById(id);
+if($('cost')){
+const num=id=>{const v=parseFloat(String($(id).value).replace(/[$,\s]/g,''));return isFinite(v)&&v>=0?v:0};
+const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const r1=v=>Math.round(v*10)/10;
+let job='floor';
+const rooms=$('rooms');let rn=0;
+const addRoom=()=>{rn++;const d=document.createElement('div');d.className='room';
+  d.innerHTML=`<label>Room ${rn} length (ft)<input inputmode="decimal" class="rl" placeholder="e.g. 12"></label><label>Width (ft)<input inputmode="decimal" class="rw" placeholder="e.g. 10.5"></label><button type="button" aria-label="Remove room ${rn}">×</button>`;
+  d.querySelector('button').addEventListener('click',()=>{d.remove();calc()});rooms.appendChild(d)};
+addRoom();$('add-room').addEventListener('click',()=>{addRoom();rooms.lastElementChild.querySelector('input').focus()});
+const val=el=>{const v=parseFloat(String(el.value).replace(/[,\s]/g,''));return isFinite(v)&&v>0?v:0};
+function compute(){
+  if(job==='floor'){
+    let sq=0,n=0;for(const r of rooms.children){const a=val(r.querySelector('.rl'))*val(r.querySelector('.rw'));if(a){sq+=a;n++}}
+    const waste=num('f-waste'),need=sq*(1+waste/100),box=num('f-box'),price=num('f-price'),unit=$('f-unit').value;
+    const boxes=box?Math.ceil(need/box):0;
+    let mat=0;if(price){if(unit==='box')mat=boxes*price;else mat=(box?boxes*box:need)*price}
+    return {sum:sq?`${n} room${n>1?'s':''}: ${r1(sq)} sq ft, ${r1(need)} sq ft with ${waste}% extra${boxes?`, ${boxes} boxes`:''}`:'',
+      mat,matNote:unit==='box'&&!box&&price?'Add sq ft per box to count boxes':(boxes?`${boxes} boxes`:''),sup:num('f-sup'),
+      text:`Flooring. ${n} room(s), ${r1(sq)} sq ft (${r1(need)} with ${waste}% extra)${boxes?`, ${boxes} boxes at ${box} sq ft each`:''}.${price?` Store price ${money(price)} per ${unit==='box'?'box':'sq ft'}.`:''}`};
+  }
+  if(job==='paint'){
+    const L=num('p-l'),W=num('p-w'),H=num('p-h')||8,doors=num('p-doors'),win=num('p-win'),coats=Math.max(1,num('p-coats')||1),ceil=$('p-ceil').checked;
+    const wall=Math.max(0,2*(L+W)*H-doors*21-win*15),ceilA=ceil?L*W:0,area=wall+ceilA;
+    const cov=num('p-cov'),gal=cov?Math.ceil(area*coats/cov):0,price=num('p-price');
+    return {sum:L&&W?`${r1(wall)} sq ft of wall${ceil?` + ${r1(ceilA)} sq ft of ceiling`:''}, ${coats} coat${coats>1?'s':''}${gal?`: about ${gal} gallon${gal>1?'s':''}`:''}`:'',
+      mat:gal*price,matNote:gal?`${gal} gallons`:(price&&!cov?'Add sq ft per gallon from the can':''),sup:num('p-sup'),
+      text:`Paint a room. ${L} x ${W} ft, ${H} ft walls, ${doors} door(s), ${win} window(s), ${coats} coat(s)${ceil?', ceiling too':''}. About ${r1(area)} sq ft${gal?`, ${gal} gallon(s)`:''}.${price?` Paint ${money(price)} per gallon.`:''}`};
+  }
+  const n=Math.max(0,Math.round(num('d-n'))),size=$('d-size').value,price=num('d-price');
+  const label={small:'small (under 6 in)',medium:'medium (6 to 16 in)',large:'large (over 16 in)'}[size];
+  return {sum:n?`${n} patch${n>1?'es':''}, biggest is ${label}`:'',mat:n*price,matNote:n&&price?`${n} x ${money(price)}`:'',sup:num('d-sup'),
+    text:`Drywall patch. ${n} patch(es), biggest is ${label}.`};
+}
+function calc(){
+  const c=compute();
+  $('c-rows').innerHTML=`<tr><th scope="row">Materials<small>${c.matNote||'From the store price you typed'}</small></th><td>${money(c.mat)}</td></tr>
+<tr><th scope="row">Supplies<small>From what you typed</small></th><td>${money(c.sup)}</td></tr>`;
+  $('c-total').textContent=money(c.mat+c.sup);
+  $('c-sum').textContent=c.sum||'Enter your measurements to see the numbers.';
+  const msg=['Hi Kevin, I used the cost tool on your website.',c.text,`Materials ${money(c.mat)}, supplies ${money(c.sup)}, materials total ${money(c.mat+c.sup)}.`,'Can you give me a labor quote? My town is: '].join('\n');
+  $('c-sms').href='sms:+15862757067?&body='+encodeURIComponent(msg);
+}
+for(const b of document.querySelectorAll('#cost .chips button'))b.addEventListener('click',()=>{
+  job=b.dataset.job;for(const o of document.querySelectorAll('#cost .chips button'))o.setAttribute('aria-pressed',String(o===b));
+  for(const p of document.querySelectorAll('#cost [data-panel]'))p.hidden=p.dataset.panel!==job;calc()});
+$('cost').addEventListener('input',calc);$('cost').addEventListener('change',calc);
+calc();
+}
+}
+</script>
+<script>
+{
+const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('[data-tab]')];
+const show=(hash,scroll)=>{
+  const el=hash&&document.getElementById(hash.slice(1));
+  const v=(el&&el.closest('.view'))||views[0];
+  for(const x of views)x.classList.toggle('on',x===v);
+  const key=v.id.replace(/^v-/,'');
+  for(const t of tabs){if(t.dataset.tab===key)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+  if(scroll){if(el&&el!==v&&!el.matches('.view > section:first-child')){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
+};
+const go=h=>{if(location.hash!==h)history.pushState(null,'',h);show(h,true)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;const el=document.getElementById(h.slice(1));if(!el||!el.closest('.view'))return;e.preventDefault();closeMenu();go(h)});
+addEventListener('popstate',()=>show(location.hash,true));
+show(location.hash,!!location.hash);
+/* menu */
+const btn=document.getElementById('menu-btn'),menu=document.getElementById('menu'),shade=document.getElementById('menu-shade'),x=document.getElementById('menu-x');
+const focusables=()=>[...menu.querySelectorAll('a,button')];
+function openMenu(){menu.hidden=false;shade.hidden=false;btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Close menu');document.body.style.overflow='hidden';(menu.querySelector('[aria-current]')||focusables()[0]).focus()}
+function closeMenu(){if(menu.hidden)return;menu.hidden=true;shade.hidden=true;btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');document.body.style.overflow='';btn.focus({preventScroll:true})}
+btn.addEventListener('click',()=>menu.hidden?openMenu():closeMenu());
+x.addEventListener('click',closeMenu);shade.addEventListener('click',closeMenu);
+menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(menu.hidden)return;if(e.key==='Escape'){e.preventDefault();closeMenu()}
+  if(e.key==='Tab'){const f=focusables(),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+/* carousels */
+for(const b of document.querySelectorAll('[data-car]'))b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.car);c.scrollBy({left:c.clientWidth*.85*+b.dataset.d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+}
+</script>
+<script>
+/* Community board (Cusdis). Paste the App ID from the Cusdis dashboard here.
+   While it says CUSDIS_APP_ID, the page shows "Community board opening soon" instead. */
+const CUSDIS_APP_ID='CUSDIS_APP_ID';
+{
+const live=CUSDIS_APP_ID&&CUSDIS_APP_ID!=='CUSDIS_APP_ID';
+const board=document.getElementById('com-board'),tip=document.getElementById('com-tip');
+let loaded=false;
+const load=()=>{if(!live||loaded)return;loaded=true;
+  board.innerHTML='<div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="'+CUSDIS_APP_ID+'" data-page-id="community" data-page-url="https://kevinsgotyoucoveredmi.com/#community" data-page-title="Ask a Pro"></div>';
+  const sc=document.createElement('script');sc.src='https://cusdis.com/js/cusdis.es.js';sc.async=true;sc.defer=true;
+  sc.onerror=()=>{loaded=false;board.innerHTML=document.getElementById('com-soon-tpl').innerHTML};document.body.appendChild(sc)};
+if(live){
+  for(const c of document.querySelectorAll('#com-chips .chip'))c.addEventListener('click',e=>{e.preventDefault();const t=c.dataset.start;
+    tip.hidden=false;tip.textContent='Start your post with "'+t+'" in the comment box below.';
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{tip.textContent='Copied "'+t+'". Paste it in the comment box below.'},()=>{})});
+  const v=document.getElementById('community');
+  const chk=()=>{if(v.classList.contains('on'))load()};
+  addEventListener('hashchange',chk);addEventListener('popstate',chk);document.addEventListener('click',()=>setTimeout(chk,0));chk();
+}
+}
+</script>
+<template id="com-soon-tpl"><p class="soon"><b>Community board opening soon.</b> <a href="sms:+15862757067?&amp;body=Hi%20Kevin%2C%20I%20have%20a%20question%3A%20">Text Kevin your question.</a></p></template>
 </body>
 </html>
