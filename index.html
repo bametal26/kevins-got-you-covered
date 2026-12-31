@@ -128,9 +128,11 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .area{background:var(--soft)}
 .towns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
 .towns li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:24px}
-.frame{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:600;padding:16px;background:var(--soft)}
-.frame svg{width:44px;height:44px;margin:0 auto 8px;display:block}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 0}
+figure{margin:0;background:var(--soft);border-radius:16px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+figcaption{padding:10px 14px;font-weight:700;font-size:15px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figcaption{font-size:14px;padding:8px 10px}}
 .quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
 form{display:grid;gap:14px;background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,28px)}
 label{display:grid;gap:6px;font-weight:700;font-size:15px}
@@ -174,7 +176,7 @@ footer a{color:#fff}
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
     Kevin's Got You Covered
   </a>
-  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#quote">Free quote</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#quote">Free quote</a></div>
   <a class="btn solid" href="tel:+15862757067">(586) 275-7067</a>
 </nav>
 
@@ -237,6 +239,19 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">Kevin's recent work</h2>
+    <p class="sub">These are real jobs Kevin did, with more photos coming.</p>
+    <div class="gallery">
+      <figure><img src="photos/shower-tile-niches.jpg" alt="Tiled shower walls with two built-in shelf niches" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Shower tile and built-in niches</figcaption></figure>
+      <figure><img src="photos/door.jpg" alt="Entry door with trim and a keypad deadbolt" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Door, trim and smart lock</figcaption></figure>
+      <figure><img src="photos/smart-lock.jpg" alt="Keypad smart deadbolt and matching knob installed on a door" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Smart lock installed</figcaption></figure>
+      <figure><img src="photos/curtain-rod.jpg" alt="Curtain rod hung level across a wide window" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Curtain rod hung</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band" style="background:var(--soft)" aria-labelledby="why-h">
   <div class="wrap why">
     <div>
@@ -282,18 +297,6 @@ footer a{color:#fff}
     <ul class="towns">
       <li>Mount Clemens</li><li>Clinton Township</li><li>Sterling Heights</li><li>Warren</li><li>Shelby Township</li><li>Macomb Township</li><li>Chesterfield</li><li>Harrison Township</li><li>St. Clair Shores</li><li>Roseville</li><li>Fraser</li><li>Eastpointe</li><li>Utica</li><li>New Baltimore</li><li>Washington Township</li><li>Romeo</li>
     </ul>
-  </div>
-</section>
-
-<section class="band" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <h2 id="work-h">Recent work</h2>
-    <p class="sub">Photos of Kevin's own jobs are on the way.</p>
-    <div class="gallery">
-      <div class="frame"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="23" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 10l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Job photo coming soon</div></div>
-      <div class="frame"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="23" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 10l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Job photo coming soon</div></div>
-      <div class="frame"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="23" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 10l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Job photo coming soon</div></div>
-    </div>
   </div>
 </section>
 
