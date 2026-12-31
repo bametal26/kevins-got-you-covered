@@ -1313,6 +1313,8 @@ else if(figs[0])start(figs[0]);
 /* Cartoon Kevin videos on Home. Add a clip = add one line: {src:'video/name.mp4',cap:'What he is doing'}.
    Clips play in order, then loop back to the first. With no clips, the still picture shows. */
 const KEVIN_CLIPS=[
+  {src:'video/kevin-lands.mp4',cap:'Superhero Kevin lands, ready to work'},
+  {src:'video/kevin-drywall.mp4',cap:'Patching a hole in drywall'},
 ];
 {
 const v=document.querySelector('#kvid video'),poster=document.querySelector('#kvid .kvid-poster'),btn=document.getElementById('kvid-btn'),cap=document.getElementById('kvid-cap');
@@ -1321,7 +1323,7 @@ if(v&&KEVIN_CLIPS.length){
   let i=0,paused=rm.matches,inView=true;
   const load=n=>{i=(n+KEVIN_CLIPS.length)%KEVIN_CLIPS.length;v.src=KEVIN_CLIPS[i].src;cap.textContent=KEVIN_CLIPS[i].cap||"Kevin's Got You Covered";if(!paused&&inView)v.play().catch(()=>{paused=true;setBtn()})};
   const setBtn=()=>{btn.textContent=paused?'▶':'❚❚';btn.setAttribute('aria-label',paused?'Play the video':'Pause the video')};
-  v.hidden=false;btn.hidden=false;v.preload='auto';for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster=poster.getAttribute('src');poster.hidden=true;
+  v.hidden=false;btn.hidden=false;v.preload='auto';for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster.jpg';poster.hidden=true;
   v.addEventListener('ended',()=>load(i+1));
   v.addEventListener('error',()=>{if(KEVIN_CLIPS.length>1)load(i+1);else{v.hidden=true;poster.hidden=false;btn.hidden=true}});
   btn.addEventListener('click',()=>{paused=!paused;setBtn();if(paused)v.pause();else v.play().catch(()=>{})});
