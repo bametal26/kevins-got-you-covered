@@ -192,6 +192,11 @@ textarea{min-height:110px;resize:vertical}
 .card .v{font-size:22px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}
 footer{background:#111;color:#cfcac2;font-size:14px;text-align:center;padding:22px 16px 26px}
 footer a{color:#fff}
+.save{background:var(--bg)}
+.save .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px}
+.save .c{background:var(--soft);border-radius:18px;padding:22px;border-top:6px solid var(--red)}
+.save .c h3{margin-bottom:8px}
+.save .c p{color:var(--muted)}
 .callbar{display:none}
 .photo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border:2px dashed var(--red);border-radius:18px;padding:clamp(16px,3vw,24px);margin-top:22px}
 .photo>svg{width:56px;height:56px;color:var(--red)}
@@ -228,7 +233,7 @@ footer a{color:#fff}
   <div>
     <h1>Kevin's Got You Covered</h1>
     <p class="tag">Macomb County Handyman</p>
-    <p class="lead">Repairs, installs and fix-it jobs around the house, done right by one experienced hand. If it's on your to-do list, Kevin can probably knock it out.</p>
+    <p class="lead">Honest handyman work in Macomb County. Kevin helps you save money on materials and gets the job done right.</p>
     <div class="cta">
       <a class="btn yellow" href="tel:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call (586) 275-7067</a>
       <a class="btn" href="#quote">Get a free quote</a>
@@ -262,6 +267,19 @@ footer a{color:#fff}
 </header>
 
 <main id="main">
+<section class="band save" id="why" aria-labelledby="save-h">
+  <div class="wrap">
+    <h2 id="save-h">Why people call Kevin</h2>
+    <p class="sub">Kevin isn't a big company with a sales team. He's the guy who knows how to get it done and how to keep it from costing you a fortune.</p>
+    <div class="grid4">
+      <div class="c"><h3>You buy the materials, no markup</h3><p>Buy your own materials and Kevin will tell you exactly what to get, where to get it and when it's on sale. You pay store price, not a contractor markup.</p></div>
+      <div class="c"><h3>He'll show you how to save</h3><p>Home Depot, Lowe's, Menards: Kevin knows the sales, the rebates and the cheaper way to do the job, and he'll walk you through it before you buy.</p></div>
+      <div class="c"><h3>He knows people</h3><p>Need something bigger than a handyman job? Kevin will point you to licensed pros he trusts, so you don't get overcharged.</p></div>
+      <div class="c"><h3>Real work, fair price</h3><p>No sales pitch and no padding the bill. Solid work done right, at a price that makes sense.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <h2 id="svc-h">Handyman services in Macomb County</h2>
