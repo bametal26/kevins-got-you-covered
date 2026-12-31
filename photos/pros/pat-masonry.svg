@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" aria-label="Cartoon mason laying a brick wall">
+<style>
+.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shine{animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-700px)}85%,100%{transform:translateX(900px)}}
+.blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.wave{animation:wave 2.4s ease-in-out infinite;transform-box:view-box}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mist circle{animation:mist 1.6s ease-out infinite;opacity:0}
+@keyframes mist{0%{opacity:.85;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(-120px,10px) scale(1.6)}}
+.mist circle:nth-child(2){animation-delay:.3s}.mist circle:nth-child(3){animation-delay:.6s}.mist circle:nth-child(4){animation-delay:.9s}.mist circle:nth-child(5){animation-delay:1.2s}
+.spark{animation:spark 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spark{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1);opacity:1}}
+.brick{animation:lay 9s ease-out infinite;opacity:0}
+@keyframes lay{0%{opacity:0;transform:translateY(-30px)}4%{opacity:1;transform:translateY(0)}88%{opacity:1}96%,100%{opacity:0}}
+</style>
+<defs><clipPath id="c"><rect width="820" height="340" rx="26"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e0"/><stop offset="1" stop-color="#cfe6f5"/></linearGradient></defs>
+<g clip-path="url(#c)">
+<rect width="820" height="340" fill="url(#bg)"/>
+<rect y="292" width="820" height="48" fill="#6b8f4e"/>
+<rect x="24" y="22" width="300" height="74" rx="14" fill="#1b1b1b" opacity=".82"/>
+<text x="44" y="60" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#f2c230" letter-spacing="3">MASONRY</text>
+<text x="44" y="84" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" fill="#fff" letter-spacing="2">BRICK · BLOCK · STONE</text>
+<rect x="36" y="110" width="488" height="182" fill="#d8cfc0"/><rect class="brick" style="animation-delay:0.00s" x="60" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:0.18s" x="122" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:0.36s" x="184" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:0.54s" x="246" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:0.72s" x="308" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:0.90s" x="370" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:1.08s" x="432" y="262" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:1.26s" x="90" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:1.44s" x="152" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:1.62s" x="214" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:1.80s" x="276" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:1.98s" x="338" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:2.16s" x="400" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:2.34s" x="462" y="232" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:2.52s" x="60" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:2.70s" x="122" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:2.88s" x="184" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:3.06s" x="246" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:3.24s" x="308" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:3.42s" x="370" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:3.60s" x="432" y="202" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:3.78s" x="90" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:3.96s" x="152" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:4.14s" x="214" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:4.32s" x="276" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:4.50s" x="338" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:4.68s" x="400" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:4.86s" x="462" y="172" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:5.04s" x="60" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:5.22s" x="122" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:5.40s" x="184" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:5.58s" x="246" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:5.76s" x="308" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:5.94s" x="370" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:6.12s" x="432" y="142" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:6.30s" x="90" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:6.48s" x="152" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:6.66s" x="214" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:6.84s" x="276" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:7.02s" x="338" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:7.20s" x="400" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/><rect class="brick" style="animation-delay:7.38s" x="462" y="112" width="58" height="26" rx="3" fill="#b5452a" stroke="#5a1f12" stroke-width="3"/>
+<g transform="translate(520 292)"><rect x="0" y="-40" width="90" height="40" fill="#8a8f94" stroke="#1b1b1b" stroke-width="4"/><path d="M6 -40 q39 -26 78 0" fill="#bfb7a8" stroke="#1b1b1b" stroke-width="4"/></g>
+<g transform="translate(700 322) scale(1.05)"><g class="bob" transform="translate(0 0)">
+<ellipse cx="0" cy="4" rx="62" ry="10" fill="#000" opacity=".25"/>
+<rect x="-34" y="-92" width="30" height="92" rx="8" fill="#26344d" stroke="#1b1b1b" stroke-width="5"/>
+<rect x="4" y="-92" width="30" height="92" rx="8" fill="#26344d" stroke="#1b1b1b" stroke-width="5"/>
+<path d="M-40 -2 h40 v8 h-44z M2 -2 h42 v8 h-42z" fill="#3a2a1e" stroke="#1b1b1b" stroke-width="4"/>
+<path d="M-52 -96 Q-56 -170 -30 -178 L30 -178 Q56 -170 52 -96 Z" fill="#c9772a" stroke="#1b1b1b" stroke-width="5"/>
+<path d="M-30 -178 L0 -150 L30 -178" fill="none" stroke="#1b1b1b" stroke-width="4"/>
+<rect x="-52" y="-104" width="104" height="14" fill="#7a4519" stroke="#1b1b1b" stroke-width="4"/>
+<ellipse cx="22" cy="-138" rx="17" ry="11" fill="#fff" stroke="#1b1b1b" stroke-width="3"/>
+<text x="22" y="-133" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#7a4519">P</text>
+<path d="M-50 -170 Q-84 -140 -66 -104" fill="none" stroke="#c9772a" stroke-width="24" stroke-linecap="round"/>
+<path d="M-50 -170 Q-84 -140 -66 -104" fill="none" stroke="#1b1b1b" stroke-width="30" stroke-linecap="round" opacity="0"/>
+<circle cx="-66" cy="-100" r="13" fill="#f2c08f" stroke="#1b1b1b" stroke-width="4"/>
+<g class="wave" style="transform-origin:-50px -170px"><g transform="translate(-66 -104)">
+<rect x="-4" y="-6" width="8" height="26" rx="3" fill="#7a4a2a" stroke="#1b1b1b" stroke-width="3" transform="rotate(-60)"/>
+<path d="M-8 0 L-70 -14 L-62 16 Z" fill="#c9d2d9" stroke="#1b1b1b" stroke-width="4"/>
+<path d="M-62 -6 q8 -8 18 -2" fill="none" stroke="#bfb7a8" stroke-width="6" stroke-linecap="round"/>
+</g></g>
+<rect x="-10" y="-196" width="20" height="22" fill="#e8b382" stroke="#1b1b1b" stroke-width="4"/>
+<circle cx="0" cy="-232" r="42" fill="#f2c08f" stroke="#1b1b1b" stroke-width="5"/>
+<circle cx="-42" cy="-228" r="9" fill="#f2c08f" stroke="#1b1b1b" stroke-width="4"/>
+<circle cx="42" cy="-228" r="9" fill="#f2c08f" stroke="#1b1b1b" stroke-width="4"/>
+<ellipse class="blink" cx="-15" cy="-236" rx="5" ry="7" fill="#1b1b1b"/>
+<ellipse class="blink" cx="15" cy="-236" rx="5" ry="7" fill="#1b1b1b"/>
+<path d="M-24 -250 q9 -6 18 0 M6 -250 q9 -6 18 0" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+<path d="M-18 -214 q18 18 36 0" fill="#fff" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+<path d="M-46 -252 Q-44 -292 0 -292 Q44 -292 46 -252 Z" fill="#f2c230" stroke="#1b1b1b" stroke-width="5"/>
+<path d="M-4 -256 Q40 -262 70 -252 Q44 -244 -4 -248 Z" fill="#f2c230" stroke="#1b1b1b" stroke-width="5"/>
+<text x="-10" y="-262" opacity="0" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="18" fill="#fff">P</text>
+</g></g>
+</g></svg>
