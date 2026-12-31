@@ -43,10 +43,13 @@ input,textarea,select{font:inherit;width:100%;padding:9px 10px;border:1px solid 
     <button class="btn g" data-f="all" aria-pressed="true">All posts</button>
     <button class="btn g" data-f="hidden" aria-pressed="false">Hidden only</button>
     <button class="btn g" data-f="open" aria-pressed="false">No Kevin answer yet</button>
+    <button class="btn g" data-f="jobs" aria-pressed="false">Jobs</button>
+    <button class="btn g" data-f="pros" aria-pressed="false">Local Pros</button>
     <button class="btn g" data-f="bans" aria-pressed="false">Blocked</button>
   </div>
   <p class="msg" id="msg" aria-live="polite"></p>
   <div id="list"></div>
+  <p class="note"><b>Jobs and Local Pros</b> wait for your Approve before they show. Jobs come down after 30 days. When you approve a Local Pro, text them their code with the button.</p>
   <p class="note"><b>What blocking does:</b> it stops that phone or computer's browser and that exact name from posting again. Someone who clears their browser, switches to another device or uses a new name can still post. The swearing and insult filter still checks every post, and you can hide or delete anything here.</p>
 </section>
 </main>
@@ -66,15 +69,20 @@ $('send').addEventListener('click',async()=>{say($('signmsg'),'','Sending...');
   say($('signmsg'),r.error?'err':'ok',r.error?('Could not send: '+r.error.message):'Sent. Check '+ADMIN+' for the sign-in link (look in Spam too).')});
 $('out').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()}));
-let Q=[],A=[],B=[];
+let Q=[],A=[],B=[],J=[],PR=[],CODES={};
 const when=d=>new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const pic=u=>{if(!u||u.indexOf(PHOTO_PREFIX)!==0)return null;const a=mk('a');a.href=u;a.target='_blank';a.rel='noopener';const i=mk('img');i.src=u;i.alt='Posted photo';i.loading='lazy';a.append(i);return a};
 const load=async()=>{say($('msg'),'','Loading...');
   const [q,a,b]=await Promise.all([sb.from('questions').select('id,created_at,topic,body,name,town,photo_url,hidden,seed_order').order('created_at',{ascending:false}).limit(1000),
-    sb.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin,hidden').order('created_at',{ascending:true}).limit(5000),
+    sb.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin,hidden,pro_id').order('created_at',{ascending:true}).limit(5000),
     sb.from('bans').select('id,created_at,name,reason').order('created_at',{ascending:false})]);
   const e=q.error||a.error||b.error;if(e){say($('msg'),'err','Could not load: '+e.message);return}
-  Q=q.data;A=a.data;B=b.data;say($('msg'),'','');draw()};
+  Q=q.data;A=a.data;B=b.data;
+  const [j,pr,cd]=await Promise.all([sb.from('jobs').select('id,created_at,expires_at,kind,title,details,pay,town,contact,photo_url,approved,hidden').order('created_at',{ascending:false}).limit(500),
+    sb.from('pros').select('id,created_at,name,trade,business,town,phone,website,license,approved,hidden').order('created_at',{ascending:false}).limit(500),sb.rpc('pro_codes')]);
+  J=j.error?[]:j.data;PR=pr.error?[]:pr.data;CODES={};if(!cd.error)for(const r of cd.data)CODES[r.id]=r.code;
+  const pj=J.filter(x=>!x.approved&&!x.hidden).length,pp=PR.filter(x=>!x.approved&&!x.hidden).length;
+  document.querySelector('[data-f=jobs]').textContent='Jobs'+(pj?' ('+pj+' waiting)':'');document.querySelector('[data-f=pros]').textContent='Local Pros'+(pp?' ('+pp+' waiting)':'');say($('msg'),'','');draw()};
 const act=async(fn,ok)=>{say($('msg'),'','Working...');const r=await fn();if(r&&r.error){say($('msg'),'err','That did not work: '+r.error.message);return}say($('msg'),'ok',ok);await load()};
 const tools=(table,p)=>{const r=mk('div','row');r.style.marginTop='8px';
   const h=mk('button','btn g',p.hidden?'Show again':'Hide');h.onclick=()=>act(()=>sb.from(table).update({hidden:!p.hidden}).eq('id',p.id),p.hidden?'Showing it again.':'Hidden from the board.');
@@ -83,6 +91,26 @@ const tools=(table,p)=>{const r=mk('div','row');r.style.marginTop='8px';
   if(!p.is_kevin&&p.seed_order==null){const bn=mk('button','btn dk','Block + hide');bn.onclick=()=>{const why=prompt('Block this poster? Optional note for yourself (why):','');if(why===null)return;act(()=>sb.rpc('ban_post',{post_table:table,post_id:p.id,why:why||null}),'Blocked and hidden.')};r.append(bn)}
   return r};
 const draw=()=>{const L=$('list');L.innerHTML='';
+  if(filter==='jobs'){const L2=J.slice().sort((a,b)=>(a.approved-b.approved)||(new Date(b.created_at)-new Date(a.created_at)));if(!L2.length)L.append(mk('p',null,'No job posts yet.'));
+    for(const x of L2){const live=x.approved&&!x.hidden&&new Date(x.expires_at)>new Date();const c=mk('div','card post'+(x.hidden?' hidden':''));
+      c.append(mk('span','tag',x.kind==='hiring'?'Hiring':'Looking for work'),mk('h3',null,x.title),mk('p','meta',(x.approved?(live?'LIVE':'Expired'):(x.hidden?'Hidden':'WAITING FOR YOU'))+' · posted '+when(x.created_at)+' · comes down '+when(x.expires_at)+(x.town?' · '+x.town:'')));
+      if(x.pay)c.append(mk('p',null,'Pay: '+x.pay));c.append(mk('p',null,x.details),mk('p','meta','Contact: '+x.contact));const ph=pic(x.photo_url);if(ph)c.append(ph);
+      const r=mk('div','row');r.style.marginTop='8px';
+      const ap=mk('button','btn',x.approved?'Take down':'Approve');ap.onclick=()=>act(()=>sb.from('jobs').update({approved:!x.approved}).eq('id',x.id),x.approved?'Taken down.':'Approved. It shows on the Jobs page now.');
+      const ex=mk('button','btn g','30 more days');ex.onclick=()=>act(()=>sb.from('jobs').update({expires_at:new Date(Date.now()+30*864e5).toISOString()}).eq('id',x.id),'Extended 30 days.');
+      const dl=mk('button','btn g','Delete');dl.onclick=()=>{if(confirm('Delete this job post for good?'))act(()=>sb.from('jobs').delete().eq('id',x.id),'Deleted.')};
+      const bn=mk('button','btn dk','Block + hide');bn.onclick=()=>{const why=prompt('Block whoever posted this? Optional note:','');if(why===null)return;act(()=>sb.rpc('ban_item',{item_table:'jobs',item_id:x.id,why:why||null}),'Blocked and hidden.')};
+      r.append(ap,ex,dl,bn);c.append(r);L.append(c)}return}
+  if(filter==='pros'){const L2=PR.slice().sort((a,b)=>(a.approved-b.approved)||(new Date(b.created_at)-new Date(a.created_at)));if(!L2.length)L.append(mk('p',null,'Nobody has asked to join yet.'));
+    for(const x of L2){const c=mk('div','card post'+(x.hidden?' hidden':''));c.append(mk('h3',null,x.name+' · '+x.trade),mk('p','meta',(x.approved?'APPROVED':(x.hidden?'Hidden':'WAITING FOR YOU'))+' · asked '+when(x.created_at)));
+      c.append(mk('p',null,[x.business,x.town].filter(Boolean).join(', ')||'No business name given'),mk('p','meta','Phone: '+(x.phone||'none')+' · Website: '+(x.website||'none')+' · License (self-reported): '+(x.license||'none')));
+      if(x.approved&&CODES[x.id]){const cd=mk('p',null);cd.append('Pro code: ',mk('b',null,CODES[x.id]));c.append(cd);
+        if(x.phone){const t=mk('a','btn','Text the code to '+x.name);t.href='sms:'+x.phone.replace(/[^0-9+]/g,'')+'?&body='+encodeURIComponent("Hi "+x.name+", it's Kevin from Kevin's Got You Covered. You're approved as a Local Pro. Your pro code is "+CODES[x.id]+". Put it in the Local Pro code box when you answer on kevinsgotyoucoveredmi.com/ask-a-pro");c.append(t)}}
+      const r=mk('div','row');r.style.marginTop='8px';
+      const ap=mk('button','btn',x.approved?'Remove Local Pro':'Approve');ap.onclick=()=>act(()=>sb.from('pros').update({approved:!x.approved}).eq('id',x.id),x.approved?'Removed.':'Approved. Their code is below, ready to text.');
+      const dl=mk('button','btn g','Delete');dl.onclick=()=>{if(confirm('Delete this Local Pro for good?'))act(()=>sb.from('pros').delete().eq('id',x.id),'Deleted.')};
+      const bn=mk('button','btn dk','Block + hide');bn.onclick=()=>{const why=prompt('Block this person? Optional note:','');if(why===null)return;act(()=>sb.rpc('ban_item',{item_table:'pros',item_id:x.id,why:why||null}),'Blocked and hidden.')};
+      r.append(ap,dl,bn);c.append(r);L.append(c)}return}
   if(filter==='bans'){if(!B.length)L.append(mk('p',null,'Nobody is blocked.'));
     for(const b of B){const c=mk('div','card');c.append(mk('p',null,(b.name||'(no name)')+' · blocked '+when(b.created_at)+(b.reason?' · '+b.reason:'')));const u=mk('button','btn g','Unblock');u.onclick=()=>act(()=>sb.from('bans').delete().eq('id',b.id),'Unblocked.');c.append(u);L.append(c)}return}
   let qs=Q;if(filter==='hidden')qs=Q.filter(q=>q.hidden||A.some(a=>a.question_id===q.id&&a.hidden));
@@ -93,7 +121,7 @@ const draw=()=>{const L=$('list');L.innerHTML='';
     c.append(mk('p','meta',(q.seed_order!=null?"Kevin's starter question":('Asked by '+(q.name||'no name')+(q.town?', '+q.town:'')))+' · '+when(q.created_at)+(q.hidden?' · HIDDEN':'')));
     const p1=pic(q.photo_url);if(p1)c.append(p1);c.append(tools('questions',q));
     for(const a of A.filter(a=>a.question_id===q.id&&(filter!=='hidden'||a.hidden||q.hidden))){const d=mk('div','ans post'+(a.hidden?' hidden':'')+(a.is_kevin?' kev':''));
-      d.append(mk('p','meta',(a.is_kevin?"★ Kevin's answer":'Neighbor: '+(a.name||'no name')+(a.town?', '+a.town:''))+' · '+when(a.created_at)+(a.hidden?' · HIDDEN':'')),mk('p',null,a.body));
+      d.append(mk('p','meta',(a.is_kevin?"★ Kevin's answer":(a.pro_id?'Local Pro: ':'Neighbor: ')+(a.name||'no name')+(a.town?', '+a.town:''))+' · '+when(a.created_at)+(a.hidden?' · HIDDEN':'')),mk('p',null,a.body));
       const p2=pic(a.photo_url);if(p2)d.append(p2);d.append(tools('answers',a));c.append(d)}
     const f=mk('form');f.style.marginTop='10px';f.innerHTML='<label class="meta">Answer as Kevin<textarea rows="2" maxlength="1500" required></textarea></label><button class="btn" style="margin-top:6px">Post Kevin\'s answer</button>';
     f.onsubmit=e=>{e.preventDefault();const t=f.querySelector('textarea').value.trim();if(t.length<2)return;act(()=>sb.from('answers').insert({question_id:q.id,body:t,name:'Kevin',is_kevin:true,device_id:'kevin-admin'}),"Kevin's answer is up.")};

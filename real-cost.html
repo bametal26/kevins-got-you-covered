@@ -593,6 +593,45 @@ details.qa summary{cursor:pointer;list-style:none;display:grid;gap:4px}details.q
 .why .bg-box ul{margin:0;padding-left:20px;display:grid;gap:6px;list-style:disc}
 .why .bg-box li{display:list-item;grid-template-columns:none;padding:0;margin:0}
 .why .bg-box li b{display:inline;margin:0}
+.drop{position:relative;border:2px dashed #b9b2a6;border-radius:14px;background:var(--bg);min-height:92px;display:grid;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--red);background:#fff7f5}
+.drop-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.drop.has .drop-in{pointer-events:none}
+.drop-face{display:flex;align-items:center;gap:12px;padding:14px 16px;color:var(--muted);font-weight:600;line-height:1.35}.drop-face svg{color:var(--red);flex:0 0 auto}.drop-face b{color:var(--ink)}
+.drop-prev{display:flex;align-items:center;gap:12px;padding:10px 12px;position:relative;z-index:2}.drop-prev img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.drop-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.drop-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.drop-bar{position:absolute;left:10px;right:10px;bottom:6px;height:6px;border-radius:99px;background:#e6e0d6;overflow:hidden;z-index:2}.drop-bar span{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.drop[hidden],.drop-face[hidden],.drop-prev[hidden],.drop-bar[hidden]{display:none}
+.qa-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qa-need{font-size:12px;font-weight:900;background:#ffd84d;color:#1d1d1f;border-radius:999px;padding:2px 8px}
+.qa-meta{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+details.qa.need{border-color:#e8b800}
+.qa-nudge{margin:12px 0 0;padding:12px 14px;background:#fff8d6;border-radius:12px}.qa-nudge p{margin:0 0 8px;font-weight:700}
+.ansbtn.big{font-size:16px;min-height:46px;padding:0 22px}
+.small-ans{margin:14px 0 0;font-size:16px}
+.ask-nn,.qa-nn{margin:0;padding:10px 12px;background:#eef5ef;border-left:4px solid #2e5e3e;border-radius:0 10px 10px 0;font-weight:600}
+.procode summary{cursor:pointer;font-weight:700;color:var(--red)}
+.qa-nb.pro{border-left-color:var(--red)}
+.qa-pro{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.qa-probadge{background:#1d1d1f;color:#ffd84d;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}.qa-probiz,.qa-prolic{font-size:13px;color:var(--muted);font-weight:700}.qa-procta{display:flex;gap:8px;flex-wrap:wrap}.qa-procta .btn{font-size:13px;padding:6px 12px;min-height:0}
+.projoin{margin-top:28px;padding-top:20px;border-top:2px solid var(--line)}.projoin h3{margin:0 0 6px}
+.safety{background:var(--soft)}
+.safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
+.safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
+.safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.safe-card{background:var(--bg);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.safe-card h3{margin:0 0 6px}
+.safe-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.safe-note{font-size:13px;color:var(--muted);margin:8px 0 0}.safe-note a{color:var(--red);font-weight:800}
+.safe-calls,.safe-links{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.safe-calls li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.safe-calls a:first-child{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:8px 12px;flex:1;min-width:200px}
+.safe-calls b{color:var(--red);font-size:18px}.safe-calls span{font-size:14px}.safe-alt{color:var(--red);font-weight:800}
+.safe-links a{color:var(--red);font-weight:800}
+.jobs-warn{background:#fff8d6;border-left:5px solid #e8b800;padding:10px 14px;border-radius:0 12px 12px 0}
+.jobs-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:0 0 24px}
+.job{background:var(--soft);border-radius:16px;padding:14px 16px;border-top:5px solid #2e5e3e}.job.hiring{border-top-color:var(--red)}
+.job-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}.job-tag{background:#2e5e3e;color:#fff;border-radius:999px;padding:2px 10px}.job.hiring .job-tag{background:var(--red)}
+.job h3{margin:8px 0 4px}.job-pay{margin:0;font-weight:900;color:#1e7a3c}.job-d{margin:6px 0 0;white-space:pre-line}.job-cta{margin-top:10px}.job-cta .btn{font-size:14px}
+.job-kind{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px}.job-kind legend{font-weight:800;margin-bottom:4px}.job-kind label{display:flex;gap:6px;align-items:center;font-weight:700}
 .qa-empty{color:var(--muted)}
 
 </style>
@@ -610,7 +649,7 @@ document.documentElement.classList.add("js")
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
     <span>Kevin's Got You Covered</span>
   </a></div>
-  <div class="links" role="list"><a role="listitem" href="/" data-tab="home">Home</a><a role="listitem" href="/services" data-tab="services">Services</a><a role="listitem" href="/our-work" data-tab="work">Our work</a><a role="listitem" href="/real-cost" data-tab="cost">Real cost</a><a role="listitem" href="/send-photos" data-tab="send">Send photos</a><a role="listitem" href="/ask-a-pro" data-tab="community">Ask a Pro</a><a role="listitem" href="/about" data-tab="about">About</a></div>
+  <div class="links" role="list"><a role="listitem" href="/" data-tab="home">Home</a><a role="listitem" href="/services" data-tab="services">Services</a><a role="listitem" href="/our-work" data-tab="work">Our work</a><a role="listitem" href="/real-cost" data-tab="cost">Real cost</a><a role="listitem" href="/send-photos" data-tab="send">Send photos</a><a role="listitem" href="/ask-a-pro" data-tab="community">Ask a Pro</a><a role="listitem" href="/jobs" data-tab="jobs">Jobs</a><a role="listitem" href="/about" data-tab="about">About</a></div>
   <div class="navr">
     <a class="btn solid ncall" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(586) 275-7067</span></a>
   </div>
@@ -618,7 +657,7 @@ document.documentElement.classList.add("js")
 <div class="menu-shade" id="menu-shade" hidden></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-head"><b>Menu</b><button type="button" class="menu-x" id="menu-x" aria-label="Close menu">×</button></div>
-  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro (community)</a></li><li><a href="/about" data-tab="about">About Kevin</a></li></ul>
+  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro (community)</a></li><li><a href="/jobs" data-tab="jobs">Local Jobs</a></li><li><a href="/about" data-tab="about">About Kevin</a></li></ul>
   <div class="menu-cta">
     <a class="btn yellow" href="tel:+15862757067">Call Kevin</a>
     <a class="btn red" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20">Text Kevin</a>
@@ -666,6 +705,32 @@ document.documentElement.classList.add("js")
       <h3 id="pros-h1">Kevin supports them, and they back Kevin.</h3>
       <ul class="pros-list"></ul>
     </aside>
+  </div>
+</section>
+<section class="band safety" id="family-safety" aria-labelledby="safe-h">
+  <div class="wrap">
+    <div class="safe-top"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="84" height="84" loading="lazy" decoding="async"><div><p class="safe-eye">Family safety</p><h2 id="safe-h">Know who's near your home and school</h2><p class="safe-k">"I've lived in Mount Clemens my whole life, and these are the families I work for. Keeping our kids safe matters to me." · Kevin</p></div></div>
+    <div class="safe-grid">
+      <div class="safe-card"><h3>Look up registered offenders</h3><p>Type an address to see registered sex offenders nearby, with names and addresses, straight from the official registry. It's kept up to date there.</p>
+        <div class="safe-btns"><a class="btn red" href="https://mspsor.com/" target="_blank" rel="noopener">Michigan registry (State Police)</a><a class="btn ghost" href="https://www.nsopw.gov/" target="_blank" rel="noopener">National registry (U.S. DOJ)</a></div>
+        <p class="safe-note">The Michigan State Police say registry information must not be used to unlawfully injure, harass, or commit a crime against anyone named in it.</p></div>
+      <div class="safe-card"><h3>See something? Report it</h3><p>Call the people trained to handle it. Please don't confront anyone yourself, and don't post accusations on this site.</p>
+        <ul class="safe-calls">
+          <li><a href="tel:911"><b>911</b><span>Danger right now</span></a></li>
+          <li><a href="tel:+18554443911"><b>1-855-444-3911</b><span>Child abuse or neglect (Michigan MDHHS)</span></a></li>
+          <li><a href="tel:+18008435678"><b>1-800-843-5678</b><span>Child exploitation online (CyberTipline)</span></a><a class="safe-alt" href="https://report.cybertip.org/" target="_blank" rel="noopener">Report online</a></li>
+          <li><a href="tel:+18883737888"><b>1-888-373-7888</b><span>Human trafficking hotline</span></a><a class="safe-alt" href="sms:233733">Text 233733</a></li>
+          <li><a href="tel:988"><b>988</b><span>Someone in crisis (call or text)</span></a></li>
+        </ul></div>
+      <div class="safe-card" id="local-news"><h3>Local news and road work</h3><p>Straight from the official city, county and state pages.</p>
+        <ul class="safe-links">
+          <li><a href="https://mountclemens.gov/alerts-newsletters/" target="_blank" rel="noopener">City of Mount Clemens: alerts and newsletters</a></li>
+          <li><a href="https://mountclemens.gov/city-project-updates/" target="_blank" rel="noopener">City of Mount Clemens: project updates</a></li>
+          <li><a href="https://www.macombgov.org/departments/department-roads/macomb-work-zone" target="_blank" rel="noopener">Macomb County: road work zones</a></li>
+          <li><a href="https://www.michigan.gov/midrive" target="_blank" rel="noopener">MDOT Mi Drive: traffic and construction map</a></li>
+        </ul>
+        <p class="safe-note">Neighbors can share local tips in <a href="/ask-a-pro" data-topic="neighbor-news">Neighbor News</a>.</p></div>
+    </div>
   </div>
 </section>
 </div>
@@ -1006,16 +1071,55 @@ document.documentElement.classList.add("js")
         <label>First name (optional)<input name="n" autocomplete="given-name" maxlength="40"></label>
         <label>Town (optional)<input name="t" maxlength="40" placeholder="Clinton Twp"></label>
       </div>
-      <label class="ask-photo">Add a photo (optional)<input type="file" name="photo" accept="image/*"></label>
+      <p class="ask-nn" id="ask-nn" hidden>Neighbor News is for local tips: a road closed, a lost pet, an event. No names, addresses or accusations about people.</p>
+      <div class="drop"><input class="drop-in" type="file" name="photo" accept="image/*" aria-label="Add a photo (optional)"><div class="drop-face"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span><b>Add a photo</b> (optional)<br>Tap to take or choose, or drag one here</span></div><div class="drop-prev" hidden><img alt="Your photo"><span class="drop-name"></span><button type="button" class="drop-x" aria-label="Remove photo">✕</button></div><div class="drop-bar" hidden><span></span></div></div>
       <button class="btn red" type="submit">Post my question</button>
       <p class="ask-msg" id="ask-msg" aria-live="polite"></p>
-      <p class="hint">Your question posts right here for Kevin and your neighbors to answer. Please keep it kind: swearing, insults and links are blocked. No phone numbers or addresses.</p>
+      <p class="hint">Your question posts right here for Kevin and your neighbors to answer. Please keep it kind: swearing, insults and links are blocked, and so are phone numbers, emails and street addresses.</p>
     </form>
+    <p class="small-ans"><b>No answer is too small.</b> If you've done it once, you can help.</p>
     <ol class="how"><li>Ask your question.</li><li>Kevin and neighbors answer it here. Tap "Answer this" on any question to add yours.</li><li>Need a hand? Call or text Kevin for a free quote.</li></ol>
     <div class="chips" id="qa-chips" role="group" aria-label="Pick a topic"></div>
     <p class="qa-count" id="qa-count" aria-live="polite"></p>
     <div class="thread" id="qa-list"></div>
     <p class="hint">Plumbing, gas and electrical questions: call a licensed pro.</p>
+    <div class="projoin" id="pro-join">
+      <h3>Are you a local pro? Join to answer</h3>
+      <p>Electricians, plumbers, HVAC techs, painters, carpenters, anyone with a trade. Once Kevin approves you, your answers get a <b>Local Pro</b> badge with a button to call you or visit your website.</p>
+      <form class="askf" id="pro-form">
+        <div class="ask-row"><label>Your name<input name="name" required maxlength="40" autocomplete="name"></label><label>Trade<input name="trade" required maxlength="60" placeholder="Electrician, plumber, painter..."></label></div>
+        <div class="ask-row"><label>Business name (optional)<input name="business" maxlength="80" autocomplete="organization"></label><label>Town (optional)<input name="town" maxlength="40"></label></div>
+        <div class="ask-row"><label>Phone (Kevin texts your code)<input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label><label>Website (optional)<input name="website" maxlength="120" inputmode="url"></label></div>
+        <label>License number (optional, self-reported)<input name="license" maxlength="60"></label>
+        <button class="btn red" type="submit">Send to Kevin</button>
+        <p class="ask-msg" id="pro-msg" aria-live="polite"></p>
+        <p class="hint">Kevin approves Local Pros but doesn't check licenses or insurance. Always ask.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+<div class="view" id="jobs" data-view="jobs" aria-label="Local jobs">
+<section class="band" aria-labelledby="jobs-h">
+  <div class="wrap">
+    <h2 id="jobs-h" tabindex="-1">Local Jobs · Hiring and looking for work</h2>
+    <p class="sub">Contractors and local companies can post when they need a hand for a day or a season. Folks with skills can post that they're available. Kevin checks every post before it shows.</p>
+    <p class="jobs-warn" role="note"><b>Please read:</b> Kevin's Got You Covered doesn't check employers or workers and isn't part of any deal. Meet in public, never pay to apply, and never share your Social Security or bank info before you're hired.</p>
+    <div class="chips" id="jobs-pick" role="group" aria-label="Show"><button class="chip" type="button" data-k="all" aria-pressed="true">All</button><button class="chip" type="button" data-k="hiring" aria-pressed="false">Hiring</button><button class="chip" type="button" data-k="looking" aria-pressed="false">Looking for work</button></div>
+    <p class="qa-count" id="jobs-count" aria-live="polite"></p>
+    <div class="jobs-list" id="jobs-list"></div>
+    <form class="askf askbig" id="job-form">
+      <h3>Post a job or say you're available</h3>
+      <fieldset class="job-kind"><legend>I am</legend><label><input type="radio" name="kind" value="hiring" checked> Hiring: I need help</label><label><input type="radio" name="kind" value="looking"> Looking for work</label></fieldset>
+      <label>Title<input name="title" required maxlength="100"></label>
+      <label>Details<textarea name="details" rows="4" required maxlength="1500" placeholder="What the work is, skills needed or skills you have, days and hours"></textarea></label>
+      <div class="ask-row"><label id="job-pay-l">Pay (required)<input name="pay" maxlength="60" placeholder="$25/hr, $200/day or $500 for the job"></label><label>Town<input name="town" maxlength="40" placeholder="Mount Clemens"></label></div>
+      <label>Contact (phone or email)<input name="contact" required maxlength="100" placeholder="How people reach you"></label>
+      <div class="drop"><input class="drop-in" type="file" name="photo" accept="image/*" aria-label="Add a photo (optional)"><div class="drop-face"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span><b>Add a photo</b> (optional)<br>Tap to take or choose, or drag one here</span></div><div class="drop-prev" hidden><img alt="Your photo"><span class="drop-name"></span><button type="button" class="drop-x" aria-label="Remove photo">✕</button></div><div class="drop-bar" hidden><span></span></div></div>
+      <button class="btn red" type="submit">Send to Kevin for approval</button>
+      <p class="ask-msg" id="job-msg" aria-live="polite"></p>
+      <p class="hint">Put your phone or email only in the Contact box. Posts come down after 30 days. Swearing, insults and links are blocked.</p>
+    </form>
   </div>
 </section>
 </div>
@@ -1334,7 +1438,7 @@ calc();
 {
 const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('[data-tab]')];
 /* Clean page addresses. Each one also has its own folder copy on GitHub Pages, so it opens directly. */
-const PAGES={home:['/',"Kevin's Got You Covered | Macomb County Handyman, Open 24/7"],'v-services':['/services',"Services | Kevin's Got You Covered"],'v-work':['/our-work',"Our Work | Kevin's Got You Covered"],'v-cost':['/real-cost',"Real Cost | Kevin's Got You Covered"],send:['/send-photos',"Send Photos | Kevin's Got You Covered"],community:['/ask-a-pro',"Ask a Pro | Kevin's Got You Covered"],about:['/about',"About Kevin | Kevin's Got You Covered"]};
+const PAGES={home:['/',"Kevin's Got You Covered | Macomb County Handyman, Open 24/7"],'v-services':['/services',"Services | Kevin's Got You Covered"],'v-work':['/our-work',"Our Work | Kevin's Got You Covered"],'v-cost':['/real-cost',"Real Cost | Kevin's Got You Covered"],send:['/send-photos',"Send Photos | Kevin's Got You Covered"],community:['/ask-a-pro',"Ask a Pro | Kevin's Got You Covered"],about:['/about',"About Kevin | Kevin's Got You Covered"],jobs:['/jobs',"Local Jobs | Kevin's Got You Covered"]};
 const SITE='https://kevinsgotyoucoveredmi.com';
 const viewByPath=p=>{p=(p||'/').toLowerCase().replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'')||'/';for(const v of views)if(PAGES[v.id]&&PAGES[v.id][0]===p)return v;return null};
 const setMeta=v=>{const pg=PAGES[v.id];if(!pg)return;document.title=pg[1];const c=document.querySelector('link[rel=canonical]');if(c)c.href=SITE+(pg[0]==='/'?'/':pg[0]);const o=document.querySelector('meta[property="og:url"]');if(o)o.content=SITE+(pg[0]==='/'?'/':pg[0]);const t=document.querySelector('meta[property="og:title"]');if(t)t.content=pg[1]};
@@ -1384,8 +1488,8 @@ for(const b of document.querySelectorAll('[data-car]'))b.addEventListener('click
 const CUSDIS_APP_ID='CUSDIS_APP_ID';
 const ROOM_FAQ={"windows": [["My door sticks at the top. What do I do?", "Tighten the screws on the top hinge first. If a screw just spins, swap it for a 3 in. screw so it grabs the wall framing. That usually pulls the door back square."], ["Cold air coming in around a window?", "Hold your hand near it on a windy day to find the draft. Gaps between the window frame and the trim get caulk. Gaps where the window moves get weatherstripping. Rope caulk is a cheap fix to get through winter."]], "floors": [["How do I stop a squeaky floor?", "Most squeaks are loose subfloor. If you can get under it from the basement, tap a thin shim with a little glue into the gap between the joist and the floor. From above, a squeak-repair kit drives a screw that snaps off below the surface."], ["Vinyl plank or laminate for a basement?", "Vinyl plank. It handles moisture much better than laminate. Check the floor is flat first, and follow the flatness spec printed on the box."]], "paint-drywall": [["How do I fix a nail pop?", "Drive a drywall screw into the stud about 1 to 2 in. from the nail, then set the nail just below the surface. Cover both with joint compound, let it dry, sand, prime and paint."], ["Small hole from a doorknob?", "Stick on a self-adhesive mesh patch. Spread 2 or 3 thin coats of joint compound, each one a little wider, letting each dry. Sand smooth, then prime and paint."], ["Do I need primer?", "Yes over patches, bare drywall, stains or a big color change. Over clean painted walls in a similar color, a paint-and-primer is usually fine."]], "kitchen-bath": [["The caulk around my tub is moldy.", "Cut out all the old caulk, clean the joint and let it dry completely. Then run a new bead of 100% silicone kitchen and bath caulk. Never caulk over old caulk."], ["A cabinet door sags or won't close right.", "Most cabinet hinges have adjusting screws: one moves the door side to side, one moves it in and out. Turn them a quarter turn at a time."], ["Water leaking under the sink?", "Turn off the shutoff valves under the sink and put a bucket down. Leaks and pipe work are for a licensed plumber."]], "outdoor": [["Water pools by my foundation.", "Make sure downspouts let out a few feet away from the house. Extensions are cheap. The dirt next to the house should slope away from the walls."], ["When should I clean gutters?", "Late fall after the leaves drop, and again in spring. Use a sturdy ladder and have someone hold it."]], "fences-decks": [["How often should I stain my deck?", "When water stops beading up and soaks right in, it's time. Clean it, let it dry, and stain on a dry day. Follow the temperature and dry time on the can."], ["My fence post wobbles.", "Usually the post is rotted at the ground or the concrete broke loose. Text Kevin a photo and he'll tell you if it can be braced or needs a new post."]], "tools": [["What tools should every house have?", "Tape measure, drill and driver, level, utility knife, hammer, screwdriver set, adjustable wrench, stud finder and a putty knife. That covers most small jobs."], ["How do I find a stud?", "Use a stud finder, or measure from a corner. Studs are usually 16 in. apart. Check with a small nail in a spot that will be covered."]], "contractors": [["How does this room work?", "Local contractors and handymen can post when they need a hand on a job or have open time. Keep it to jobs and help, no paid ads."], ["Can someone without a license do a big job?", "In Michigan, a residential job of $600 or more (labor and materials) needs a licensed residential builder. Ask to see the license."]], "deals": [["Cheapest way to save on gas?", "Meijer mPerks is free, and its points can take up to $1 off a gallon of gas at Meijer."], ["How do I save on materials?", "Buy them yourself and skip the contractor markup. Check the store's clearance section, and ask Kevin what to get before you buy."], ["Got a good local deal?", "Send it with the form below. Kevin adds good ones here so your neighbors can save too."]], "other": [["Electrical question?", "You can reset a tripped breaker or press Reset on a GFCI outlet. If it trips again, smells hot or an outlet feels warm, turn it off and call a licensed electrician."], ["Not sure where to ask?", "Ask here. Kevin or a neighbor will point you the right way."]]};
 {
-const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"deals",t:"Money-Saving Deals",d:"Neighbors share local deals and savings tips. Posts are reviewed before they show. No paid ads, no personal info."},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
-const SHORT={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor","fences-decks":"Fences & Decks",deals:"Deals",tools:"Tools",contractors:"Contractors",other:"Other"};
+const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"deals",t:"Money-Saving Deals",d:"Neighbors share local deals and savings tips. Posts are reviewed before they show. No paid ads, no personal info."},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"neighbor-news",t:"Neighbor News",d:"Local tips: a road closed, a lost pet, an event. No names, addresses or accusations about people."},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
+const SHORT={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor","fences-decks":"Fences & Decks",deals:"Deals",tools:"Tools",contractors:"Contractors","neighbor-news":"Neighbor News",other:"Other"};
 /* Live board on Supabase. The publishable key is meant for the browser; the database rules decide what anyone can do. */
 const SB_URL='https://oyyptqgyuassmnimyzaw.supabase.co',SB_KEY='sb_publishable_HMlCTPVr4LU5e7u5F37ZkA_f5K8HBp7';
 const PHOTO_PREFIX=SB_URL+'/storage/v1/object/public/photos/';
@@ -1393,80 +1497,170 @@ const $=id=>document.getElementById(id),list=$('qa-list'),chips=$('qa-chips'),cn
 const name=s=>SHORT[s]||(ROOMS.find(r=>r.s===s)||{}).t||'Other';
 const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const devId=(()=>{const k='kgyc-device';try{let d=localStorage.getItem(k);if(!d||d.length<8){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('d'+Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem(k,d)}return d}catch(e){return 'd'+Math.random().toString(36).slice(2)+Date.now().toString(36)}})();
-/* Same keep-it-kind check as the database (the database is the real gate). */
+/* Same checks as the database (the database is the real gate). */
 const kind=t=>{let s=String(t||'').toLowerCase();s=s.replace(/[@$!0134]/g,c=>({'@':'a','$':'s','!':'i','0':'o','1':'i','3':'e','4':'a'}[c]));const q=s.replace(/[^a-z ]/g,'');
   return !(/(f+u*c+k+|sh+i+t+|b+i+t+c+h+|a+s+s+h+o+l+e+|c+u+n+t+|p+u+s+s+y+|d+i+c+k+h+e+a+d+|wh+o+r+e+|s+l+u+t+|n+i+g+g+|f+a+g+g+|bastard|motherf|jackass|dumbass|dipshit|bullshit|goddamn|damn+)/.test(q)
    ||/\b(idiot|moron|stupid|loser|scammer|ripoff|sucks|hate you|shut up|go to hell|piss|crap|dick|douche|jerk|retard|retarded|retards)\b/.test(q)
    ||/(https?:\/\/|www\.|\.com\b|\.net\b|\.ru\b)/.test(s))};
+const noSwears=t=>kind(String(t||'').replace(/(https?:\/\/|www\.|\.com|\.net|\.org|\.us|\.biz|\.ru|@)/gi,' '));
+const hasContact=t=>{const s=String(t||'').toLowerCase().replace(/\b\d{1,2}(\s*1\/2)?\s*mile\b/g,'mile');
+  return /\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/.test(s)||/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/.test(s)||/\b\d{1,6}\s+([a-z0-9.]+\s+){1,2}(st|street|ave|avenue|rd|road|dr|ct|blvd|boulevard|ln|lane|pkwy|parkway|cir|circle)\b/.test(s)};
 let client=null,clientP=null;
 const getClient=()=>clientP||(clientP=new Promise((res,rej)=>{const go=()=>{try{client=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});res(client)}catch(e){rej(e)}};
   if(window.supabase&&window.supabase.createClient)return go();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.async=true;sc.onload=go;sc.onerror=()=>rej(new Error('load'));document.head.append(sc);
-  setTimeout(()=>rej(new Error('timeout')),15000)}));
-let all=[],live=false,failed=false,cur='all';
-const fromFaq=()=>{const out=[];let n=0;for(const r of ROOMS)for(const [q,a] of (ROOM_FAQ[r.s]||[]))out.push({id:'faq'+(n++),room:r.s,q,seed:true,kev:[{body:a}],nb:[]});return out};
-const when=d=>{try{return new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'})}catch(e){return ''}};
-const load=async()=>{const c=await getClient();
-  const [qs,as]=await Promise.all([c.from('questions').select('id,created_at,topic,body,name,town,photo_url,seed_order').order('created_at',{ascending:false}).limit(500),
-    c.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin').order('created_at',{ascending:false}).limit(3000)]);
-  if(qs.error||as.error)throw (qs.error||as.error);
-  const byQ={};for(const a of as.data){(byQ[a.question_id]=byQ[a.question_id]||[]).push(a)}
-  const map=x=>{const A=byQ[x.id]||[];return {id:x.id,room:ROOMS.some(r=>r.s===x.topic)?x.topic:'other',q:x.body,seed:x.seed_order!=null,order:x.seed_order,who:x.seed_order!=null?'':((x.name||'A neighbor')+(x.town?', '+x.town:'')+' · '+when(x.created_at)),photo:x.photo_url,
-    kev:A.filter(a=>a.is_kevin).reverse(),nb:A.filter(a=>!a.is_kevin)}};
-  const L=qs.data.map(map);all=L.filter(x=>!x.seed).concat(L.filter(x=>x.seed).sort((a,b)=>a.order-b.order));live=true};
+  setTimeout(()=>rej(new Error('timeout')),15000)}).catch(e=>{clientP=null;throw e}));
+const ago=d=>{const t=new Date(d).getTime();if(!t)return '';const m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return 'just now';if(m<60)return m+' minute'+(m===1?'':'s')+' ago';const h=Math.round(m/60);if(h<24)return h+' hour'+(h===1?'':'s')+' ago';const dd=Math.round(h/24);if(dd<31)return dd+' day'+(dd===1?'':'s')+' ago';const mo=Math.round(dd/30);if(mo<12)return mo+' month'+(mo===1?'':'s')+' ago';const y=Math.round(dd/365);return y+' year'+(y===1?'':'s')+' ago'};
 const pic=url=>{if(!url||url.indexOf(PHOTO_PREFIX)!==0)return null;const a=mk('a','qa-pic');a.href=url;a.target='_blank';a.rel='noopener';const im=mk('img');im.src=url;im.alt='Photo from the post';im.loading='lazy';a.append(im);return a};
-const friendly=e=>{const m=String(e&&e.message||'');for(const k of ['keep it kind','Slow down','limit for today','turned off','refresh the page'])if(m.indexOf(k)>=0)return m;
+const friendly=e=>{const m=String(e&&e.message||'');for(const k of ['keep it kind','Slow down','limit for today','turned off','refresh the page','phone numbers','Contact box','Local Pro code','phone number or a website','check the phone'])if(m.indexOf(k)>=0)return m;
+  if(m.indexOf('jobs_check')>=0)return 'Please add the pay when you post a job.';
   return "Couldn't post right now. Try again in a minute, or text Kevin at (586) 275-7067."};
 const shrink=f=>new Promise(res=>{let u;try{u=URL.createObjectURL(f)}catch(e){return res(null)}const im=new Image();im.onload=()=>{try{const m=1600,sc=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*sc));cv.height=Math.max(1,Math.round(im.naturalHeight*sc));
   cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cv.toBlob(b=>{URL.revokeObjectURL(u);res(b)},'image/jpeg',.82)}catch(e){URL.revokeObjectURL(u);res(null)}};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u});
 const say=(el,cls,txt)=>{el.className='ask-msg'+(cls?' '+cls:'');el.textContent=txt};
-const post=async(table,row,file,msg,okTxt)=>{
+/* Photo drop zone: tap to take or choose, or drag one in. The real file box sits on top, see-through, so phones still offer the camera. */
+const DROP='<div class="drop"><input class="drop-in" type="file" name="photo" accept="image/*" aria-label="Add a photo (optional)"><div class="drop-face"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span><b>Add a photo</b> (optional)<br>Tap to take or choose, or drag one here</span></div><div class="drop-prev" hidden><img alt="Your photo"><span class="drop-name"></span><button type="button" class="drop-x" aria-label="Remove photo">✕</button></div><div class="drop-bar" hidden><span></span></div></div>';
+const wireDrop=root=>{for(const z of root.querySelectorAll('.drop:not([data-w])')){z.dataset.w='1';const inp=z.querySelector('.drop-in'),face=z.querySelector('.drop-face'),prev=z.querySelector('.drop-prev'),img=prev.querySelector('img'),nm=prev.querySelector('.drop-name');let url='';
+  const show=()=>{const f=inp.files&&inp.files[0];if(url){URL.revokeObjectURL(url);url=''}if(!f){prev.hidden=true;face.hidden=false;z.classList.remove('has');return}
+    url=URL.createObjectURL(f);img.src=url;nm.textContent=f.name||'Photo';prev.hidden=false;face.hidden=true;z.classList.add('has')};
+  inp.addEventListener('change',show);
+  ['dragenter','dragover'].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>z.addEventListener(ev,()=>z.classList.remove('over')));
+  z.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!/^image\//.test(f.type))return;try{const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files}catch(err){}show()});
+  prev.querySelector('.drop-x').addEventListener('click',()=>{inp.value='';show()});
+  z.reset=()=>{inp.value='';show();z.bar(0,true)};
+  z.bar=(p,hide)=>{const b=z.querySelector('.drop-bar');b.hidden=!!hide;b.querySelector('span').style.width=Math.round(p)+'%'};
+  const f=z.closest('form');if(f)f.addEventListener('reset',()=>setTimeout(()=>z.reset(),0))}};
+const fileOf=f=>{const z=f.querySelector('.drop-in');const x=z&&z.files&&z.files[0];return x&&x.size?x:null};
+const upload=async(file,zone,msg)=>{const bar=zone&&zone.bar?zone.bar:()=>{};bar(15);let b=await shrink(file);if(!b&&file.size<5e6&&/^image\/(jpeg|png|webp)$/.test(file.type))b=file;
+  if(!b||b.size>5e6){bar(0,true);say(msg,'err',"That photo didn't work. Try a JPG or PNG under 5 MB.");return false}
+  bar(45);say(msg,'','Uploading photo...');const c=await getClient();const path='uploads/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)+'.jpg';
+  let p=45;const tick=setInterval(()=>{p=Math.min(90,p+5);bar(p)},250);
+  try{const up=await c.storage.from('photos').upload(path,b,{contentType:b.type||'image/jpeg',upsert:false});if(up.error)throw up.error}finally{clearInterval(tick)}
+  bar(100);return c.storage.from('photos').getPublicUrl(path).data.publicUrl};
+/* Shared with the Jobs and Local Pro forms below */
+window.KGYC={getClient,kind,noSwears,hasContact,shrink,say,friendly,mk,ago,pic,devId,DROP,wireDrop,fileOf,upload,PHOTO_PREFIX};
+let all=[],live=false,failed=false,cur='all',PROS={};
+const fromFaq=()=>{const out=[];let n=0;for(const r of ROOMS)for(const [q,a] of (ROOM_FAQ[r.s]||[]))out.push({id:'faq'+(n++),room:r.s,q,seed:true,order:n,kev:[{body:a}],nb:[]});return out};
+const load=async()=>{const c=await getClient();
+  const [qs,as,ps]=await Promise.all([c.from('questions').select('id,created_at,topic,body,name,town,photo_url,seed_order').order('created_at',{ascending:false}).limit(500),
+    c.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin,pro_id').order('created_at',{ascending:true}).limit(3000),
+    c.from('pros').select('id,name,trade,business,town,phone,website,license').limit(500)]);
+  if(qs.error||as.error)throw (qs.error||as.error);
+  PROS={};if(!ps.error)for(const p of ps.data)PROS[p.id]=p;
+  const byQ={};for(const a of as.data){(byQ[a.question_id]=byQ[a.question_id]||[]).push(a)}
+  all=qs.data.map(x=>{const A=byQ[x.id]||[];return {id:x.id,room:ROOMS.some(r=>r.s===x.topic)?x.topic:'other',q:x.body,seed:x.seed_order!=null,order:x.seed_order,at:x.created_at,
+    who:x.seed_order!=null?'':((x.name||'A neighbor')+(x.town?', '+x.town:'')),photo:x.photo_url,kev:A.filter(a=>a.is_kevin),nb:A.filter(a=>!a.is_kevin)}});live=true};
+const replies=x=>x.kev.length+x.nb.length;
+/* No answers yet first (newest first), then answered: neighbor questions newest first, then Kevin's starter questions in order */
+const sorted=L=>L.slice().sort((a,b)=>{const ua=replies(a)===0,ub=replies(b)===0;if(ua!==ub)return ua?-1:1;if(a.seed!==b.seed)return a.seed?1:-1;if(a.seed)return a.order-b.order;return new Date(b.at)-new Date(a.at)});
+const post=async(table,row,form,msg,okTxt)=>{
   for(const v of [row.body,row.name,row.town])if(v&&!kind(v)){say(msg,'err','Please keep it kind: no swearing, insults or links.');return false}
-  say(msg,'','Posting...');
-  try{const c=await getClient();
-    if(file){let b=await shrink(file);if(!b&&file.size<5e6&&/^image\/(jpeg|png|webp)$/.test(file.type))b=file;
-      if(!b||b.size>5e6){say(msg,'err',"That photo didn't work. Try a JPG or PNG under 5 MB.");return false}
-      say(msg,'','Uploading photo...');const path='uploads/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)+'.jpg';
-      const up=await c.storage.from('photos').upload(path,b,{contentType:b.type||'image/jpeg',upsert:false});if(up.error)throw up.error;
-      row.photo_url=c.storage.from('photos').getPublicUrl(path).data.publicUrl}
+  for(const v of [row.body,row.name,row.town])if(v&&hasContact(v)){say(msg,'err','Please leave out phone numbers, emails and street addresses.');return false}
+  say(msg,'','Posting...');const zone=form.querySelector('.drop');
+  try{const c=await getClient();const file=fileOf(form);
+    if(file){const u=await upload(file,zone,msg);if(!u)return false;row.photo_url=u}
     row.device_id=devId;const r=await c.from(table).insert(row);if(r.error)throw r.error;
     say(msg,'ok',okTxt);try{await load();draw()}catch(e){}return true}
-  catch(e){say(msg,'err',friendly(e));return false}};
-const photoField='<label class="ask-photo">Add a photo (optional)<input type="file" name="photo" accept="image/*"></label>';
+  catch(e){if(zone&&zone.bar)zone.bar(0,true);say(msg,'err',friendly(e));return false}};
+const proLine=a=>{const p=a.pro_id&&PROS[a.pro_id];if(!p)return null;const w=mk('div','qa-pro');w.append(mk('span','qa-probadge','Local Pro · '+p.trade));
+  const bits=[p.business,p.town].filter(Boolean).join(', ');if(bits)w.append(mk('span','qa-probiz',bits));
+  if(p.license)w.append(mk('span','qa-prolic','License (self-reported): '+p.license));
+  const cta=mk('span','qa-procta');if(p.phone){const c=mk('a','btn ghost','Call '+p.name);c.href='tel:'+p.phone.replace(/[^0-9+]/g,'');cta.append(c)}
+  if(p.website&&/^https?:\/\//i.test(p.website)){const v=mk('a','btn ghost','Visit website');v.href=p.website;v.target='_blank';v.rel='noopener nofollow';cta.append(v)}
+  if(cta.childNodes.length)w.append(cta);return w};
+const ansForm=(x,d,anchor)=>{if(d.querySelector('.ansf'))return;const af=mk('form','askf ansf');
+  af.innerHTML='<label>Your answer<textarea name="t" rows="3" required maxlength="1500"></textarea></label><div class="ask-row"><label>First name (optional)<input name="n" maxlength="40" autocomplete="given-name"></label><label>Town (optional)<input name="w" maxlength="40"></label></div>'+DROP+'<details class="procode"><summary>Are you a Local Pro? Add your pro code</summary><label>Local Pro code<input name="pc" maxlength="12" autocomplete="off" autocapitalize="characters"></label><p class="hint">Kevin gives each approved Local Pro a code. <a href="/ask-a-pro#pro-join">Join as a Local Pro</a></p></details><button class="btn red" type="submit">Post my answer</button><p class="ask-msg" aria-live="polite"></p>';
+  anchor.after(af);anchor.hidden=true;wireDrop(af);af.querySelector('textarea').focus();
+  try{const pc=localStorage.getItem('kgyc-procode');if(pc){af.querySelector('[name=pc]').value=pc;af.querySelector('.procode').open=true}}catch(e){}
+  af.addEventListener('submit',async ev=>{ev.preventDefault();const F=new FormData(af),t=String(F.get('t')||'').trim();if(t.length<2)return;const btn=af.querySelector('button[type=submit]');btn.disabled=true;const pc=String(F.get('pc')||'').trim().toUpperCase();
+    const row={question_id:x.id,body:t,name:String(F.get('n')||'').trim()||null,town:String(F.get('w')||'').trim()||null};if(pc)row.pro_code=pc;
+    const ok=await post('answers',row,af,af.querySelector('.ask-msg'),'Posted! Thanks for helping a neighbor.');if(ok&&pc){try{localStorage.setItem('kgyc-procode',pc)}catch(e){}}btn.disabled=false})};
 const draw=()=>{
   chips.innerHTML='';
-  const mkChip=(v,t,n)=>{const b=mk('button','chip',t+(n!=null?' ('+n+')':''));b.type='button';b.setAttribute('aria-pressed',String(cur===v));b.addEventListener('click',()=>{cur=v;if(v!=='all')sel.value=v;draw()});chips.append(b)};
+  const mkChip=(v,t,n)=>{const b=mk('button','chip',t+(n!=null?' ('+n+')':''));b.type='button';b.setAttribute('aria-pressed',String(cur===v));b.addEventListener('click',()=>{cur=v;if(v!=='all'){sel.value=v;nnNote()}draw()});chips.append(b)};
   mkChip('all','All',all.length);
   for(const r of ROOMS){const n=all.filter(x=>x.room===r.s).length;mkChip(r.s,name(r.s),n)}
-  const L=all.filter(x=>cur==='all'||x.room===cur);
+  const L=sorted(all.filter(x=>cur==='all'||x.room===cur));
   list.innerHTML='';
-  cnt.textContent=(cur==='all'?'Showing all '+L.length+' questions':L.length+' question'+(L.length===1?'':'s')+' about '+name(cur))+(live||failed?'':' (live posts are loading)');
-  if(!L.length){list.append(mk('p','qa-empty','No questions here yet. Be the first to ask one above.'))}
-  L.forEach((x,k)=>{
-    const d=mk('details','qa');if(k<2)d.open=true;
-    const sm=mk('summary','qa-q');sm.append(mk('span','qa-tag',name(x.room)),mk('span','qa-qt',x.q));d.append(sm);
+  const open=L.filter(x=>!replies(x)).length;
+  cnt.textContent=(cur==='all'?'Showing all '+L.length+' questions':L.length+' question'+(L.length===1?'':'s')+' about '+name(cur))+(open?' · '+open+' need'+(open===1?'s':'')+' an answer':'')+(live||failed?'':' (live posts are loading)');
+  if(cur==='neighbor-news')list.append(mk('p','qa-nn','Neighbor News is for local tips: a road closed, a lost pet, an event. No names, addresses or accusations about people.'));
+  if(!L.length){list.append(mk('p','qa-empty','Nothing here yet. Be the first to post one above.'))}
+  L.forEach((x,k)=>{const n=replies(x),need=!n;
+    const d=mk('details','qa'+(need?' need':''));if(k<2||need&&k<4)d.open=true;
+    const sm=mk('summary','qa-q');const tags=mk('span','qa-tags');tags.append(mk('span','qa-tag',name(x.room)));if(need)tags.append(mk('span','qa-need','Needs an answer'));
+    sm.append(tags,mk('span','qa-qt',x.q),mk('span','qa-meta',(x.seed?"Kevin's starter question":('Asked '+ago(x.at)))+' · '+n+(n===1?' reply':' replies')));d.append(sm);
     if(x.who)d.append(mk('p','qa-m','Asked by '+x.who));
     const p1=pic(x.photo);if(p1)d.append(p1);
     for(const a of x.kev){const ans=mk('div','qa-a');const hd=mk('div','qa-k');const im=mk('img');im.src='photos/kevin-cartoon-thumbs-v2.jpg';im.alt='';im.width=44;im.height=44;im.loading='lazy';hd.append(im,mk('span','qa-badge',"★ Kevin's answer"));ans.append(hd,mk('p',null,a.body));const pk=pic(a.photo_url);if(pk)ans.append(pk);
       const cta=mk('div','qa-cta');const c1=mk('a','btn red','Call Kevin');c1.href='tel:+15862757067';const c2=mk('a','btn ghost','Text Kevin');c2.href='sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I saw your answer about: '+x.q);cta.append(c1,c2);ans.append(cta);d.append(ans)}
     if(x.nb.length)d.append(mk('p','qa-cnt',x.nb.length+' neighbor answer'+(x.nb.length===1?'':'s')));
-    for(const n of x.nb){const nd=mk('div','qa-nb');const np=mk('p');np.append(mk('b',null,'Neighbor answer'),' · '+(n.name||'A neighbor')+(n.town?', '+n.town:'')+(n.created_at?' · '+when(n.created_at):'')+': ',n.body);nd.append(np);const pn=pic(n.photo_url);if(pn)nd.append(pn);d.append(nd)}
-    if(!x.kev.length&&!x.nb.length)d.append(mk('p','qa-wait','No answers yet. Know how to fix it?'));
-    if(live){const ab=mk('button','btn ghost ansbtn',x.kev.length||x.nb.length?'Add your answer':'Answer this');ab.type='button';d.append(ab);
-      ab.addEventListener('click',()=>{if(d.querySelector('.ansf'))return;const af=mk('form','askf ansf');af.innerHTML='<label>Your answer<textarea name="t" rows="3" required maxlength="1500"></textarea></label><div class="ask-row"><label>First name (optional)<input name="n" maxlength="40" autocomplete="given-name"></label><label>Town (optional)<input name="w" maxlength="40"></label></div>'+photoField+'<button class="btn red" type="submit">Post my answer</button><p class="ask-msg" aria-live="polite"></p>';
-        ab.after(af);ab.hidden=true;af.querySelector('textarea').focus();
-        af.addEventListener('submit',async ev=>{ev.preventDefault();const F=new FormData(af),t=String(F.get('t')||'').trim();if(t.length<2)return;const file=F.get('photo');const btn=af.querySelector('button[type=submit]');btn.disabled=true;
-          await post('answers',{question_id:x.id,body:t,name:String(F.get('n')||'').trim()||null,town:String(F.get('w')||'').trim()||null},file&&file.size?file:null,af.querySelector('.ask-msg'),'Posted! Thanks for helping a neighbor.');btn.disabled=false})})}
+    for(const a of x.nb){const pro=a.pro_id&&PROS[a.pro_id];const nd=mk('div','qa-nb'+(pro?' pro':''));const np=mk('p');np.append(mk('b',null,pro?'Local Pro answer':'Neighbor answer'),' · '+(pro?pro.name:(a.name||'A neighbor'))+(!pro&&a.town?', '+a.town:'')+(a.created_at?' · '+ago(a.created_at):'')+': ',a.body);nd.append(np);const pn=pic(a.photo_url);if(pn)nd.append(pn);const pl=proLine(a);if(pl)nd.append(pl);d.append(nd)}
+    if(live){if(need){const nudge=mk('div','qa-nudge');nudge.append(mk('p',null,'Know a thing or two about this? Your answer could save a neighbor a weekend.'));const ab=mk('button','btn red ansbtn big','Answer this');ab.type='button';nudge.append(ab);d.append(nudge);ab.addEventListener('click',()=>ansForm(x,d,nudge))}
+      else{const ab=mk('button','btn ghost ansbtn','Add your answer');ab.type='button';d.append(ab);ab.addEventListener('click',()=>ansForm(x,d,ab))}}
     list.append(d)});
 };
-sel.innerHTML='';for(const r of ROOMS){const o=document.createElement('option');o.value=r.s;o.textContent=r.t;sel.append(o)}sel.value='other';
-form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form),q=String(f.get('q')||'').trim();if(q.length<3)return;const file=f.get('photo');const btn=form.querySelector('button[type=submit]');btn.disabled=true;
-  const ok=await post('questions',{topic:String(f.get('topic')||'other'),body:q,name:String(f.get('n')||'').trim()||null,town:String(f.get('t')||'').trim()||null},file&&file.size?file:null,$('ask-msg'),'Posted! Your question is up below. Kevin and your neighbors can answer it now.');
-  btn.disabled=false;if(ok){form.reset();sel.value='other';cur='all';draw()}});
-const open=slug=>{cur=ROOMS.some(r=>r.s===slug)?slug:'all';if(cur!=='all')sel.value=cur;draw()};
+const nnNote=()=>{const n=$('ask-nn');if(n)n.hidden=sel.value!=='neighbor-news'};
+sel.innerHTML='';for(const r of ROOMS){const o=document.createElement('option');o.value=r.s;o.textContent=r.t;sel.append(o)}sel.value='other';sel.addEventListener('change',nnNote);
+wireDrop(form);
+form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form),q=String(f.get('q')||'').trim();if(q.length<3)return;const btn=form.querySelector('button[type=submit]');btn.disabled=true;
+  const ok=await post('questions',{topic:String(f.get('topic')||'other'),body:q,name:String(f.get('n')||'').trim()||null,town:String(f.get('t')||'').trim()||null},form,$('ask-msg'),'Posted! Your question is up below. Kevin and your neighbors can answer it now.');
+  btn.disabled=false;if(ok){form.reset();sel.value='other';nnNote();cur='all';draw()}});
+const open=slug=>{cur=ROOMS.some(r=>r.s===slug)?slug:'all';if(cur!=='all'){sel.value=cur;nnNote()}draw()};
 window.kgycBoardOpen=open;
-document.addEventListener('route',e=>{if(e.detail.view==='community')open(e.detail.sub)});
+document.addEventListener('route',e=>{if(e.detail.view==='community'&&e.detail.sub)open(e.detail.sub)});
 all=fromFaq();open(window.kgycRoute&&window.kgycRoute.view==='community'?window.kgycRoute.sub:'');
 load().then(draw).catch(()=>{failed=true;draw();const m=$('ask-msg');if(m&&!m.textContent)say(m,'err',"Live posts couldn't load right now. Kevin's answers are below. Try again in a minute.")});
+}
+
+}catch(err){console.warn("Site feature skipped:",err)}</script>
+<script>try{
+{
+const K=window.KGYC;if(!K)throw new Error('board tools missing');
+const $=id=>document.getElementById(id),mk=K.mk;
+/* ---- Local Jobs ---- */
+const jl=$('jobs-list'),jc=$('jobs-count'),jf=$('job-form'),jmsg=$('job-msg');let jobs=[],jcur='all',jstate='';
+const digits=t=>String(t||'').replace(/[^0-9]/g,'').length;
+const isEmail=t=>/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/i.test(String(t||'').trim());
+const contactBtn=c=>{const t=String(c||'').trim(),a=mk('a','btn red');if(isEmail(t)){a.href='mailto:'+t;a.textContent='Email '+t}else{a.href='tel:'+t.replace(/[^0-9+]/g,'');a.textContent='Call '+t}return a};
+const jdraw=()=>{jl.innerHTML='';const L=jobs.filter(j=>jcur==='all'||j.kind===jcur);
+  jc.textContent=jstate==='loading'?'Loading posts...':jstate==='fail'?"Posts couldn't load right now. Try again in a minute.":(L.length?L.length+' post'+(L.length===1?'':'s')+' right now':'No posts here yet. Be the first one below.');
+  for(const j of L){const c=mk('article','job '+j.kind);const top=mk('div','job-top');top.append(mk('span','job-tag',j.kind==='hiring'?'Hiring':'Looking for work'));if(j.town)top.append(mk('span','job-town',j.town));top.append(mk('span','job-ago','Posted '+K.ago(j.created_at)));c.append(top);
+    c.append(mk('h3',null,j.title));if(j.pay)c.append(mk('p','job-pay',(j.kind==='hiring'?'Pays ':'Asking ')+j.pay));c.append(mk('p','job-d',j.details));const p=K.pic(j.photo_url);if(p)c.append(p);
+    const cta=mk('div','job-cta');cta.append(contactBtn(j.contact));c.append(cta);jl.append(c)}};
+const jload=async()=>{jstate='loading';jdraw();try{const c=await K.getClient();const r=await c.from('jobs').select('id,created_at,kind,title,details,pay,town,contact,photo_url').order('created_at',{ascending:false}).limit(300);if(r.error)throw r.error;jobs=r.data;jstate=''}catch(e){jstate='fail'}jdraw()};
+let jstarted=false;const jstart=()=>{if(jstarted)return;jstarted=true;jload()};
+for(const b of document.querySelectorAll('#jobs-pick button'))b.addEventListener('click',()=>{jcur=b.dataset.k;for(const x of document.querySelectorAll('#jobs-pick button'))x.setAttribute('aria-pressed',String(x===b));jdraw()});
+const kindSel=()=>(jf.querySelector('[name=kind]:checked')||{}).value||'hiring';
+const syncKind=()=>{const h=kindSel()==='hiring';$('job-pay-l').firstChild.textContent=h?'Pay (required)':'Pay you want (optional)';jf.querySelector('[name=pay]').required=h;jf.querySelector('[name=title]').placeholder=h?'Example: Need a helper 2 days to tear out a deck':'Example: Drywall and paint, available weekends'};
+for(const r of jf.querySelectorAll('[name=kind]'))r.addEventListener('change',syncKind);syncKind();
+K.wireDrop(jf);
+jf.addEventListener('submit',async e=>{e.preventDefault();const F=new FormData(jf),v=k=>String(F.get(k)||'').trim();
+  const row={kind:kindSel(),title:v('title'),details:v('details'),pay:v('pay')||null,town:v('town')||null,contact:v('contact')};
+  if(row.title.length<3||row.details.length<3)return K.say(jmsg,'err','Please fill in the title and the details.');
+  if(row.kind==='hiring'&&!row.pay)return K.say(jmsg,'err','Please add the pay when you post a job.');
+  for(const t of [row.title,row.details,row.pay,row.town])if(t&&!K.kind(t))return K.say(jmsg,'err','Please keep it kind: no swearing, insults or links.');
+  if(!K.noSwears(row.contact))return K.say(jmsg,'err','Please keep it kind: no swearing, insults or links.');
+  for(const t of [row.title,row.details,row.pay,row.town])if(t&&K.hasContact(t))return K.say(jmsg,'err','Please put your phone or email only in the Contact box.');
+  if(digits(row.contact)<10&&!isEmail(row.contact))return K.say(jmsg,'err','Please add a phone number or an email in the Contact box.');
+  const btn=jf.querySelector('button[type=submit]');btn.disabled=true;K.say(jmsg,'','Sending...');const zone=jf.querySelector('.drop');
+  try{const c=await K.getClient();const file=K.fileOf(jf);if(file){const u=await K.upload(file,zone,jmsg);if(!u){btn.disabled=false;return}row.photo_url=u}
+    row.device_id=K.devId;const r=await c.from('jobs').insert(row);if(r.error)throw r.error;jf.reset();syncKind();K.say(jmsg,'ok','Thanks! Kevin checks every post first. Yours shows here once he approves it.')}
+  catch(err){if(zone&&zone.bar)zone.bar(0,true);K.say(jmsg,'err',K.friendly(err))}btn.disabled=false});
+document.addEventListener('route',e=>{if(e.detail.view==='jobs')jstart()});
+if(window.kgycRoute&&window.kgycRoute.view==='jobs')jstart();
+/* ---- Local Pro sign-up (on Ask a Pro) ---- */
+const pf=$('pro-form'),pmsg=$('pro-msg');
+if(pf)pf.addEventListener('submit',async e=>{e.preventDefault();const F=new FormData(pf),v=k=>String(F.get(k)||'').trim();
+  let web=v('website');if(web&&!/^https?:\/\//i.test(web))web='https://'+web;
+  const row={name:v('name'),trade:v('trade'),business:v('business')||null,town:v('town')||null,phone:v('phone'),website:web||null,license:v('license')||null};
+  if(row.name.length<2||row.trade.length<2)return K.say(pmsg,'err','Please add your name and your trade.');
+  if(digits(row.phone)<10||!/^[0-9()+.\- ]{10,20}$/.test(row.phone))return K.say(pmsg,'err','Please add a phone number. Kevin texts you your Local Pro code.');
+  for(const t of [row.name,row.trade,row.business,row.town])if(t&&!K.kind(t))return K.say(pmsg,'err','Please keep it kind: no swearing, insults or links outside the website box.');
+  for(const t of [row.website,row.license])if(t&&!K.noSwears(t))return K.say(pmsg,'err','Please keep it kind.');
+  const btn=pf.querySelector('button[type=submit]');btn.disabled=true;K.say(pmsg,'','Sending...');
+  try{const c=await K.getClient();row.device_id=K.devId;const r=await c.from('pros').insert(row);if(r.error)throw r.error;pf.reset();K.say(pmsg,'ok',"Thanks! Kevin will look it over. Once he approves you, he'll text you a Local Pro code to add to your answers.")}
+  catch(err){K.say(pmsg,'err',K.friendly(err))}btn.disabled=false});
 }
 
 }catch(err){console.warn("Site feature skipped:",err)}</script>

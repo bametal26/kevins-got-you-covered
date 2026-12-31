@@ -1,5 +1,5 @@
 -- If Supabase asks, choose Run without RLS; this script turns RLS on itself.
--- Kevin's Got You Covered: Ask a Pro community board
+-- Kevin's Got You Covered: Ask a Pro board, Local Pros and Local Jobs
 -- Paste this whole script into Supabase > SQL Editor > New query, then press Run.
 -- Safe to run again: it only adds what's missing and refreshes the rules.
 
@@ -46,6 +46,44 @@ create table if not exists public.bans (
   reason text
 );
 
+-- Local Pros: skilled people who answer on Ask a Pro. Kevin approves each one.
+create table if not exists public.pros (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null check (char_length(name) between 2 and 40),
+  trade text not null check (char_length(trade) between 2 and 60),
+  business text check (char_length(business) <= 80),
+  town text check (char_length(town) <= 40),
+  phone text check (char_length(phone) <= 30),
+  website text check (char_length(website) <= 120),
+  license text check (char_length(license) <= 60),
+  device_id text,
+  approved boolean not null default false,
+  hidden boolean not null default false,
+  code text unique
+);
+alter table public.answers add column if not exists pro_id uuid references public.pros(id) on delete set null;
+alter table public.answers add column if not exists pro_code text;
+
+-- Local Jobs: hiring and looking-for-work posts. Kevin approves each one; they come down after 30 days.
+create table if not exists public.jobs (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '30 days'),
+  kind text not null check (kind in ('hiring', 'looking')),
+  title text not null check (char_length(title) between 3 and 100),
+  details text not null check (char_length(details) between 3 and 1500),
+  pay text check (char_length(pay) <= 60),
+  town text check (char_length(town) <= 40),
+  contact text not null check (char_length(contact) between 5 and 100),
+  photo_url text check (photo_url is null or photo_url like 'https://oyyptqgyuassmnimyzaw.supabase.co/storage/v1/object/public/photos/%'),
+  device_id text,
+  approved boolean not null default false,
+  hidden boolean not null default false,
+  check (kind <> 'hiring' or (pay is not null and char_length(trim(pay)) > 0))
+);
+create index if not exists jobs_live_idx on public.jobs (approved, hidden, expires_at);
+
 -- 3. Ban check (reads the bans list without letting the public see it)
 create or replace function public.is_banned(dev text, who text) returns boolean
 language sql stable security definer set search_path = public as $$
@@ -75,6 +113,25 @@ begin
 end
 $$;
 
+-- 4b. Phone numbers, emails and street addresses stay out of posts (Local Pros show theirs from their profile)
+create or replace function public.has_contact(t text) returns boolean
+language plpgsql immutable as $$
+declare
+  s text := lower(coalesce(t, ''));
+begin
+  s := regexp_replace(s, '\m\d{1,2}(\s*1/2)?\s*mile\M', 'mile', 'g');
+  return s ~ '\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}'
+      or s ~ '[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}'
+      or s ~ '\m\d{1,6}\s+([a-z0-9.]+\s+){1,2}(st|street|ave|avenue|rd|road|dr|ct|blvd|boulevard|ln|lane|pkwy|parkway|cir|circle)\M';
+end
+$$;
+
+-- 4c. Swear and insult check without the link rule (for contact boxes and websites)
+create or replace function public.no_swears(t text) returns boolean
+language sql immutable as $$
+  select public.is_kind(regexp_replace(coalesce(t, ''), '(https?://|www\.|\.com|\.net|\.org|\.us|\.biz|\.ru|@)', ' ', 'gi'))
+$$;
+
 -- 5a. Post counts per device (for the speed limit), readable only through this function
 create or replace function public.post_counts(dev text, since interval) returns int
 language sql stable security definer set search_path = public as $$
@@ -98,8 +155,21 @@ begin
   if not public.is_kind(new.body) or not public.is_kind(coalesce(new.name, '')) or not public.is_kind(coalesce(new.town, '')) then
     raise exception 'Please keep it kind: no swearing, insults or links.';
   end if;
+  if public.has_contact(new.body) or public.has_contact(coalesce(new.name, '')) or public.has_contact(coalesce(new.town, '')) then
+    raise exception 'Please leave out phone numbers, emails and street addresses.';
+  end if;
   if public.is_banned(new.device_id, new.name) then
     raise exception 'Posting is turned off for this device.';
+  end if;
+  if tg_table_name = 'answers' then
+    new.pro_id := null;
+    if new.pro_code is not null and char_length(trim(new.pro_code)) > 0 then
+      new.pro_id := public.pro_by_code(new.pro_code);
+      if new.pro_id is null then
+        raise exception 'That Local Pro code didn''t work. Check it, or leave it blank.';
+      end if;
+    end if;
+    new.pro_code := null;
   end if;
   recent := public.post_counts(new.device_id, interval '1 minute');
   today := public.post_counts(new.device_id, interval '1 day');
@@ -131,7 +201,7 @@ alter table public.bans enable row level security;
 grant usage on schema public to anon, authenticated;
 revoke select on public.questions, public.answers from anon, authenticated;
 grant select (id, created_at, topic, body, name, town, photo_url, hidden, seed_key, seed_order) on public.questions to anon, authenticated;
-grant select (id, created_at, question_id, body, name, town, photo_url, is_kevin, hidden) on public.answers to anon, authenticated;
+grant select (id, created_at, question_id, body, name, town, photo_url, is_kevin, hidden, pro_id) on public.answers to anon, authenticated;
 grant insert on public.questions, public.answers to anon, authenticated;
 grant update, delete on public.questions, public.answers to authenticated;
 grant select, insert, delete on public.bans to authenticated;
@@ -187,6 +257,166 @@ $$;
 revoke execute on function public.ban_post(text, uuid, text) from public, anon;
 grant execute on function public.ban_post(text, uuid, text) to authenticated;
 grant execute on function public.post_counts(text, interval) to anon, authenticated;
+
+-- Helpers the checks use (they read lists the public can't see)
+create or replace function public.recent_count(item_table text, dev text) returns int
+language plpgsql stable security definer set search_path = public as $$
+declare n int;
+begin
+  if item_table = 'jobs' then
+    select count(*) into n from public.jobs where device_id = dev and created_at > now() - interval '1 day';
+  elsif item_table = 'pros' then
+    select count(*) into n from public.pros where device_id = dev and created_at > now() - interval '1 day';
+  else
+    n := 0;
+  end if;
+  return n;
+end
+$$;
+create or replace function public.pro_by_code(c text) returns uuid
+language sql stable security definer set search_path = public as $$
+  select p.id from public.pros p where p.approved and not p.hidden and p.code = upper(trim(c)) limit 1
+$$;
+grant execute on function public.recent_count(text, text) to anon, authenticated;
+grant execute on function public.pro_by_code(text) to anon, authenticated;
+
+-- 6b. Local Pros: anyone can ask to join; Kevin approves; the public sees approved pros only (never the code)
+create or replace function public.check_pro() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if public.is_admin() or current_user not in ('anon', 'authenticated') then
+    if new.approved and new.code is null then
+      new.code := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 8));
+    end if;
+    return new;
+  end if;
+  if tg_op <> 'INSERT' then
+    raise exception 'Not allowed.';
+  end if;
+  if new.device_id is null or char_length(new.device_id) not between 8 and 64 then
+    raise exception 'Please refresh the page and try again.';
+  end if;
+  if not public.is_kind(new.name) or not public.is_kind(new.trade) or not public.is_kind(coalesce(new.business, ''))
+     or not public.is_kind(coalesce(new.town, '')) or not public.no_swears(coalesce(new.website, ''))
+     or not public.no_swears(coalesce(new.license, '')) then
+    raise exception 'Please keep it kind: no swearing, insults or links outside the website box.';
+  end if;
+  if coalesce(new.phone, '') = '' and coalesce(new.website, '') = '' then
+    raise exception 'Please add a phone number or a website so people can reach you.';
+  end if;
+  if new.phone is not null and new.phone <> '' and new.phone !~ '^[0-9()+.\- ]{10,20}$' then
+    raise exception 'Please check the phone number.';
+  end if;
+  if public.is_banned(new.device_id, new.name) then
+    raise exception 'Posting is turned off for this device.';
+  end if;
+  if public.recent_count('pros', new.device_id) >= 3 then
+    raise exception 'That''s the limit for today. Try again tomorrow.';
+  end if;
+  new.approved := false;
+  new.hidden := false;
+  new.code := null;
+  new.created_at := now();
+  return new;
+end
+$$;
+drop trigger if exists pros_check on public.pros;
+create trigger pros_check before insert or update on public.pros
+  for each row execute function public.check_pro();
+
+-- 6c. Local Jobs checks: kind words, contact only in the contact box, not banned, not too many
+create or replace function public.check_job() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if public.is_admin() or current_user not in ('anon', 'authenticated') then
+    return new;
+  end if;
+  if new.device_id is null or char_length(new.device_id) not between 8 and 64 then
+    raise exception 'Please refresh the page and try again.';
+  end if;
+  if not public.is_kind(new.title) or not public.is_kind(new.details) or not public.is_kind(coalesce(new.pay, ''))
+     or not public.is_kind(coalesce(new.town, '')) or not public.no_swears(new.contact) then
+    raise exception 'Please keep it kind: no swearing, insults or links.';
+  end if;
+  if public.has_contact(new.title) or public.has_contact(new.details) or public.has_contact(coalesce(new.pay, '')) or public.has_contact(coalesce(new.town, '')) then
+    raise exception 'Please put your phone or email only in the Contact box.';
+  end if;
+  if new.contact !~ '[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9]' and new.contact !~* '^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$' then
+    raise exception 'Please add a phone number or an email in the Contact box.';
+  end if;
+  if public.is_banned(new.device_id, null) then
+    raise exception 'Posting is turned off for this device.';
+  end if;
+  if public.recent_count('jobs', new.device_id) >= 3 then
+    raise exception 'That''s the limit for today. Try again tomorrow.';
+  end if;
+  new.approved := false;
+  new.hidden := false;
+  new.created_at := now();
+  new.expires_at := now() + interval '30 days';
+  return new;
+end
+$$;
+drop trigger if exists jobs_check on public.jobs;
+create trigger jobs_check before insert on public.jobs
+  for each row execute function public.check_job();
+
+alter table public.pros enable row level security;
+alter table public.jobs enable row level security;
+revoke all on public.pros, public.jobs from anon, authenticated;
+grant select (id, created_at, name, trade, business, town, phone, website, license, approved, hidden) on public.pros to anon, authenticated;
+grant insert (name, trade, business, town, phone, website, license, device_id) on public.pros to anon, authenticated;
+grant update (approved, hidden), delete on public.pros to authenticated;
+grant select (id, created_at, expires_at, kind, title, details, pay, town, contact, photo_url, approved, hidden) on public.jobs to anon, authenticated;
+grant insert (kind, title, details, pay, town, contact, photo_url, device_id) on public.jobs to anon, authenticated;
+grant update (approved, hidden, expires_at), delete on public.jobs to authenticated;
+
+drop policy if exists "read approved pros" on public.pros;
+create policy "read approved pros" on public.pros for select
+  using ((approved and not hidden) or public.is_admin());
+drop policy if exists "join as pro" on public.pros;
+create policy "join as pro" on public.pros for insert with check (true);
+drop policy if exists "admin edits pros" on public.pros;
+create policy "admin edits pros" on public.pros for update using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin deletes pros" on public.pros;
+create policy "admin deletes pros" on public.pros for delete using (public.is_admin());
+
+drop policy if exists "read live jobs" on public.jobs;
+create policy "read live jobs" on public.jobs for select
+  using ((approved and not hidden and expires_at > now()) or public.is_admin());
+drop policy if exists "post jobs" on public.jobs;
+create policy "post jobs" on public.jobs for insert with check (true);
+drop policy if exists "admin edits jobs" on public.jobs;
+create policy "admin edits jobs" on public.jobs for update using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin deletes jobs" on public.jobs;
+create policy "admin deletes jobs" on public.jobs for delete using (public.is_admin());
+
+-- Kevin's admin page: see pro codes, and block the device behind a job or pro request
+create or replace function public.pro_codes() returns table (id uuid, code text)
+language sql stable security definer set search_path = public as $$
+  select p.id, p.code from public.pros p where public.is_admin()
+$$;
+create or replace function public.ban_item(item_table text, item_id uuid, why text default null) returns void
+language plpgsql security definer set search_path = public as $$
+declare dev text; who text;
+begin
+  if not public.is_admin() then raise exception 'Not allowed.'; end if;
+  if item_table = 'jobs' then
+    select device_id into dev from public.jobs where id = item_id;
+    update public.jobs set hidden = true where id = item_id;
+  elsif item_table = 'pros' then
+    select device_id, name into dev, who from public.pros where id = item_id;
+    update public.pros set hidden = true, approved = false where id = item_id;
+  else
+    raise exception 'Unknown list.';
+  end if;
+  insert into public.bans (device_id, name, reason) values (dev, who, why);
+end
+$$;
+revoke execute on function public.pro_codes() from public, anon;
+grant execute on function public.pro_codes() to authenticated;
+revoke execute on function public.ban_item(text, uuid, text) from public, anon;
+grant execute on function public.ban_item(text, uuid, text) to authenticated;
 
 -- 7. Photo uploads: public to view, 5 MB max, pictures only, new files only
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
