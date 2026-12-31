@@ -465,8 +465,13 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .deal.hd .tape{--tape:#F96302}.deal.lw .tape{--tape:#004990}.deal.mn .tape{--tape:#00843D;color:#FFD200}
 .deal ul{list-style:none;margin:0;padding:0 16px;display:grid;gap:10px}
 .deal li{position:relative;background:var(--bg);border-radius:12px;padding:12px 14px}
-.deal li a{font-weight:800;text-decoration:none;display:block;padding-right:76px}
-.deal li a:hover{text-decoration:underline}
+.deal li{padding:0}
+.deal-card{display:grid;gap:4px;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);border:2px solid transparent;transition:border-color .2s,transform .2s}
+.deal-card:hover,.deal-card:focus-visible{border-color:var(--red);transform:translateY(-2px)}
+.deal-card .dt{font-weight:800;padding-right:76px;color:var(--ink)}
+.deal-card .note{display:block}
+.deal-card .vd{justify-self:start;margin-top:8px;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:8px 14px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.deal-card{transition:none}.deal-card:hover{transform:none}}
 .deal .pr{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px}
 .deal .now{font-weight:900;font-size:19px;color:var(--red)}.deal .was{text-decoration:line-through;color:var(--muted)}.deal .save{font-weight:800;color:#1e7a3c}
 .deal .note{font-size:13px;color:var(--muted);margin-top:2px}
@@ -1565,9 +1570,9 @@ const link=(u,txt)=>{const a=mk('a','',txt);a.href=u;if(/^https:/.test(u)){a.tar
 $('mn-checked').textContent='Prices checked '+N.checked+'. Prices change and can differ by store, so check before you go.';
 const box=$('mn-deals');
 for(const k of ['hd','lw','mn']){const st=N.deals[k],card=mk('div','deal '+k);card.append(mk('span','tape',st.name));
-  if(st.items.length){const ul=mk('ul');for(const it of st.items){const li=mk('li');li.append(link(it.url,it.t));
-      const pr=mk('div','pr');pr.append(mk('span','now',money(it.now)),mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));li.append(pr);
-      if(it.note)li.append(mk('div','note',it.note));if(it.pick)li.append(mk('span','pick',"Kevin's pick"));ul.append(li)}
+  if(st.items.length){const ul=mk('ul');for(const it of st.items){const li=mk('li');const a=link(it.url,'');a.className='deal-card';a.setAttribute('aria-label',it.t+', '+money(it.now)+' at '+st.name+'. Opens the store page.');a.append(mk('span','dt',it.t));
+      const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)),mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
+      if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal at '+st.name+' →'));li.append(a);ul.append(li)}
     card.append(ul);const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
   else{const p=mk('p','soon','Deals coming soon. ');p.append(link(st.more,'See '+st.name+' deals now'));card.append(p)}
   box.append(card)}
