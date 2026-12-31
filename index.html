@@ -147,15 +147,21 @@ textarea{min-height:110px;resize:vertical}
 footer{background:#111;color:#cfcac2;font-size:14px;text-align:center;padding:22px 16px 26px}
 footer a{color:#fff}
 .callbar{display:none}
+.photo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border:2px dashed var(--red);border-radius:18px;padding:clamp(16px,3vw,24px);margin-top:22px}
+.photo>svg{width:56px;height:56px;color:var(--red)}
+.photo h3{margin-bottom:6px}
+.photo .actions{margin-top:14px}
+.hero .photo-line{margin-top:16px;font-weight:600}
+.hero .photo-line a{color:#ffd84d}
 @media(max-width:760px){
   .hero,.why,.quote{grid-template-columns:minmax(0,1fr)}
   .row2{grid-template-columns:minmax(0,1fr)}
   nav .links,nav .btn{display:none}
-  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
-  .callbar a{min-height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:17px;text-decoration:none}
+  .callbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+  .callbar a{min-height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:16px;text-decoration:none}
   .callbar svg{width:20px;height:20px}
   .callbar .c{background:#ffd84d;color:#1c1c1c}
-  .callbar .t{background:#fff;color:var(--red)}
+  .callbar .t,.callbar .p{background:#fff;color:var(--red)}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 }
 </style>
@@ -181,6 +187,7 @@ footer a{color:#fff}
       <a class="btn yellow" href="tel:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call (586) 275-7067</a>
       <a class="btn" href="#quote">Get a free quote</a>
     </div>
+    <p class="photo-line">Got a photo or a sketch of the job? <a href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20Here%20are%20photos%20of%20a%20job%20I%20need%20done%20%28photos%20attached%29.%20My%20town%20is%3A%20">Text it to Kevin</a> for a faster, more accurate price.</p>
     <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span></div>
   </div>
   <svg class="art" viewBox="0 0 520 400" role="img" aria-label="Drawing of a house with a ladder, a toolbox and tools">
@@ -261,7 +268,7 @@ footer a{color:#fff}
   <div class="wrap">
     <h2 id="how-h">How it works</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Tell Kevin what needs doing</h3><p>Call, text or send the quote form below. A quick photo of the job helps.</p></div>
+      <div class="step"><div class="n">1</div><h3>Tell Kevin what needs doing</h3><p>Call, text or send the quote form below. Photos or a quick sketch of the job are encouraged: they help Kevin give you the right price.</p></div>
       <div class="step"><div class="n">2</div><h3>Get your price</h3><p>Kevin tells you the cost and a time that works before any work starts.</p></div>
       <div class="step"><div class="n">3</div><h3>Consider it covered</h3><p>Kevin shows up, does the job right and cleans up after.</p></div>
     </div>
@@ -294,7 +301,18 @@ footer a{color:#fff}
   <div class="wrap quote">
     <div>
       <h2 id="quote-h">Get a free quote</h2>
-      <p class="sub">Fill this in and tap Text or Email. It opens a message to Kevin with your details already typed, so you just hit send. Add a photo of the job in the message if you can.</p>
+      <p class="sub">Fill this in and tap Text or Email. It opens a message to Kevin with your details already typed. Before you hit send, attach a photo or a sketch of the job.</p>
+      <div class="photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4zm3 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+        <div>
+          <h3>Send photos or a sketch of the job</h3>
+          <p>Snap a few pictures of what needs fixing, or draw a quick sketch with measurements. It's not required, but it helps Kevin price the job right the first time.</p>
+          <div class="actions">
+            <a class="btn red" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20Here%20are%20photos%20of%20a%20job%20I%20need%20done%20%28photos%20attached%29.%20My%20town%20is%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4zm3 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Text Kevin photos</a>
+            <a class="btn" href="mailto:kevinsgotyoucoveredmi@gmail.com?subject=Photos%20of%20my%20job&body=Hi%20Kevin%2C%0A%0AI%20found%20you%20on%20your%20website.%20Photos%20or%20a%20sketch%20of%20the%20job%20are%20attached.%0A%0AMy%20name%3A%0AMy%20town%3A%0AWhat%20needs%20doing%3A%0A" style="color:var(--red)">Email photos</a>
+          </div>
+        </div>
+      </div>
     </div>
     <form id="qf" novalidate>
       <div class="row2">
@@ -311,7 +329,7 @@ footer a{color:#fff}
         <a class="btn red" id="q-sms" href="sms:+15862757067">Text Kevin</a>
         <a class="btn" id="q-mail" href="mailto:kevinsgotyoucoveredmi@gmail.com" style="color:var(--red)">Email Kevin</a>
       </div>
-      <p class="small">Or call or text (586) 275-7067 any time.</p>
+      <p class="small">Tip: after the message opens, tap the camera or paperclip to attach photos before you send. Or call or text (586) 275-7067 any time.</p>
     </form>
   </div>
 </section>
@@ -334,6 +352,7 @@ footer a{color:#fff}
 <div class="callbar" aria-label="Contact Kevin">
   <a class="c" href="tel:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
   <a class="t" href="sms:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z"/></svg>Text</a>
+  <a class="p" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20Here%20are%20photos%20of%20a%20job%20I%20need%20done%20%28photos%20attached%29.%20My%20town%20is%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4zm3 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Photos</a>
 </div>
 
 <script>
@@ -342,7 +361,7 @@ const $=id=>document.getElementById(id);
 const yr=$('yr');if(yr)yr.textContent=String(new Date().getFullYear());
 const body=()=>{
   const n=$('q-name').value.trim(),t=$('q-town').value.trim(),j=$('q-job').value,m=$('q-msg').value.trim();
-  return ['Hi Kevin, I found you on your website.',n&&('Name: '+n),t&&('Town: '+t),'Job: '+j,m&&('Details: '+m)].filter(Boolean).join('\n');
+  return ['Hi Kevin, I found you on your website.',n&&('Name: '+n),t&&('Town: '+t),'Job: '+j,m&&('Details: '+m),'Photos or a sketch of the job are attached.'].filter(Boolean).join('\n');
 };
 const update=()=>{
   const b=encodeURIComponent(body());
