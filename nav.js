@@ -2,7 +2,7 @@
    Put <div id="kgyc-nav"></div><script src="/nav.js"></script> right after <body>. The page list comes from build_pages.py. */
 (function(){
 'use strict';
-var LINKS=[["/", "Home", 1], ["/services", "Services", 1], ["/our-work", "Our work", 1], ["/real-cost", "Real cost", 0], ["/deals", "Deals & Safety", 1], ["/community", "Community", 1], ["/ask-a-pro", "Ask a Pro", 0], ["/jobs", "Jobs", 0], ["/calculator", "Calculator", 1], ["/permits", "Permits", 0], ["/send-photos", "Send photos", 0], ["/about", "About", 1]];
+var LINKS=[["/", "Home", 1], ["/services", "Services", 1], ["/our-work", "Our work", 1], ["/real-cost", "Real cost", 0], ["/deals", "Deals & Safety", 1], ["/community", "Community", 1], ["/ask-a-pro", "Ask a Pro", 0], ["/jobs", "Jobs", 0], ["/calculator", "Calculator", 1], ["/permits", "Permits", 0], ["/send-photos", "Send photos", 0], ["/review", "Leave a review", 0], ["/about", "About", 1]];
 var host=document.getElementById('kgyc-nav');if(!host)return;
 var css='.kn-top,.kn-menu{text-align:left}.kn-top{position:sticky;top:0;z-index:40;background:#b3261e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(4vw,14px) 10px;font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'+
 '.kn-l{display:flex;align-items:center;gap:10px;min-width:0}'+
