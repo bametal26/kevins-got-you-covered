@@ -627,6 +627,9 @@ details.qa.need{border-color:#e8b800}
 .smap-txt h2{margin:4px 0 10px}.smap-txt p{margin:0 0 12px}.smap-small{font-size:15px;color:var(--muted)}
 .btn.big{min-height:58px;font-size:19px;padding:0 28px}
 @media(max-width:600px){.smap{grid-template-columns:minmax(0,1fr)}.smap-map{order:2}.smap-txt .btn.big{width:100%}}
+.saveapps{margin-top:18px}.sa-btns{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sa-b{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);text-decoration:none;min-height:64px}.sa-b b{font-size:18px;color:var(--red)}.sa-b span{color:var(--muted);font-size:15px}.sa-b:hover{border-color:var(--red)}
+.sa-tips{margin:12px 0 0;padding-left:22px}.sa-tips li{margin:4px 0}
 .safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
 .safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
 .safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -858,6 +861,17 @@ document.documentElement.classList.add("js")
       <ol class="gb-list" id="gas-list"></ol>
       <div class="gb-brands"><div class="gb-bh"><b>Marathon · BP · Speedway · Shell</b><span class="gb-avg" id="gas-bavg"></span></div><span id="gas-brands" class="gb-bl"></span></div>
       <p class="gb-foot" id="gas-foot"></p>
+    </div>
+    <div class="saveapps" aria-labelledby="sa-h">
+      <h3 class="mn-h" id="sa-h">Money saving apps and tips</h3>
+      <div class="sa-btns"><a class="sa-b" href="https://www.gasbuddy.com/" target="_blank" rel="noopener"><b>GasBuddy</b><span>Free app. Gas prices near you, reported by drivers.</span></a><a class="sa-b" href="https://www.fetch.com/" target="_blank" rel="noopener"><b>Fetch</b><span>Free app. Scan receipts for points you trade for gift cards.</span></a></div>
+      <ul class="sa-tips">
+        <li>Warehouse club gas usually runs under the area average. Check the board above, members only.</li>
+        <li>Some stations post a lower cash price than card price. Look at the sign before you pump.</li>
+        <li>Snap every grocery and store receipt in Fetch before you toss it.</li>
+        <li>Join the free rewards program at the stores you shop most.</li>
+        <li>Walk the clearance aisle at the back of the store. Prices change by store, so check before you drive.</li>
+      </ul>
     </div>
     <h3 class="mn-h">Kevin's deals of the week</h3>
     <div class="deals" id="mn-deals"></div>
