@@ -1,3 +1,4 @@
+-- If Supabase asks, choose Run without RLS; this script turns RLS on itself.
 -- Kevin's Got You Covered: Ask a Pro community board
 -- Paste this whole script into Supabase > SQL Editor > New query, then press Run.
 -- Safe to run again: it only adds what's missing and refreshes the rules.
