@@ -483,6 +483,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .deal .pr{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px}
 .deal .now{font-weight:900;font-size:19px;color:var(--red)}.deal .was{text-decoration:line-through;color:var(--muted)}.deal .save{font-weight:800;color:#1e7a3c}
 .deal .note{font-size:13px;color:var(--muted);margin-top:2px}
+.deal .reb{font-size:13px;font-weight:700;color:var(--muted);align-self:center}
 .deal .pick{position:absolute;top:10px;right:10px;transform:rotate(8deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 6px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
 .deal .soon{padding:0 16px;color:var(--muted)}.deal .soon a{color:var(--red);font-weight:800}
 .mn-grid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -1660,9 +1661,9 @@ var MONEY_NEWS={
       {t:'CRAFTSMAN 2000 Series 52 in. 10-Drawer Rolling Tool Cabinet',now:449.00,was:539.00,url:'https://www.lowes.com/pd/CRAFTSMAN-CFT-52-In-Blk-10-Drwr-Cabinet/5002905279',note:'S. Clinton Twp store price.'}
     ],more:'https://www.lowes.com/pl/Deals-on-garage-and-tool-storage/2921983497140'},
     mn:{name:'Menards',items:[
-      {t:'Delta Nicoli One-Handle Pull-Down Kitchen Faucet',now:199.99,was:null,url:'https://www.menards.com/main/search.html?search=Delta+Nicoli+Pull-Down+Kitchen+Faucet',note:'$219.99 sale price, $199.99 after $20 mail-in rebate. Kevin can install it. Opens a Menards search.',pick:1},
+      {t:'Delta Nicoli One-Handle Pull-Down Kitchen Faucet',now:199.99,was:null,url:'https://www.menards.com/main/search.html?search=Delta+Nicoli+Pull-Down+Kitchen+Faucet',note:'$219.99 sale price, $199.99 after $20 mail-in rebate. Kevin can install it. Opens a Menards search.',reb:1,pick:1},
       {t:'Delta Hycroft 2.0 ProCrylic White Shower with Left Drain',now:679.99,was:707.98,url:'https://www.menards.com/main/search.html?search=Delta+Hycroft+2.0+Shower+Left+Drain',note:'Opens a Menards search.'},
-      {t:'CustomCraft Pre-Cut 4 ft Laminate Countertop',now:59.99,was:null,url:'https://www.menards.com/main/search.html?search=CustomCraft+Pre-Cut+4+Laminate+Countertop',note:'Price after mail-in rebate. Opens a Menards search.'},
+      {t:'CustomCraft Pre-Cut 4 ft Laminate Countertop',now:59.99,was:null,url:'https://www.menards.com/main/search.html?search=CustomCraft+Pre-Cut+4+Laminate+Countertop',note:'Price after mail-in rebate. Opens a Menards search.',reb:1},
       {t:'AULTRA Square Night Light, 6-Pack',now:4.99,was:null,url:'https://www.menards.com/main/search.html?search=AULTRA+Night+Light',note:'Daily Deal. Opens a Menards search.'}
     ],src:'Menards app, Chesterfield store, checked Dec 31.',more:'https://www.menards.com/main/rebates.html'}
   },
@@ -1696,14 +1697,14 @@ $('mn-checked').textContent='Prices checked '+N.checked+'. Prices change and can
 const box=$('mn-deals');
 for(const k of ['hd','lw','mn']){const st=N.deals[k],card=mk('div','deal '+k);card.append(mk('span','tape',st.name));
   if(st.items.length){const ul=mk('ul');for(const it of st.items){const li=mk('li');const a=link(it.url,'');a.className='deal-card';a.setAttribute('aria-label',it.t+', '+money(it.now)+' at '+st.name+'. Opens the store page.');a.append(mk('span','dt',it.t));
-      const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)));if(it.was)pr.append(mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
+      const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)));if(it.reb)pr.append(mk('span','reb','after mail-in rebate'));if(it.was)pr.append(mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
       if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal →'));li.append(a);ul.append(li)}
     card.append(ul);if(st.src)card.append(mk('p','soon',st.src));const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
   else{const p=mk('p','soon','Deals coming soon. ');p.append(link(st.more,'See '+st.name+' deals now'));card.append(p)}
   box.append(card)}
 if(N.clearance&&N.clearance.length){const card=mk('div','deal cl');card.append(mk('span','tape','Clearance steals'));card.append(mk('p','soon','Clearance stock and prices change by store and sell out fast. Check before you drive.'));const ul=mk('ul');
   for(const it of N.clearance){const li=mk('li');const a=link(it.url,'');a.className='deal-card';a.setAttribute('aria-label',it.t+', '+money(it.now)+' at '+it.store+'. Opens the store page.');a.append(mk('span','dt',it.store+': '+it.t));
-    const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)));if(it.was)pr.append(mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
+    const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)));if(it.reb)pr.append(mk('span','reb','after mail-in rebate'));if(it.was)pr.append(mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
     if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal →'));li.append(a);ul.append(li)}
   card.append(ul);box.append(card)}
 {const L=$('gas-list'),Gs=GAS.stations,priced=Gs.filter(x=>x.reg),low=priced.length?Math.min(...priced.map(x=>x.reg)):0;
