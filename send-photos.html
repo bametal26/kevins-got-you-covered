@@ -294,7 +294,7 @@ html.js .view:not(.on){display:none}
 html.js .view.on{animation:vin .3s ease}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html.js .view.on{animation:none}}
-nav.top .links{gap:4px}nav.top .links a{white-space:nowrap;padding:8px 10px}nav.top .logo span{white-space:nowrap}@media(max-width:1480px){nav.top .links{display:none}}
+nav.top .links{gap:4px}nav.top .links a{white-space:nowrap;padding:8px 10px}nav.top .logo span{white-space:nowrap}@media(max-width:1640px){nav.top .links{display:none}}
 nav.top .links a{padding:8px 12px;border-radius:10px;opacity:1;font-weight:700}
 nav.top .links a[aria-current="page"]{background:#fff;color:var(--red);text-decoration:none}
 nav.top .links a:hover{text-decoration:none;background:rgba(255,255,255,.16)}
@@ -630,6 +630,9 @@ details.qa.need{border-color:#e8b800}
 .saveapps{margin-top:18px}.sa-btns{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .sa-b{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);text-decoration:none;min-height:64px}.sa-b b{font-size:18px;color:var(--red)}.sa-b span{color:var(--muted);font-size:15px}.sa-b:hover{border-color:var(--red)}
 .sa-tips{margin:12px 0 0;padding-left:22px}.sa-tips li{margin:4px 0}
+.hubs{padding-block:clamp(22px,3vw,36px)}.hub-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:18px}
+.hub{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--soft);text-decoration:none;color:var(--ink)}.hub:hover{border-color:var(--red)}
+.hub b{font-size:21px;font-weight:900}.hub span:not(.hub-eye){color:var(--muted)}.hub-eye{font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
 .safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
 .safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -675,7 +678,7 @@ document.documentElement.classList.add("js")
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
     <span>Kevin's Got You Covered</span>
   </a></div>
-  <div class="links" role="list"><a href="/" data-tab="home" role="listitem">Home</a><a href="/services" data-tab="services" role="listitem">Services</a><a href="/our-work" data-tab="work" role="listitem">Our work</a><a href="/real-cost" data-tab="cost" role="listitem">Real cost</a><a href="/ask-a-pro" data-tab="community" role="listitem">Ask a Pro</a><a href="/jobs" data-tab="jobs" role="listitem">Jobs</a><a href="/calculator" role="listitem">Calculator</a><a href="/send-photos" data-tab="send" role="listitem">Send photos</a><a href="/about" data-tab="about" role="listitem">About</a></div>
+  <div class="links" role="list"><a href="/" data-tab="home" role="listitem">Home</a><a href="/services" data-tab="services" role="listitem">Services</a><a href="/our-work" data-tab="work" role="listitem">Our work</a><a href="/real-cost" data-tab="cost" role="listitem">Real cost</a><a href="/deals" data-tab="deals" role="listitem">Deals &amp; Safety</a><a href="/community" data-tab="neighbors" role="listitem">Community</a><a href="/ask-a-pro" data-tab="community" role="listitem">Ask a Pro</a><a href="/jobs" data-tab="jobs" role="listitem">Jobs</a><a href="/calculator" role="listitem">Calculator</a><a href="/send-photos" data-tab="send" role="listitem">Send photos</a><a href="/about" data-tab="about" role="listitem">About</a></div>
   <div class="navr">
     <a class="btn solid ncall" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(586) 275-7067</span></a>
   </div>
@@ -683,7 +686,7 @@ document.documentElement.classList.add("js")
 <div class="menu-shade" id="menu-shade" hidden></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-head"><b>Menu</b><button type="button" class="menu-x" id="menu-x" aria-label="Close menu">×</button></div>
-  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro</a></li><li><a href="/jobs" data-tab="jobs">Jobs</a></li><li><a href="/calculator">Calculator</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/about" data-tab="about">About</a></li></ul>
+  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/deals" data-tab="deals">Deals &amp; Safety</a></li><li><a href="/community" data-tab="neighbors">Community</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro</a></li><li><a href="/jobs" data-tab="jobs">Jobs</a></li><li><a href="/calculator">Calculator</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/about" data-tab="about">About</a></li></ul>
   <div class="menu-cta">
     <a class="btn yellow" href="tel:+15862757067">Call Kevin</a>
     <a class="btn red" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20">Text Kevin</a>
@@ -714,21 +717,6 @@ document.documentElement.classList.add("js")
     <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered · cartoon videos coming soon</span></div>
   </figure>
 </header>
-<section class="band sexmap" id="offender-check" aria-labelledby="sexmap-h">
-  <div class="wrap smap">
-    <a class="smap-map" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener" aria-label="Tap to see the official Macomb County map on the Michigan State Police site">
-      <svg viewBox="0 0 220 260" role="img" aria-hidden="true"><path class="smap-lake" d="M150 150 C175 150 200 165 220 175 L220 260 L150 260 C152 232 160 215 172 205 C160 195 148 178 150 150Z"/><path class="smap-co" d="M18 10 H196 V118 C188 126 178 128 170 136 C158 140 150 148 150 160 C150 180 160 194 168 206 C156 214 148 230 146 250 H18 Z"/><text x="82" y="120" text-anchor="middle" class="smap-t">MACOMB</text><text x="82" y="142" text-anchor="middle" class="smap-t">COUNTY</text><text x="196" y="232" text-anchor="middle" class="smap-w">Lake</text><text x="196" y="246" text-anchor="middle" class="smap-w">St. Clair</text></svg>
-      <span class="smap-tap">Tap to see the official Macomb County map</span>
-    </a>
-    <div class="smap-txt">
-      <p class="safe-eye">Family safety</p>
-      <h2 id="sexmap-h">Check sex offenders near you</h2>
-      <p>The Michigan State Police keep the official map. Under <b>See a Neighborhood Map</b>, type your address, pick how far around it to look, and tap Map.</p>
-      <p><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">Check sex offenders near you</a></p>
-      <p class="smap-small">Near a state line? Use the <a href="https://www.nsopw.gov/" target="_blank" rel="noopener">national search (NSOPW)</a>. Report numbers are in the Family safety box further down this page. The State Police say not to use the registry to harass anyone.</p>
-    </div>
-  </div>
-</section>
 <section class="band save" id="why" aria-labelledby="save-h">
   <div class="wrap">
     <figure class="talk" data-greet data-lines="[&quot;Measure twice, buy once.&quot;, &quot;Send me a photo, I'll take a look.&quot;, &quot;Got a squeaky door? I got you covered.&quot;, &quot;Small jobs welcome. Honey-do lists too.&quot;, &quot;Buy it yourself and I'll put it in.&quot;]"><img src="photos/kevin-cartoon-tools.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Measure twice, buy once.</figcaption></figure>
@@ -751,30 +739,10 @@ document.documentElement.classList.add("js")
 <section class="band calcpromo" aria-labelledby="calcp-h">
   <div class="wrap calcp"><img src="icons/calc-192.png" alt="" width="84" height="84" loading="lazy" decoding="async"><div><h2 id="calcp-h">Free construction calculator</h2><p>Paint, drywall, concrete bags, flooring, mulch, deck boards, fence and stairs, plus feet-and-inch math. Free, works with no signal, and goes on your phone's home screen.</p><a class="btn solid" href="/calculator">Open the calculator</a></div></div>
 </section>
-<section class="band safety" id="family-safety" aria-labelledby="safe-h">
-  <div class="wrap">
-    <div class="safe-top"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="84" height="84" loading="lazy" decoding="async"><div><p class="safe-eye">Family safety</p><h2 id="safe-h">Know who's near your home and school</h2><p class="safe-k">"I've lived in Mount Clemens my whole life, and these are the families I work for. Keeping our kids safe matters to me." · Kevin</p></div></div>
-    <div class="safe-grid">
-      <div class="safe-card"><h3>Look up registered offenders</h3><p>Type an address to see registered sex offenders nearby, with names and addresses, straight from the official registry. It's kept up to date there.</p>
-        <div class="safe-btns"><a class="btn red" href="https://mspsor.com/" target="_blank" rel="noopener">Michigan registry (State Police)</a><a class="btn ghost" href="https://www.nsopw.gov/" target="_blank" rel="noopener">National registry (U.S. DOJ)</a></div>
-        <p class="safe-note">The Michigan State Police say registry information must not be used to unlawfully injure, harass, or commit a crime against anyone named in it.</p></div>
-      <div class="safe-card"><h3>See something? Report it</h3><p>Call the people trained to handle it. Please don't confront anyone yourself, and don't post accusations on this site.</p>
-        <ul class="safe-calls">
-          <li><a href="tel:911"><b>911</b><span>Danger right now</span></a></li>
-          <li><a href="tel:+18554443911"><b>1-855-444-3911</b><span>Child abuse or neglect (Michigan MDHHS)</span></a></li>
-          <li><a href="tel:+18008435678"><b>1-800-843-5678</b><span>Child exploitation online (CyberTipline)</span></a><a class="safe-alt" href="https://report.cybertip.org/" target="_blank" rel="noopener">Report online</a></li>
-          <li><a href="tel:+18883737888"><b>1-888-373-7888</b><span>Human trafficking hotline</span></a><a class="safe-alt" href="sms:233733">Text 233733</a></li>
-          <li><a href="tel:988"><b>988</b><span>Someone in crisis (call or text)</span></a></li>
-        </ul></div>
-      <div class="safe-card" id="local-news"><h3>Local news and road work</h3><p>Straight from the official city, county and state pages.</p>
-        <ul class="safe-links">
-          <li><a href="https://mountclemens.gov/alerts-newsletters/" target="_blank" rel="noopener">City of Mount Clemens: alerts and newsletters</a></li>
-          <li><a href="https://mountclemens.gov/city-project-updates/" target="_blank" rel="noopener">City of Mount Clemens: project updates</a></li>
-          <li><a href="https://www.macombgov.org/departments/department-roads/macomb-work-zone" target="_blank" rel="noopener">Macomb County: road work zones</a></li>
-          <li><a href="https://www.michigan.gov/midrive" target="_blank" rel="noopener">MDOT Mi Drive: traffic and construction map</a></li>
-        </ul>
-        <p class="safe-note">Neighbors can share local tips in <a href="/ask-a-pro" data-topic="neighbor-news">Neighbor News</a>.</p></div>
-    </div>
+<section class="band hubs" aria-label="More from Kevin">
+  <div class="wrap hub-row">
+    <a class="hub" href="/deals"><span class="hub-eye">Save money and stay safe</span><b>Deals &amp; Safety</b><span>Gas Watch, store deals, money saving apps and the sex offender check.</span></a>
+    <a class="hub" href="/community"><span class="hub-eye">From your neighbors</span><b>Community</b><span>Deals neighbors found, Ask a Pro, Neighbor News and local jobs.</span></a>
   </div>
 </section>
 </div>
@@ -845,46 +813,6 @@ document.documentElement.classList.add("js")
 </section>
 </div>
 <div class="view" id="v-cost" data-view="v-cost" aria-label="Real cost">
-<section class="band money" id="money" aria-labelledby="money-h">
-  <div class="wrap">
-    <p class="pros-k">Kevin's Money News</p>
-    <h2 id="money-h">Save a few bucks this week</h2>
-    <p class="sub" id="mn-checked"></p>
-    <div class="gasboard" id="gas-board" aria-labelledby="gas-h">
-      <div class="gb-top"><span class="gb-dot" aria-hidden="true"></span><h3 id="gas-h">Kevin's Gas Watch</h3><span class="gb-sub">Warehouse clubs near Mount Clemens · regular gas</span></div>
-      <div class="gb-ctl">
-        <button type="button" class="btn gold" id="gas-me">📍 Near me</button>
-        <form id="gas-zip" class="gb-zip"><label for="gas-zip-in" class="sr">Or type your ZIP</label><input id="gas-zip-in" inputmode="numeric" maxlength="5" placeholder="or ZIP"><button type="submit">Go</button></form>
-        <div class="gb-sort" role="group" aria-label="Sort"><button type="button" data-s="price" aria-pressed="true">Cheapest</button><button type="button" data-s="dist" aria-pressed="false">Closest</button></div>
-      </div>
-      <p class="gb-from" id="gas-from" aria-live="polite"></p>
-      <ol class="gb-list" id="gas-list"></ol>
-      <div class="gb-brands"><div class="gb-bh"><b>Marathon · BP · Speedway · Shell</b><span class="gb-avg" id="gas-bavg"></span></div><span id="gas-brands" class="gb-bl"></span></div>
-      <p class="gb-foot" id="gas-foot"></p>
-    </div>
-    <div class="saveapps" aria-labelledby="sa-h">
-      <h3 class="mn-h" id="sa-h">Money saving apps and tips</h3>
-      <div class="sa-btns"><a class="sa-b" href="https://www.gasbuddy.com/" target="_blank" rel="noopener"><b>GasBuddy</b><span>Free app. Gas prices near you, reported by drivers.</span></a><a class="sa-b" href="https://www.fetch.com/" target="_blank" rel="noopener"><b>Fetch</b><span>Free app. Scan receipts for points you trade for gift cards.</span></a></div>
-      <ul class="sa-tips">
-        <li>Warehouse club gas usually runs under the area average. Check the board above, members only.</li>
-        <li>Some stations post a lower cash price than card price. Look at the sign before you pump.</li>
-        <li>Snap every grocery and store receipt in Fetch before you toss it.</li>
-        <li>Join the free rewards program at the stores you shop most.</li>
-        <li>Walk the clearance aisle at the back of the store. Prices change by store, so check before you drive.</li>
-      </ul>
-    </div>
-    <h3 class="mn-h">Kevin's deals of the week</h3>
-    <div class="deals" id="mn-deals"></div>
-    <div class="mn-grid">
-      <div class="mn-card" id="mn-gas"></div>
-      <div class="mn-card" id="mn-tips"></div>
-      <div class="mn-card" id="mn-food"></div>
-      <div class="mn-card" id="mn-movers" hidden></div>
-    </div>
-    <p class="mn-salv" id="mn-salv" hidden></p>
-    <div id="cdeals-cost" aria-label="Deals from the Community"></div>
-  </div>
-</section>
 <section class="band cost" id="cost" aria-labelledby="cost-h">
   <div class="wrap">
     <figure class="talk" data-lines="[&quot;Measure twice, buy once.&quot;, &quot;Add about 10% extra for cuts.&quot;, &quot;Check the store price, then text me.&quot;, &quot;Buy the materials, skip the markup.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Measure twice, buy once.</figcaption></figure>
@@ -976,6 +904,104 @@ document.documentElement.classList.add("js")
           <a class="btn" id="c-form" href="https://tally.so/r/X5EyGd" target="_blank" rel="noopener" style="color:var(--red)">Send with photos</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="view" id="deals" data-view="deals" aria-label="Deals and safety">
+<section class="band money" id="money" aria-labelledby="money-h">
+  <div class="wrap">
+    <p class="pros-k">Kevin's Money News</p>
+    <h2 id="money-h">Save a few bucks this week</h2>
+    <p class="sub" id="mn-checked"></p>
+    <div class="gasboard" id="gas-board" aria-labelledby="gas-h">
+      <div class="gb-top"><span class="gb-dot" aria-hidden="true"></span><h3 id="gas-h">Kevin's Gas Watch</h3><span class="gb-sub">Warehouse clubs near Mount Clemens · regular gas</span></div>
+      <div class="gb-ctl">
+        <button type="button" class="btn gold" id="gas-me">📍 Near me</button>
+        <form id="gas-zip" class="gb-zip"><label for="gas-zip-in" class="sr">Or type your ZIP</label><input id="gas-zip-in" inputmode="numeric" maxlength="5" placeholder="or ZIP"><button type="submit">Go</button></form>
+        <div class="gb-sort" role="group" aria-label="Sort"><button type="button" data-s="price" aria-pressed="true">Cheapest</button><button type="button" data-s="dist" aria-pressed="false">Closest</button></div>
+      </div>
+      <p class="gb-from" id="gas-from" aria-live="polite"></p>
+      <ol class="gb-list" id="gas-list"></ol>
+      <div class="gb-brands"><div class="gb-bh"><b>Marathon · BP · Speedway · Shell</b><span class="gb-avg" id="gas-bavg"></span></div><span id="gas-brands" class="gb-bl"></span></div>
+      <p class="gb-foot" id="gas-foot"></p>
+    </div>
+    <div class="saveapps" aria-labelledby="sa-h">
+      <h3 class="mn-h" id="sa-h">Money saving apps and tips</h3>
+      <div class="sa-btns"><a class="sa-b" href="https://www.gasbuddy.com/" target="_blank" rel="noopener"><b>GasBuddy</b><span>Free app. Gas prices near you, reported by drivers.</span></a><a class="sa-b" href="https://www.fetch.com/" target="_blank" rel="noopener"><b>Fetch</b><span>Free app. Scan receipts for points you trade for gift cards.</span></a></div>
+      <ul class="sa-tips">
+        <li>Warehouse club gas usually runs under the area average. Check the board above, members only.</li>
+        <li>Some stations post a lower cash price than card price. Look at the sign before you pump.</li>
+        <li>Snap every grocery and store receipt in Fetch before you toss it.</li>
+        <li>Join the free rewards program at the stores you shop most.</li>
+        <li>Walk the clearance aisle at the back of the store. Prices change by store, so check before you drive.</li>
+      </ul>
+    </div>
+    <h3 class="mn-h">Kevin's deals of the week</h3>
+    <div class="deals" id="mn-deals"></div>
+    <div class="mn-grid">
+      <div class="mn-card" id="mn-gas"></div>
+      <div class="mn-card" id="mn-tips"></div>
+      <div class="mn-card" id="mn-food"></div>
+      <div class="mn-card" id="mn-movers" hidden></div>
+    </div>
+    <p class="mn-salv" id="mn-salv" hidden></p>
+    <p class="mn-salv"><a class="btn red" href="/community">See deals your neighbors found</a></p>
+  </div>
+</section>
+<section class="band sexmap" id="offender-check" aria-labelledby="sexmap-h">
+  <div class="wrap smap">
+    <a class="smap-map" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener" aria-label="Tap to see the official Macomb County map on the Michigan State Police site">
+      <svg viewBox="0 0 220 260" role="img" aria-hidden="true"><path class="smap-lake" d="M150 150 C175 150 200 165 220 175 L220 260 L150 260 C152 232 160 215 172 205 C160 195 148 178 150 150Z"/><path class="smap-co" d="M18 10 H196 V118 C188 126 178 128 170 136 C158 140 150 148 150 160 C150 180 160 194 168 206 C156 214 148 230 146 250 H18 Z"/><text x="82" y="120" text-anchor="middle" class="smap-t">MACOMB</text><text x="82" y="142" text-anchor="middle" class="smap-t">COUNTY</text><text x="196" y="232" text-anchor="middle" class="smap-w">Lake</text><text x="196" y="246" text-anchor="middle" class="smap-w">St. Clair</text></svg>
+      <span class="smap-tap">Tap to see the official Macomb County map</span>
+    </a>
+    <div class="smap-txt">
+      <p class="safe-eye">Family safety</p>
+      <h2 id="sexmap-h">Check sex offenders near you</h2>
+      <p>The Michigan State Police keep the official map. Under <b>See a Neighborhood Map</b>, type your address, pick how far around it to look, and tap Map.</p>
+      <p><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">Check sex offenders near you</a></p>
+      <p class="smap-small">Near a state line? Use the <a href="https://www.nsopw.gov/" target="_blank" rel="noopener">national search (NSOPW)</a>. Report numbers are in the Family safety box further down this page. The State Police say not to use the registry to harass anyone.</p>
+    </div>
+  </div>
+</section>
+<section class="band safety" id="family-safety" aria-labelledby="safe-h">
+  <div class="wrap">
+    <div class="safe-top"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="84" height="84" loading="lazy" decoding="async"><div><p class="safe-eye">Family safety</p><h2 id="safe-h">Know who's near your home and school</h2><p class="safe-k">"I've lived in Mount Clemens my whole life, and these are the families I work for. Keeping our kids safe matters to me." · Kevin</p></div></div>
+    <div class="safe-grid">
+      <div class="safe-card"><h3>Look up registered offenders</h3><p>Type an address to see registered sex offenders nearby, with names and addresses, straight from the official registry. It's kept up to date there.</p>
+        <div class="safe-btns"><a class="btn red" href="https://mspsor.com/" target="_blank" rel="noopener">Michigan registry (State Police)</a><a class="btn ghost" href="https://www.nsopw.gov/" target="_blank" rel="noopener">National registry (U.S. DOJ)</a></div>
+        <p class="safe-note">The Michigan State Police say registry information must not be used to unlawfully injure, harass, or commit a crime against anyone named in it.</p></div>
+      <div class="safe-card"><h3>See something? Report it</h3><p>Call the people trained to handle it. Please don't confront anyone yourself, and don't post accusations on this site.</p>
+        <ul class="safe-calls">
+          <li><a href="tel:911"><b>911</b><span>Danger right now</span></a></li>
+          <li><a href="tel:+18554443911"><b>1-855-444-3911</b><span>Child abuse or neglect (Michigan MDHHS)</span></a></li>
+          <li><a href="tel:+18008435678"><b>1-800-843-5678</b><span>Child exploitation online (CyberTipline)</span></a><a class="safe-alt" href="https://report.cybertip.org/" target="_blank" rel="noopener">Report online</a></li>
+          <li><a href="tel:+18883737888"><b>1-888-373-7888</b><span>Human trafficking hotline</span></a><a class="safe-alt" href="sms:233733">Text 233733</a></li>
+          <li><a href="tel:988"><b>988</b><span>Someone in crisis (call or text)</span></a></li>
+        </ul></div>
+      <div class="safe-card" id="local-news"><h3>Local news and road work</h3><p>Straight from the official city, county and state pages.</p>
+        <ul class="safe-links">
+          <li><a href="https://mountclemens.gov/alerts-newsletters/" target="_blank" rel="noopener">City of Mount Clemens: alerts and newsletters</a></li>
+          <li><a href="https://mountclemens.gov/city-project-updates/" target="_blank" rel="noopener">City of Mount Clemens: project updates</a></li>
+          <li><a href="https://www.macombgov.org/departments/department-roads/macomb-work-zone" target="_blank" rel="noopener">Macomb County: road work zones</a></li>
+          <li><a href="https://www.michigan.gov/midrive" target="_blank" rel="noopener">MDOT Mi Drive: traffic and construction map</a></li>
+        </ul>
+        <p class="safe-note">Neighbors can share local tips in <a href="/ask-a-pro" data-topic="neighbor-news">Neighbor News</a>.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="view" id="neighbors" data-view="neighbors" aria-label="Community">
+<section class="band" aria-labelledby="nb-h">
+  <div class="wrap">
+    <p class="pros-k">From your neighbors</p>
+    <h2 id="nb-h">Community</h2>
+    <p class="sub">Deals neighbors spotted, questions they asked and work around town, all in one spot.</p>
+    <div id="cdeals-community" aria-label="Deals from the Community"></div>
+    <div class="hub-row">
+      <a class="hub" href="/ask-a-pro"><span class="hub-eye">Ask a Pro</span><b>Ask or answer a fix-it question</b><span>Kevin and neighbors answer. No answer is too small.</span></a>
+      <a class="hub" href="/ask-a-pro" data-topic="neighbor-news"><span class="hub-eye">Neighbor News</span><b>Local tips</b><span>A road closed, a lost pet, an event. No names or addresses.</span></a>
+      <a class="hub" href="/jobs"><span class="hub-eye">Local Jobs</span><b>Hiring or looking for work</b><span>Kevin checks every post before it shows.</span></a>
     </div>
   </div>
 </section>
@@ -1493,7 +1519,7 @@ calc();
 {
 const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('[data-tab]')];
 /* Clean page addresses. Each one also has its own folder copy on GitHub Pages, so it opens directly. */
-const PAGES={home:['/',"Kevin's Got You Covered | Macomb County Handyman, Open 24/7"],'v-services':['/services',"Services | Kevin's Got You Covered"],'v-work':['/our-work',"Our Work | Kevin's Got You Covered"],'v-cost':['/real-cost',"Real Cost | Kevin's Got You Covered"],send:['/send-photos',"Send Photos | Kevin's Got You Covered"],community:['/ask-a-pro',"Ask a Pro | Kevin's Got You Covered"],about:['/about',"About Kevin | Kevin's Got You Covered"],jobs:['/jobs',"Local Jobs | Kevin's Got You Covered"]};
+const PAGES={home:['/',"Kevin's Got You Covered | Macomb County Handyman, Open 24/7"],'v-services':['/services',"Services | Kevin's Got You Covered"],'v-work':['/our-work',"Our Work | Kevin's Got You Covered"],'v-cost':['/real-cost',"Real Cost | Kevin's Got You Covered"],send:['/send-photos',"Send Photos | Kevin's Got You Covered"],community:['/ask-a-pro',"Ask a Pro | Kevin's Got You Covered"],about:['/about',"About Kevin | Kevin's Got You Covered"],jobs:['/jobs',"Local Jobs | Kevin's Got You Covered"],deals:['/deals',"Deals & Safety | Kevin's Got You Covered"],neighbors:['/community',"Community | Kevin's Got You Covered"]};
 const SITE='https://kevinsgotyoucoveredmi.com';
 const viewByPath=p=>{p=(p||'/').toLowerCase().replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'')||'/';for(const v of views)if(PAGES[v.id]&&PAGES[v.id][0]===p)return v;return null};
 const setMeta=v=>{const pg=PAGES[v.id];if(!pg)return;document.title=pg[1];const c=document.querySelector('link[rel=canonical]');if(c)c.href=SITE+(pg[0]==='/'?'/':pg[0]);const o=document.querySelector('meta[property="og:url"]');if(o)o.content=SITE+(pg[0]==='/'?'/':pg[0]);const t=document.querySelector('meta[property="og:title"]');if(t)t.content=pg[1]};
@@ -1760,8 +1786,8 @@ const dMount=root=>{root.classList.add('cdeals');
     catch(err){if(zone&&zone.bar)zone.bar(0,true);const m=String(err&&err.message||'');K.say(msg,'err',m.indexOf('end date')>=0||m.indexOf('store and town')>=0?m:K.friendly(err))}btn.disabled=false});
   DL.mounts.add(root);dRender(root);dLoad()};
 window.KGYCDeals={mount:dMount};
-const dc=$('cdeals-cost');if(dc){let done=false;const go=()=>{if(!done){done=true;dMount(dc)}};
-  if(window.kgycRoute&&window.kgycRoute.view==='v-cost')go();else{document.addEventListener('route',e=>{if(e.detail.view==='v-cost')go()});if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});io.observe(dc)}}}
+const dc=$('cdeals-community');if(dc){let done=false;const go=()=>{if(!done){done=true;dMount(dc)}};
+  if(window.kgycRoute&&window.kgycRoute.view==='neighbors')go();else{document.addEventListener('route',e=>{if(e.detail.view==='neighbors')go()});}}
 }
 
 }catch(err){console.warn("Site feature skipped:",err)}</script>

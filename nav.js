@@ -2,7 +2,7 @@
    Put <div id="kgyc-nav"></div><script src="/nav.js"></script> right after <body>. The page list comes from build_pages.py. */
 (function(){
 'use strict';
-var LINKS=[["/", "Home"], ["/services", "Services"], ["/our-work", "Our work"], ["/real-cost", "Real cost"], ["/ask-a-pro", "Ask a Pro"], ["/jobs", "Jobs"], ["/calculator", "Calculator"], ["/send-photos", "Send photos"], ["/about", "About"]];
+var LINKS=[["/", "Home"], ["/services", "Services"], ["/our-work", "Our work"], ["/real-cost", "Real cost"], ["/deals", "Deals & Safety"], ["/community", "Community"], ["/ask-a-pro", "Ask a Pro"], ["/jobs", "Jobs"], ["/calculator", "Calculator"], ["/send-photos", "Send photos"], ["/about", "About"]];
 var host=document.getElementById('kgyc-nav');if(!host)return;
 var css='.kn-top,.kn-menu{text-align:left}.kn-top{position:sticky;top:0;z-index:40;background:#b3261e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(4vw,14px) 10px;font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'+
 '.kn-l{display:flex;align-items:center;gap:10px;min-width:0}'+
@@ -12,7 +12,7 @@ var css='.kn-top,.kn-menu{text-align:left}.kn-top{position:sticky;top:0;z-index:
 '.kn-logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;text-decoration:none;color:#fff;min-width:0}.kn-logo svg{width:32px;height:32px;flex:none}.kn-logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
 '.kn-links{display:flex;gap:2px;font-weight:700;font-size:15px}.kn-links a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:10px;white-space:nowrap}.kn-links a:hover{background:rgba(255,255,255,.16)}.kn-links a[aria-current=page]{background:#fff;color:#b3261e}'+
 '.kn-call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#b3261e;font-weight:900;text-decoration:none;white-space:nowrap;flex:0 0 auto}.kn-call svg{width:20px;height:20px}'+
-'@media(max-width:1480px){.kn-links{display:none}}@media(max-width:560px){.kn-call span{display:none}.kn-call{width:48px;padding:0;justify-content:center;border-radius:12px}}'+
+'@media(max-width:1640px){.kn-links{display:none}}@media(max-width:560px){.kn-call span{display:none}.kn-call{width:48px;padding:0;justify-content:center;border-radius:12px}}'+
 '.kn-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}'+
 '.kn-menu{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);background:var(--bg,#fff);color:var(--ink,#1c1c1c);z-index:61;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:8px 0 28px rgba(0,0,0,.3);overflow-y:auto;animation:knin .25s ease;padding-left:18px;padding-right:18px;box-sizing:border-box;font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'+
 '@keyframes knin{from{transform:translateX(-100%)}to{transform:none}}@media(prefers-reduced-motion:reduce){.kn-menu{animation:none}.kn-btn span{transition:none}}'+
