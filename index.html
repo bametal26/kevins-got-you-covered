@@ -447,7 +447,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .pros-list .what{display:block;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pros-list .who{display:block;font-size:20px;font-weight:900;margin:2px 0 4px}
 .pros-list p{margin:0}
-.pros-list .go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:800;color:var(--red)}
+.pros-list .go{display:inline-flex;align-items:center;min-height:44px;margin:6px 18px 0 0;font-weight:800;color:var(--red)}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -1282,16 +1282,17 @@ if(paint&&coat){setTimeout(function loop(){if(!document.hidden)pass();setTimeout
 }
 </script>
 <script>
-/* Kevin's trusted pros. One line per pro. Add phone:'586-555-1234' or link:'https://...' when you have them.
+/* Kevin's trusted pros. One line per pro. Add phone:'586-555-1234', map:'street, city' (Directions button) or link:'https://...'.
    Only list licensed pros for licensed trades (electric, plumbing, HVAC). */
 const PROS=[
-  {what:'Auto repair',who:'Joe Vitale, JV Auto',say:"Need a good auto guy? Kevin's pick for the best auto repair in Macomb County."},
+  {what:'Auto repair · Mount Clemens',who:"JV's Auto Repair, Joe Vitale",say:"Need a good auto guy? Kevin's pick for the best auto repair in Macomb County.",phone:'(586) 465-2624',map:'39 N Rose St, Suite C, Mount Clemens, MI 48043'},
 ];
 document.querySelectorAll('.pros-list').forEach(ul=>{
   PROS.forEach(p=>{const li=document.createElement('li');
     const e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;n.textContent=x;return n};
     li.append(e('span','what',p.what),e('span','who',p.who),e('p','',p.say));
     if(p.phone){const a=e('a','go','Call '+p.phone);a.href='tel:'+p.phone.replace(/[^0-9+]/g,'');li.append(a)}
+    if(p.map){const a=e('a','go','Directions');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.map);a.target='_blank';a.rel='noopener';li.append(a)}
     if(p.link&&/^https:\/\//.test(p.link)){const a=e('a','go','Visit website');a.href=p.link;a.target='_blank';a.rel='noopener';li.append(a)}
     ul.append(li)});
   if(!PROS.length)ul.closest('.pros').hidden=true;
