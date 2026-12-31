@@ -588,6 +588,7 @@ details.qa summary{cursor:pointer;list-style:none;display:grid;gap:4px}details.q
 .qa-cnt{margin:12px 0 0;font-weight:900;font-size:14px;color:#2e5e3e}
 .qa-wait{margin:10px 0 0;color:var(--muted);font-weight:700}
 .ansbtn{margin-top:10px;font-size:14px;min-height:40px;padding:0 16px}
+.kqa{background:#fffbea;border:2px solid var(--gold,#e0a800);border-radius:12px;padding:14px 16px;margin:4px 0 6px}.kqa-h{margin:0 0 8px;font-weight:900;font-size:.95rem;letter-spacing:.02em;text-transform:uppercase;color:#7a5a00}.kqa-c{background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;border-left:5px solid var(--navy,#14305c)}.kqa-c.pro{border-left-color:var(--red)}.kqa-c h4{margin:0 0 4px;font-size:1.02rem}.kqa-c p{margin:0;line-height:1.45}.kqa-pro{margin-top:6px!important;font-weight:800;color:var(--red)}.kqa-btns{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.kqa-btns .btn{flex:1 1 140px;justify-content:center;text-align:center}.kqa-more{margin:6px 0 2px}.kqa-fine{margin:0;font-size:.82rem;opacity:.75}.kqa-none{margin:0;font-weight:700}
 .ask-msg{margin:0;font-weight:800}.ask-msg:empty{display:none}.ask-msg.ok{color:#1e7a3c}.ask-msg.err{color:var(--red)}.ask-msg a{color:var(--red)}
 .ansf{margin-top:10px;padding:12px}
 .bg-box{margin-top:18px;background:var(--bg);border-left:6px solid var(--red);border-radius:0 14px 14px 0;padding:14px 16px}
@@ -1163,6 +1164,7 @@ document.documentElement.classList.add("js")
     </div>
     <form class="askf askbig" id="ask-form">
       <label class="askq">Ask a question<textarea name="q" rows="3" required maxlength="1500" placeholder="Example: My bathroom door won't latch. What do I do?"></textarea></label>
+      <div class="kqa" id="kqa" hidden aria-live="polite"></div>
       <div class="ask-row">
         <label>Topic<select name="topic" id="ask-topic"></select></label>
         <label>First name (optional)<input name="n" autocomplete="given-name" maxlength="40"></label>
@@ -2092,5 +2094,8 @@ function f(){var v=(q.value||'').trim().toLowerCase(),n=0;list.querySelectorAll(
 q.addEventListener('input',f);document.querySelectorAll('.pm-kinds button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.k;document.querySelectorAll('.pm-kinds button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});f()})});
 })();
 </script>
+<script>try{(function(){const ta=document.querySelector('#ask-form textarea[name=q]'),box=document.getElementById('kqa');if(!ta||!box)return;let st=0;
+function go(){if(st)return;st=1;const sc=document.createElement('script');sc.src='/quick-answers.js?v=2026-12-31b';sc.onload=()=>{st=2;window.KQA_init&&window.KQA_init(ta,box)};sc.onerror=()=>{st=0};document.head.appendChild(sc)}
+ta.addEventListener('focus',go);ta.addEventListener('input',go)})()}catch(err){console.warn("Quick answers skipped:",err)}</script>
 </body>
 </html>
