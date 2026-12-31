@@ -351,6 +351,13 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
   .tabbar a[aria-current="page"]{background:#fff;color:var(--red)}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 }
+.meet{display:flex;align-items:center;gap:16px}
+.meet img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--red);flex:none}
+.meet-k{font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:14px;margin:0 0 4px}
+.kevin-photo{margin:0;justify-self:center;max-width:420px;width:100%}
+.kevin-photo img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.kevin-photo figcaption{margin-top:8px;font-weight:700;color:var(--muted);font-size:15px;text-align:center}
+@media(max-width:420px){.meet img{width:72px;height:72px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -421,7 +428,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 </header>
 <section class="band save" id="why" aria-labelledby="save-h">
   <div class="wrap">
-    <h2 id="save-h">Why people call Kevin</h2>
+    <div class="meet"><img src="photos/kevin-headshot.jpg" alt="Kevin" width="96" height="96" loading="lazy" decoding="async"><div><p class="meet-k">Meet Kevin</p><h2 id="save-h">Why people call Kevin</h2></div></div>
     <p class="sub">Kevin isn't a big company with a sales team. He's the guy who knows how to get it done and how to keep it from costing you a fortune.</p>
     <div class="grid4">
       <div class="c"><h3>You buy the materials, no markup</h3><p>Buy your own materials and Kevin will tell you exactly what to get, where to get it and when it's on sale. You pay store price, not a contractor markup.</p></div>
@@ -749,18 +756,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
         <li><span class="check" aria-hidden="true">✓</span><span><b>Local</b>Based in Macomb County and working for neighbors.</span></li>
       </ul>
     </div>
-    <svg viewBox="0 0 420 300" role="img" aria-label="Drawing of a tool belt with a tape measure, screwdriver and level">
-      <ellipse cx="210" cy="272" rx="170" ry="14" fill="#000" opacity=".12"/>
-      <path d="M40 110q170 40 340 0v40q-170 40-340 0z" fill="#7a4a24"/>
-      <path d="M40 110q170 40 340 0v12q-170 40-340 0z" fill="#9a6a3a"/>
-      <rect x="196" y="122" width="30" height="30" rx="4" fill="none" stroke="#c9c2b6" stroke-width="6"/>
-      <path d="M80 140h90l-10 110H90z" fill="#b3261e"/><path d="M80 140h90l-3 30H83z" fill="#8f1d17"/>
-      <path d="M250 140h95l-12 105h-72z" fill="#b3261e"/><path d="M250 140h95l-3 30h-89z" fill="#8f1d17"/>
-      <rect x="100" y="60" width="12" height="90" rx="5" fill="#ffd84d"/><rect x="103" y="40" width="6" height="28" fill="#8e9aa6"/>
-      <circle cx="148" cy="120" r="28" fill="#ffd84d"/><circle cx="148" cy="120" r="11" fill="#2b2b2b"/>
-      <rect x="270" y="70" width="60" height="18" rx="3" fill="#1f5fa0" transform="rotate(-70 300 79)"/>
-      <rect x="292" y="74" width="16" height="9" rx="2" fill="#bfe0f5" transform="rotate(-70 300 79)"/>
-    </svg>
+    <figure class="kevin-photo"><img src="photos/kevin-on-the-job.jpg" alt="Kevin rolling a gray coating onto a basement floor" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>Kevin on the job: coating a basement floor</figcaption></figure>
   </div>
 </section>
 <section class="band" id="how" aria-labelledby="how-h">
