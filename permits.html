@@ -413,7 +413,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .talk.inline .bubble::after{right:auto;left:-11px;bottom:auto;top:calc(50% - 8px);transform:rotate(135deg)}
 .hl{outline:4px solid #ffd84d!important;outline-offset:4px;box-shadow:0 0 0 8px rgba(255,216,77,.35),0 0 24px rgba(255,216,77,.8)!important;animation:hl-pulse .8s ease-in-out infinite alternate;border-radius:14px}
 @keyframes hl-pulse{to{outline-color:#fff;box-shadow:0 0 0 12px rgba(255,216,77,.15),0 0 30px rgba(255,216,77,.9)}}
-@media(max-width:760px){#why>.wrap>.talk{float:none;display:flex;flex-direction:row-reverse;align-items:center;gap:14px;width:auto;margin:0 0 18px}#why>.wrap>.talk img{width:110px;flex:none}#why>.wrap>.talk .bubble{position:relative;right:auto;top:auto;flex:1;min-width:0;max-width:none;min-height:3.4em;display:flex;align-items:center;font-size:15px;transform-origin:100% 50%}#why>.wrap>.talk .bubble::after{bottom:auto;top:calc(50% - 8px)}}
+@media(max-width:760px){.wrap>.talk:not(.inline):not(.guide){float:none;display:flex;flex-direction:row-reverse;align-items:center;gap:14px;width:auto;margin:0 0 18px}.wrap>.talk:not(.inline):not(.guide) img{width:110px;flex:none}.wrap>.talk:not(.inline):not(.guide) .bubble{position:relative;right:auto;top:auto;flex:1;min-width:0;max-width:none;min-height:3.4em;display:flex;align-items:center;font-size:15px;transform-origin:100% 50%}.wrap>.talk:not(.inline):not(.guide) .bubble::after{bottom:auto;top:calc(50% - 8px)}}
 @media(max-width:760px){.talk.inline{margin-top:12px}.talk.inline img{width:60px;height:60px}.talk.inline .bubble{font-size:13px}}
 
 .ticker{background:#0e1726;color:#e8ecf2;padding:10px 0 6px;border-top:1px solid #b89b5e;border-bottom:1px solid #b89b5e;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
