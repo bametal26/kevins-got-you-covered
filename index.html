@@ -597,7 +597,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <g class="du1"><circle cx="134" cy="132" r="3" fill="#e8d3b0"/><circle cx="140" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="129" cy="128" r="2" fill="#e8d3b0"/></g><g class="du2"><circle cx="196" cy="132" r="3" fill="#e8d3b0"/><circle cx="202" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="191" cy="128" r="2" fill="#e8d3b0"/></g>
 <g transform="translate(6 12)"><g class="kv"><use href="#kev"/><g class="drillgrp"><g class=""><path d="M76 82 L98 92" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L98 92" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="98" cy="92" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><g class="jit"><rect x="94" y="90" width="14" height="22" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="96" y="112" width="10" height="7" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M101 119v9" stroke="#1c1c1c" stroke-width="2.5"/><rect x="97" y="94" width="3" height="10" rx="1" fill="#ffd84d" stroke="none"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
 <g class="spark"><path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
-    <div class="meet"><img src="photos/kevin-cartoon-thumbs.jpg" alt="Cartoon Kevin smiling with a thumbs-up" width="120" height="120" loading="lazy" decoding="async"><div><p class="meet-k">Meet Kevin</p><h2 id="save-h">Why people call Kevin</h2></div></div>
+    <div class="meet"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin smiling with a thumbs-up" width="120" height="120" loading="lazy" decoding="async"><div><p class="meet-k">Meet Kevin</p><h2 id="save-h">Why people call Kevin</h2></div></div>
     <p class="sub">Kevin isn't a big company with a sales team. He's the guy who knows how to get it done and how to keep it from costing you a fortune.</p>
     <div class="grid4">
       <div class="c"><h3>You buy the materials, no markup</h3><p>Buy your own materials and Kevin will tell you exactly what to get, where to get it and when it's on sale. You pay store price, not a contractor markup.</p></div>
@@ -1337,7 +1337,7 @@ else if(figs[0])start(figs[0]);
 /* Cartoon Kevin videos on Home. Add a clip = add one line: {src:'video/name.mp4',cap:'What he is doing'}.
    Clips play in order, then loop back to the first. With no clips, the still picture shows. */
 const KEVIN_CLIPS=[
-  {src:'video/kevin-lands.mp4',cap:'Superhero Kevin lands, ready to work'},
+  {src:'video/kevin-lands-v2.mp4',cap:'Superhero Kevin lands, ready to work'},
   {src:'video/kevin-drywall.mp4',cap:'Patching a hole in drywall'},
 ];
 {
@@ -1348,7 +1348,7 @@ if(v&&KEVIN_CLIPS.length){
   const go=()=>{if(!paused&&inView)v.play().catch(()=>{})};
   const load=n=>{i=n;v.src=KEVIN_CLIPS[i].src;cap.textContent=KEVIN_CLIPS[i].cap||"Kevin's Got You Covered";go()};
   const setBtn=()=>{btn.textContent=paused?'▶':'❚❚';btn.setAttribute('aria-label',paused?'Play the video':'Pause the video')};
-  v.hidden=false;btn.hidden=false;v.preload='auto';v.autoplay=true;v.muted=true;for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster.jpg';poster.hidden=true;
+  v.hidden=false;btn.hidden=false;v.preload='auto';v.autoplay=true;v.muted=true;for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster-v2.jpg';poster.hidden=true;
   v.addEventListener('ended',()=>load(pick()));
   v.addEventListener('error',()=>{if(N>1)load(pick());else{v.hidden=true;poster.hidden=false;btn.hidden=true}});
   btn.addEventListener('click',()=>{paused=!paused;setBtn();if(paused)v.pause();else go()});
