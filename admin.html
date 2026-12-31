@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Board admin | Kevin's Got You Covered</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{--red:#b3261e;--ink:#1d1d1f;--soft:#f5f1ea;--line:#ddd}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--soft)}
+header{background:var(--red);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:50%;border:2px solid #fff}header h1{font-size:20px;margin:0;flex:1}
+header a,header button{color:#fff}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--red);color:#fff}
+.btn.g{background:#fff;color:var(--ink);border:1px solid #bbb}.btn.dk{background:#333}
+input,textarea,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #bbb;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}
+.tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.post.hidden{opacity:.55;border-style:dashed}.meta{font-size:13px;color:#666}.tag{font-size:12px;font-weight:700;background:#eee;border-radius:99px;padding:2px 8px}
+.kev{border-left:5px solid var(--red);padding-left:10px}.ans{margin:8px 0 0 14px;padding:8px 10px;background:#fafafa;border-radius:10px}
+.post img{max-width:180px;border-radius:8px;display:block;margin:6px 0}
+.msg{font-weight:700}.msg.err{color:#a00}.msg.ok{color:#176b2c}
+.note{font-size:14px;background:#fff8e1;border:1px solid #f0d77b;border-radius:12px;padding:10px 12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="/icons/apple-touch-icon.png" alt=""><h1>Ask a Pro board: admin</h1><a href="/ask-a-pro">View the board</a><button id="out" class="btn g" hidden style="color:var(--ink)">Sign out</button></header>
+<main>
+<section id="signin" class="card">
+  <h2 style="margin-top:0">Sign in</h2>
+  <p>Only Kevin's business Gmail can manage the board. Tap the button, then open the email from Supabase on this same phone or computer and tap the link in it.</p>
+  <div class="row"><button class="btn" id="send">Email me a sign-in link</button></div>
+  <p class="msg" id="signmsg" aria-live="polite"></p>
+</section>
+<section id="app" hidden>
+  <div class="tabs" role="group" aria-label="Show">
+    <button class="btn g" data-f="all" aria-pressed="true">All posts</button>
+    <button class="btn g" data-f="hidden" aria-pressed="false">Hidden only</button>
+    <button class="btn g" data-f="open" aria-pressed="false">No Kevin answer yet</button>
+    <button class="btn g" data-f="bans" aria-pressed="false">Blocked</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div id="list"></div>
+  <p class="note"><b>What blocking does:</b> it stops that phone or computer's browser and that exact name from posting again. Someone who clears their browser, switches to another device or uses a new name can still post. The swearing and insult filter still checks every post, and you can hide or delete anything here.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const SB_URL='https://oyyptqgyuassmnimyzaw.supabase.co',SB_KEY='sb_publishable_HMlCTPVr4LU5e7u5F37ZkA_f5K8HBp7',ADMIN='kevinsgotyoucoveredmi@gmail.com';
+const PHOTO_PREFIX=SB_URL+'/storage/v1/object/public/photos/';
+const $=id=>document.getElementById(id);
+const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const say=(el,cls,t)=>{el.className='msg'+(cls?' '+cls:'');el.textContent=t};
+if(!window.supabase){say($('signmsg'),'err',"Couldn't load the sign-in tool. Check the connection and reload.");return}
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
+let filter='all';
+$('send').addEventListener('click',async()=>{say($('signmsg'),'','Sending...');
+  const r=await sb.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:'https://kevinsgotyoucoveredmi.com/admin.html',shouldCreateUser:true}});
+  say($('signmsg'),r.error?'err':'ok',r.error?('Could not send: '+r.error.message):'Sent. Check '+ADMIN+' for the sign-in link (look in Spam too).')});
+$('out').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()}));
+let Q=[],A=[],B=[];
+const when=d=>new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const pic=u=>{if(!u||u.indexOf(PHOTO_PREFIX)!==0)return null;const a=mk('a');a.href=u;a.target='_blank';a.rel='noopener';const i=mk('img');i.src=u;i.alt='Posted photo';i.loading='lazy';a.append(i);return a};
+const load=async()=>{say($('msg'),'','Loading...');
+  const [q,a,b]=await Promise.all([sb.from('questions').select('id,created_at,topic,body,name,town,photo_url,hidden,seed_order').order('created_at',{ascending:false}).limit(1000),
+    sb.from('answers').select('id,created_at,question_id,body,name,town,photo_url,is_kevin,hidden').order('created_at',{ascending:true}).limit(5000),
+    sb.from('bans').select('id,created_at,name,reason').order('created_at',{ascending:false})]);
+  const e=q.error||a.error||b.error;if(e){say($('msg'),'err','Could not load: '+e.message);return}
+  Q=q.data;A=a.data;B=b.data;say($('msg'),'','');draw()};
+const act=async(fn,ok)=>{say($('msg'),'','Working...');const r=await fn();if(r&&r.error){say($('msg'),'err','That did not work: '+r.error.message);return}say($('msg'),'ok',ok);await load()};
+const tools=(table,p)=>{const r=mk('div','row');r.style.marginTop='8px';
+  const h=mk('button','btn g',p.hidden?'Show again':'Hide');h.onclick=()=>act(()=>sb.from(table).update({hidden:!p.hidden}).eq('id',p.id),p.hidden?'Showing it again.':'Hidden from the board.');
+  const d=mk('button','btn g','Delete');d.onclick=()=>{if(confirm('Delete this for good? This cannot be undone.'))act(()=>sb.from(table).delete().eq('id',p.id),'Deleted.')};
+  r.append(h,d);
+  if(!p.is_kevin&&p.seed_order==null){const bn=mk('button','btn dk','Block + hide');bn.onclick=()=>{const why=prompt('Block this poster? Optional note for yourself (why):','');if(why===null)return;act(()=>sb.rpc('ban_post',{post_table:table,post_id:p.id,why:why||null}),'Blocked and hidden.')};r.append(bn)}
+  return r};
+const draw=()=>{const L=$('list');L.innerHTML='';
+  if(filter==='bans'){if(!B.length)L.append(mk('p',null,'Nobody is blocked.'));
+    for(const b of B){const c=mk('div','card');c.append(mk('p',null,(b.name||'(no name)')+' · blocked '+when(b.created_at)+(b.reason?' · '+b.reason:'')));const u=mk('button','btn g','Unblock');u.onclick=()=>act(()=>sb.from('bans').delete().eq('id',b.id),'Unblocked.');c.append(u);L.append(c)}return}
+  let qs=Q;if(filter==='hidden')qs=Q.filter(q=>q.hidden||A.some(a=>a.question_id===q.id&&a.hidden));
+  if(filter==='open')qs=Q.filter(q=>!A.some(a=>a.question_id===q.id&&a.is_kevin));
+  if(!qs.length)L.append(mk('p',null,'Nothing here.'));
+  for(const q of qs){const c=mk('div','card post'+(q.hidden?' hidden':''));
+    c.append(mk('span','tag',q.topic),mk('h3',null,q.body));
+    c.append(mk('p','meta',(q.seed_order!=null?"Kevin's starter question":('Asked by '+(q.name||'no name')+(q.town?', '+q.town:'')))+' · '+when(q.created_at)+(q.hidden?' · HIDDEN':'')));
+    const p1=pic(q.photo_url);if(p1)c.append(p1);c.append(tools('questions',q));
+    for(const a of A.filter(a=>a.question_id===q.id&&(filter!=='hidden'||a.hidden||q.hidden))){const d=mk('div','ans post'+(a.hidden?' hidden':'')+(a.is_kevin?' kev':''));
+      d.append(mk('p','meta',(a.is_kevin?"★ Kevin's answer":'Neighbor: '+(a.name||'no name')+(a.town?', '+a.town:''))+' · '+when(a.created_at)+(a.hidden?' · HIDDEN':'')),mk('p',null,a.body));
+      const p2=pic(a.photo_url);if(p2)d.append(p2);d.append(tools('answers',a));c.append(d)}
+    const f=mk('form');f.style.marginTop='10px';f.innerHTML='<label class="meta">Answer as Kevin<textarea rows="2" maxlength="1500" required></textarea></label><button class="btn" style="margin-top:6px">Post Kevin\'s answer</button>';
+    f.onsubmit=e=>{e.preventDefault();const t=f.querySelector('textarea').value.trim();if(t.length<2)return;act(()=>sb.from('answers').insert({question_id:q.id,body:t,name:'Kevin',is_kevin:true,device_id:'kevin-admin'}),"Kevin's answer is up.")};
+    c.append(f);L.append(c)}};
+const start=async()=>{const {data}=await sb.auth.getSession();const s=data&&data.session;
+  if(!s){$('signin').hidden=false;$('app').hidden=true;$('out').hidden=true;return}
+  if((s.user.email||'').toLowerCase()!==ADMIN){$('signin').hidden=false;say($('signmsg'),'err','That account is not allowed to manage the board.');await sb.auth.signOut();return}
+  $('signin').hidden=true;$('app').hidden=false;$('out').hidden=false;load()};
+sb.auth.onAuthStateChange(()=>start());start();
+})();
+</script>
+</body>
+</html>
