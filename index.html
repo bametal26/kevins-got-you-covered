@@ -395,9 +395,6 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 @keyframes wv-lid{0%,40%,100%{transform:none}55%,80%{transform:rotate(-14deg)}}
 
 .toon{position:relative}
-.replay{position:absolute;right:8px;bottom:8px;font:inherit;font-size:13px;font-weight:800;min-height:32px;padding:0 12px;border-radius:999px;border:2px solid #1c1c1c;background:#fff;color:#1c1c1c;cursor:pointer;opacity:.9}
-.replay:hover{opacity:1;background:#ffd84d}
-.toon.big .replay{bottom:12px;right:12px}
 @keyframes drop{0%{opacity:0;transform:translateY(-150px)}10%{opacity:1}70%{transform:translateY(0)}82%{transform:translateY(-10px)}100%{opacity:1;transform:none}}
 @keyframes jit{50%{transform:translate(1.4px,-1px)}}
 .scene .drillgrp,.scene .du1,.scene .du2,.scene .lvl,.scene .restarm,.scene .reach,.scene .mk{opacity:0}
@@ -583,8 +580,8 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span><span>No markup on materials</span></div>
   </div>
   <figure class="kvid" id="kvid">
-    <div class="kvid-box"><span class="kv-rays" aria-hidden="true"></span><span class="kv-spark k1" aria-hidden="true"></span><span class="kv-spark k2" aria-hidden="true"></span><span class="kv-spark k3" aria-hidden="true"></span><img class="kvid-poster" src="photos/cartoon-kevin-superhero.png" alt="Cartoon Kevin in a red cape, holding a drill and a level in front of a house" width="160" height="199"><video class="kvid-v" muted playsinline preload="none" aria-label="Cartoon Kevin fixing one project after another" hidden></video></div>
-    <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered · cartoon videos coming soon</span><button type="button" class="toon-btn" id="kvid-btn" aria-label="Pause the video" hidden>❚❚</button></div>
+    <div class="kvid-box"><span class="kv-rays" aria-hidden="true"></span><span class="kv-spark k1" aria-hidden="true"></span><span class="kv-spark k2" aria-hidden="true"></span><span class="kv-spark k3" aria-hidden="true"></span><img class="kvid-poster" src="photos/cartoon-kevin-superhero.png" alt="Cartoon Kevin in a red cape, holding a drill and a level in front of a house" width="160" height="199"><video class="kvid-v" muted autoplay playsinline disablepictureinpicture preload="none" aria-label="Cartoon Kevin fixing one project after another" hidden></video></div>
+    <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered · cartoon videos coming soon</span></div>
   </figure>
 </header>
 <section class="band save" id="why" aria-labelledby="save-h">
@@ -596,7 +593,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <g class="sc1"><circle cx="129" cy="141" r="4" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M126 141h6" stroke="#1c1c1c" stroke-width="1.5"/></g><g class="sc2"><circle cx="191" cy="141" r="4" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M188 141h6" stroke="#1c1c1c" stroke-width="1.5"/></g>
 <g class="du1"><circle cx="134" cy="132" r="3" fill="#e8d3b0"/><circle cx="140" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="129" cy="128" r="2" fill="#e8d3b0"/></g><g class="du2"><circle cx="196" cy="132" r="3" fill="#e8d3b0"/><circle cx="202" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="191" cy="128" r="2" fill="#e8d3b0"/></g>
 <g transform="translate(6 12)"><g class="kv"><use href="#kev"/><g class="drillgrp"><g class=""><path d="M76 82 L98 92" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L98 92" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="98" cy="92" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><g class="jit"><rect x="94" y="90" width="14" height="22" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="96" y="112" width="10" height="7" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M101 119v9" stroke="#1c1c1c" stroke-width="2.5"/><rect x="97" y="94" width="3" height="10" rx="1" fill="#ffd84d" stroke="none"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
-<g class="spark"><path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+<g class="spark"><path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg></figure>
     <div class="meet"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin smiling with a thumbs-up" width="120" height="120" loading="lazy" decoding="async"><div><p class="meet-k">Meet Kevin</p><h2 id="save-h">Why people call Kevin</h2></div></div>
     <p class="sub">Kevin isn't a big company with a sales team. He's the guy who knows how to get it done and how to keep it from costing you a fortune.</p>
     <div class="grid4">
@@ -620,7 +617,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <g class="frame"><rect x="119" y="47" width="70" height="82" fill="none" stroke="#fff" stroke-width="7"/><rect x="115.5" y="43.5" width="77" height="89" fill="none" stroke="#1c1c1c" stroke-width="2"/><rect x="122.5" y="50.5" width="63" height="75" fill="none" stroke="#1c1c1c" stroke-width="2"/></g>
 <g class="lvl"><rect x="126" y="30" width="56" height="9" rx="2" fill="#ffd84d" stroke="#1c1c1c" stroke-width="2"/><rect x="148" y="32" width="12" height="5" rx="2.5" fill="#c9f0c0" stroke="#1c1c1c" stroke-width="1.2"/><circle class="bub" cx="154" cy="34.5" r="1.8" fill="#fff" stroke="#1c1c1c" stroke-width=".8"/></g>
 <g transform="translate(0 12)"><g class="kv"><use href="#kev"/><g class="restarm"><g class=""><path d="M76 82 L84 106" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L84 106" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="106" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="reach"><g class=""><path d="M76 82 L108 30" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L108 30" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="108" cy="30" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
-<g class="spark"><path d="M196 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+<g class="spark"><path d="M196 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg></figure>
     <h2 id="svc-h">Handyman services in Macomb County</h2>
     <p class="sub">Book one job or hand Kevin the whole honey-do list. Every job gets a clear price before any work starts.</p>
     <div class="chips" id="svc-chips" role="group" aria-label="Show services">
@@ -676,7 +673,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
  <rect x="150" y="102" width="12" height="4" fill="#1c1c1c"/></g>
 <g class="du1"><circle cx="140" cy="64" r="3" fill="#e8d3b0"/><circle cx="146" cy="58" r="2.3" fill="#e8d3b0"/><circle cx="135" cy="60" r="2" fill="#e8d3b0"/></g><g class="du2"><circle cx="180" cy="64" r="3" fill="#e8d3b0"/><circle cx="186" cy="58" r="2.3" fill="#e8d3b0"/><circle cx="175" cy="60" r="2" fill="#e8d3b0"/></g>
 <g transform="translate(-6 12)"><g class="kv"><use href="#kev"/><g class="drillgrp"><g class=""><path d="M76 82 L100 62" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L100 62" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="62" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><g class="jit"><rect x="96" y="50" width="26" height="13" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="101" y="62" width="9" height="15" rx="2" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><rect x="122" y="53" width="6" height="7" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M128 56.5h4" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="restarm"><g class=""><path d="M76 82 L84 106" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L84 106" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="106" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
-<g class="spark"><path d="M196 118l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+<g class="spark"><path d="M196 118l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg></figure>
     <h2 id="work-h">Kevin's recent work</h2>
     <p class="sub">These are real jobs Kevin did, with more photos coming. Drag the slider on a before and after to see the difference, and tap any photo to see it bigger.</p>
     <div class="chips" role="group" aria-label="Filter photos">
@@ -703,7 +700,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
  <rect class="tape" x="104" y="88" width="96" height="7" fill="#ffd84d" stroke="#1c1c1c" stroke-width="2"/>
  <g class="tape tick"><path d="M114 88v4M124 88v4M134 88v4M144 88v4M154 88v4M164 88v4M174 88v4M184 88v4M194 88v4" stroke="#1c1c1c" stroke-width="1.5"/></g>
  <rect x="92" y="80" width="18" height="18" rx="5" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><circle cx="101" cy="89" r="3" fill="#ffd84d"/>
-</g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+</g></svg></figure>
     <h2 id="cost-h">See the real cost</h2>
     <p class="sub">No made-up numbers. Measure your room, look up the price at Home Depot, Lowe's or Menards, and see exactly where your money goes before you call.</p>
     <div class="stores">
@@ -803,7 +800,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <figure class="toon" data-toon="photo"><svg class="scene s-photo" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin taking a photo of the job with his phone"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
 <g transform="translate(-4 12)"><use href="#kev"/><g class=""><path d="M76 82 L96 60" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 60" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="60" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><rect x="92" y="38" width="16" height="28" rx="3" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><rect x="94.5" y="41" width="11" height="20" rx="1.5" fill="#bfe0f5"/></g>
 <circle class="flash" cx="104" cy="52" r="26" fill="#fff8d6"/>
-<g class="snap" transform="translate(132 60)"><rect x="0" y="0" width="72" height="62" rx="4" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><rect x="6" y="6" width="60" height="40" fill="#bfe0f5"/><path d="M14 46 L36 26 L58 46 Z" fill="#b3261e" stroke="#1c1c1c" stroke-width="1.5"/><rect x="28" y="34" width="16" height="12" fill="#fff" stroke="#1c1c1c" stroke-width="1.5"/><circle cx="58" cy="54" r="9" fill="#2fbf5b" stroke="#1c1c1c" stroke-width="2"/><path d="M54 54l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+<g class="snap" transform="translate(132 60)"><rect x="0" y="0" width="72" height="62" rx="4" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><rect x="6" y="6" width="60" height="40" fill="#bfe0f5"/><path d="M14 46 L36 26 L58 46 Z" fill="#b3261e" stroke="#1c1c1c" stroke-width="1.5"/><rect x="28" y="34" width="16" height="12" fill="#fff" stroke="#1c1c1c" stroke-width="1.5"/><circle cx="58" cy="54" r="9" fill="#2fbf5b" stroke="#1c1c1c" stroke-width="2"/><path d="M54 54l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></svg></figure>
       <h2 id="quote-h">Get a free quote</h2>
       <p class="sub">Fill this in and tap Text or Email. It opens a message to Kevin with your details already typed. Before you hit send, attach a photo or a sketch of the job.</p>
       <div class="photo">
@@ -936,7 +933,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <g transform="translate(-6 16) scale(.92)"><use href="#kev"/><g class=""><path d="M76 82 L86 104" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L86 104" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="86" cy="104" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g transform="translate(150 66) scale(.8)"><ellipse cx="22" cy="132" rx="10" ry="4" fill="#1c1c1c"/><ellipse cx="42" cy="132" rx="10" ry="4" fill="#1c1c1c"/><rect x="14" y="86" width="36" height="46" rx="5" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><path d="M10 46 Q32 38 54 46 L56 92 L8 92 Z" fill="#1f5fa0" stroke="#1c1c1c" stroke-width="3"/><circle cx="32" cy="24" r="17" fill="#c58b5e" stroke="#1c1c1c" stroke-width="3"/><path d="M15 20 C16 6 48 6 49 20 C42 14 22 14 15 20 Z" fill="#3a2a18" stroke="#1c1c1c" stroke-width="2.5"/><circle cx="26" cy="26" r="1.8" fill="#1c1c1c"/><circle cx="38" cy="26" r="1.8" fill="#1c1c1c"/><path d="M26 33 Q32 37 38 33" fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round"/></g>
 <g class="bub u1" transform="translate(130 18)"><path d="M0 8a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H18l-8 8v-8H8a8 8 0 0 1-8-8z" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><text x="26" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#1f5fa0">?</text></g>
 <g class="bub u2" transform="translate(66 10)"><path d="M0 8a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H38v8l-8-8H8a8 8 0 0 1-8-8z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="2.5"/><path d="M18 24 l12-12 M27 9a5 5 0 1 0 6 6" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/><path d="M36 22l3 3 6-7" fill="none" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/></g>
-<g class="bub u3" transform="translate(150 50)"><path d="M0 7a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H14l-6 6v-6H7a7 7 0 0 1-7-7z" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><path d="M20 21c-6-4-9-7-9-10a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 3-3 6-9 10z" fill="#b3261e"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+<g class="bub u3" transform="translate(150 50)"><path d="M0 7a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H14l-6 6v-6H7a7 7 0 0 1-7-7z" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><path d="M20 21c-6-4-9-7-9-10a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 3-3 6-9 10z" fill="#b3261e"/></g></svg></figure>
       <h2 id="com-h">Community Center · Neighbors helping neighbors</h2>
       <p class="sub">Pick a room. Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful.</p>
       <div class="rooms"><a class="room-tile" href="#community/windows" data-room="windows"><b>Windows &amp; Doors</b><span>Sticky windows, drafts, storm doors, locks</span></a><a class="room-tile" href="#community/floors" data-room="floors"><b>Floors</b><span>Vinyl plank, laminate, squeaks, transitions</span></a><a class="room-tile" href="#community/paint-drywall" data-room="paint-drywall"><b>Paint &amp; Drywall</b><span>Holes, cracks, color, prep</span></a><a class="room-tile" href="#community/kitchen-bath" data-room="kitchen-bath"><b>Kitchen &amp; Bath</b><span>Cabinets, tile, hardware, caulk (no plumbing)</span></a><a class="room-tile" href="#community/outdoor" data-room="outdoor"><b>Outdoor &amp; Yard</b><span>Drainage, gutters, planting, cleanup</span></a><a class="room-tile" href="#community/fences-decks" data-room="fences-decks"><b>Fences &amp; Decks</b><span>Boards, posts, stain, repairs</span></a><a class="room-tile" href="#community/tools" data-room="tools"><b>Tools &amp; Tips</b><span>What to buy, how to use it, money savers</span></a><a class="room-tile" href="#community/contractors" data-room="contractors"><b>Contractors: Need a Hand / Got Time</b><span>Find help for a job, or offer your time</span></a><a class="room-tile" href="#community/other" data-room="other"><b>Anything Else</b><span>Any other fix-it question</span></a></div>
@@ -958,7 +955,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <div>
     <figure class="toon" data-toon="wave"><svg class="scene s-wave" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin waving next to his toolbox"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
 <g transform="translate(130 128)"><rect class="lid" x="0" y="0" width="74" height="12" rx="3" fill="#8f1d17" stroke="#1c1c1c" stroke-width="2.5"/><rect x="0" y="12" width="74" height="44" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="28" y="-8" width="18" height="8" rx="3" fill="none" stroke="#1c1c1c" stroke-width="3"/><rect x="31" y="22" width="12" height="6" rx="1.5" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g>
-<g transform="translate(14 12)"><use href="#kev"/><g class="wavearm"><path d="M76 82 L96 50" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 50" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><path d="M90 30 v12 M95 28 v14 M100 30 v12" stroke="#1c1c1c" stroke-width="6.5" stroke-linecap="round"/><path d="M90 30 v12 M95 28 v14 M100 30 v12" stroke="#f3c6a0" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="96" cy="46" rx="8" ry="7" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+<g transform="translate(14 12)"><use href="#kev"/><g class="wavearm"><path d="M76 82 L96 50" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 50" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><path d="M90 30 v12 M95 28 v14 M100 30 v12" stroke="#1c1c1c" stroke-width="6.5" stroke-linecap="round"/><path d="M90 30 v12 M95 28 v14 M100 30 v12" stroke="#f3c6a0" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="96" cy="46" rx="8" ry="7" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g></svg></figure>
       <h2 id="why-h">One guy you can count on</h2>
       <ul>
         <li><span class="check" aria-hidden="true">✓</span><span><b>The guy you call is the guy who shows up</b>Kevin works on his own, so you always know who's in your home.</span></li>
@@ -978,7 +975,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <rect class="coat" x="102" y="24" width="104" height="156" fill="#8e9aa6"/>
 <g transform="translate(4 12)"><use href="#kev"/><g class=""><path d="M76 82 L96 78" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 78" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="78" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g>
  <g class="roller"><path d="M96 78 L112 52" stroke="#7a4a24" stroke-width="4.5" stroke-linecap="round"/><path d="M112 52 L120 52 L120 20" fill="none" stroke="#1c1c1c" stroke-width="3"/><rect x="113" y="8" width="14" height="46" rx="6" fill="#6f7b86" stroke="#1c1c1c" stroke-width="2.5"/></g>
-</g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
+</g></svg></figure>
     <h2 id="how-h">How it works</h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Tell Kevin what needs doing</h3><p>Call, text or send the quote form below. Photos or a quick sketch of the job are encouraged: they help Kevin give you the right price.</p></div>
@@ -1312,7 +1309,7 @@ for(const f of figs){const sv=f.querySelector('svg.scene');const n=sv.getAttribu
 const pf=figs.find(f=>f.dataset.start==='paint');if(pf){pf.remove();figs.splice(figs.indexOf(pf),1)}
 for(const f of figs){
   const bar=document.createElement('div');bar.className='toon-bar';
-  bar.innerHTML='<span class="toon-cap" aria-live="polite"></span><button type="button" class="toon-btn" aria-label="Pause the cartoon">❚❚</button>';
+  bar.innerHTML='<span class="toon-cap" aria-live="polite"></span>';
   f.appendChild(bar);
 }
 let fig=null,cur='',timer=0,t0=0,left=0,paused=false;
@@ -1323,11 +1320,9 @@ function next(){if(!fig||paused)return;const sv=pool[cur],n=pick(cur);sv.classLi
   timer=setTimeout(()=>{if(!fig)return;mount(n,true);schedule(DUR[n])},400)}
 const start=f=>{stop();fig=f;paused=false;setBtn();mount(pick(cur),true);schedule(DUR[cur])};
 function stop(){clearTimeout(timer);if(fig)pool[cur]?.classList.remove('paused');fig=null}
-function setBtn(){if(!fig)return;const b=fig.querySelector('.toon-btn');b.textContent=paused?'▶':'❚❚';b.setAttribute('aria-label',paused?'Play the cartoon':'Pause the cartoon');pool[cur]?.classList.toggle('paused',paused)}
+function setBtn(){}
 for(const f of figs){
-  f.querySelector('.toon-btn').addEventListener('click',e=>{e.stopPropagation();if(fig!==f)return start(f);paused=!paused;setBtn();
-    if(paused){clearTimeout(timer);left-=Date.now()-t0}else schedule(Math.max(400,left))});
-  f.addEventListener('click',e=>{if(e.target.closest('.toon-btn'))return;if(fig!==f)return start(f);paused=false;setBtn();clearTimeout(timer);next()});
+  f.addEventListener('click',e=>{if(fig!==f)return start(f);paused=false;setBtn();clearTimeout(timer);next()});
 }
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(fig!==e.target)start(e.target)}else if(fig===e.target)stop()}},{threshold:.35});figs.forEach(f=>io.observe(f))}
 else if(figs[0])start(figs[0]);
@@ -1341,21 +1336,22 @@ const KEVIN_CLIPS=[
   {src:'video/kevin-drywall.mp4',cap:'Patching a hole in drywall'},
 ];
 {
-const v=document.querySelector('#kvid video'),poster=document.querySelector('#kvid .kvid-poster'),btn=document.getElementById('kvid-btn'),cap=document.getElementById('kvid-cap');
+const v=document.querySelector('#kvid video'),poster=document.querySelector('#kvid .kvid-poster'),cap=document.getElementById('kvid-cap');
 if(v&&KEVIN_CLIPS.length){
-  const N=KEVIN_CLIPS.length;let i=-1,paused=false,inView=true;
+  const N=KEVIN_CLIPS.length;let i=-1,inView=true;
   const pick=()=>{if(N<2)return 0;let n;do{n=Math.floor(Math.random()*N)}while(n===i);return n};
-  const go=()=>{if(!paused&&inView)v.play().catch(()=>{})};
+  const go=()=>{if(inView)v.play().catch(()=>{})};
   const load=n=>{i=n;v.src=KEVIN_CLIPS[i].src;cap.textContent=KEVIN_CLIPS[i].cap||"Kevin's Got You Covered";go()};
-  const setBtn=()=>{btn.textContent=paused?'▶':'❚❚';btn.setAttribute('aria-label',paused?'Play the video':'Pause the video')};
-  v.hidden=false;btn.hidden=false;v.preload='auto';v.autoplay=true;v.muted=true;for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster-v2.jpg';poster.hidden=true;
+  v.hidden=false;v.preload='auto';v.muted=true;v.controls=false;for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster-v2.jpg';poster.hidden=true;
   v.addEventListener('ended',()=>load(pick()));
-  v.addEventListener('error',()=>{if(N>1)load(pick());else{v.hidden=true;poster.hidden=false;btn.hidden=true}});
-  btn.addEventListener('click',()=>{paused=!paused;setBtn();if(paused)v.pause();else go()});
-  /* phones in low-power mode can block autoplay: start on the first touch anywhere */
-  const kick=()=>{go();removeEventListener('touchstart',kick);removeEventListener('click',kick)};addEventListener('touchstart',kick,{passive:true});addEventListener('click',kick);
+  v.addEventListener('pause',()=>{if(inView&&!v.ended)setTimeout(go,300)});
+  v.addEventListener('error',()=>{if(N>1)load(pick());else{v.hidden=true;poster.hidden=false}});
+  /* phones in low-power mode can block autoplay: quietly try again on the first touch or scroll */
+  const kick=()=>{go();for(const e of ['touchstart','click','scroll'])removeEventListener(e,kick)};
+  for(const e of ['touchstart','click','scroll'])addEventListener(e,kick,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(!inView)v.pause();else go()},{threshold:.3}).observe(v);
-  setBtn();load(pick());
+  load(pick());
 }
 }
 </script>
