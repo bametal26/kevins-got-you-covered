@@ -377,6 +377,21 @@ footer a{color:#fff}
           </div>
         </div>
       </div>
+      <div class="photo" id="buy">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H7.2L6.6 5.5A2 2 0 0 0 4.7 4zM10 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm8 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+        <div>
+          <h3>Found something you want installed?</h3>
+          <p>Paste the product link from Home Depot, Lowe's, Menards or any store, and Kevin will send you an install price. Buy it yourself and Kevin installs it, or ask Kevin to pick it up for you (small pickup fee).</p>
+          <div style="display:grid;gap:12px;margin-top:14px">
+            <label for="p-link">Product link<input id="p-link" type="url" inputmode="url" placeholder="Paste the link to the item"></label>
+            <label for="p-note">Anything Kevin should know?<textarea id="p-note" style="min-height:80px" placeholder="Where it goes, your town, when works for you"></textarea></label>
+          </div>
+          <div class="actions">
+            <a class="btn red" id="p-sms" href="sms:+15862757067">Text Kevin the item</a>
+            <a class="btn" id="p-mail" href="mailto:kevinsgotyoucoveredmi@gmail.com" style="color:var(--red)">Email Kevin the item</a>
+          </div>
+        </div>
+      </div>
     </div>
     <form id="qf" novalidate>
       <div class="row2">
@@ -447,6 +462,19 @@ update();
 }
 </script>
 <script>
+{
+const $=id=>document.getElementById(id);
+const upd=()=>{
+  const l=$('p-link').value.trim(),n=$('p-note').value.trim();
+  const b=['Hi Kevin, I found something I want installed and would like an install price.',l&&('Item: '+l),n&&('Details: '+n)].filter(Boolean).join('\n');
+  $('p-sms').href='sms:+15862757067?&body='+encodeURIComponent(b);
+  $('p-mail').href='mailto:kevinsgotyoucoveredmi@gmail.com?subject='+encodeURIComponent('Install quote for an item')+'&body='+encodeURIComponent(b);
+};
+for(const id of ['p-link','p-note'])$(id).addEventListener('input',upd);
+upd();
+}
+</script>
+<script>
 /* Kevin's job photos. To add photos, put the files in the photos/ folder and add a line below.
    Before and after:  {pair:['before-file.jpg','after-file.jpg'], cap:'What Kevin did', tags:['outdoor']},
    Single photo:      {src:'file.jpg', alt:'What the photo shows', cap:'Short caption', tags:['indoor']},
@@ -457,6 +485,7 @@ const WORK=[
   {pair:['basement-floor-coating-in-progress.jpg','basement-floor-coating-done.jpg'],alt:['Basement floor mid-job, being cleaned and prepped','Basement floor finished with a gray coating'],cap:'Basement floor coating',tags:['indoor']},
   {src:'garage-storage-build.jpg',alt:'Garage with overhead storage racks and metal shelving',cap:'Garage overhead storage and shelving',tags:['indoor']},
   {src:'new-flooring.jpg',alt:'Room with new wood-look flooring',cap:'New flooring',tags:['indoor']},
+  {src:'vinyl-plank-floor-install.jpg',alt:'Dark wood-look vinyl plank flooring partly installed, with a plank on a saw stand',cap:'Vinyl plank flooring install, mid-job',tags:['indoor']},
   {src:'backyard-deck.jpg',alt:'New wood deck behind a house',cap:'Backyard deck',tags:['outdoor']},
   {src:'fence-and-deck.jpg',alt:'Wood privacy fence and deck corner over a green lawn',cap:'Fence and deck corner',tags:['outdoor']},
   {src:'tree-planting.jpg',alt:'Young tree planted in a backyard',cap:'Tree planting',tags:['outdoor']},
