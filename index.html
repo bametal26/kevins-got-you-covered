@@ -534,6 +534,10 @@ details.qa summary{cursor:pointer;list-style:none;display:grid;gap:4px}details.q
 .qa-k{display:flex;align-items:center;gap:10px}.qa-k img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--red);background:#fff}
 .qa-badge{background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px}
 .qa-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qa-cta .btn{font-size:14px;padding:8px 16px}
+.qa-nb{margin:10px 0 0;padding:10px 12px;border-left:4px solid #2e5e3e;background:var(--soft);border-radius:0 10px 10px 0}.qa-nb p{margin:0}.qa-nb b{color:#2e5e3e}
+.qa-cnt{margin:12px 0 0;font-weight:900;font-size:14px;color:#2e5e3e}
+.qa-wait{margin:10px 0 0;color:var(--muted);font-weight:700}
+.ansbtn{margin-top:10px;font-size:14px;min-height:40px;padding:0 16px}
 .qa-empty{color:var(--muted)}
 
 </style>
@@ -928,8 +932,8 @@ document.documentElement.classList.add("js")
   <div class="wrap">
     <div class="ask-top">
       <div>
-      <h2 id="com-h" tabindex="-1">Ask a Pro · Neighbors helping neighbors</h2>
-      <p class="sub">Got a fix-it question? Ask Kevin. He answers right here on the page, free, so the whole neighborhood can learn.</p>
+      <h2 id="com-h" tabindex="-1">Ask a Pro · Ask anything. Neighbors and Kevin answer.</h2>
+      <p class="sub">Got a fix-it question? Ask it here. Kevin answers, and neighbors can answer too. Answers show right on this page, free, so the whole neighborhood learns.</p>
       </div>
       <figure class="talk" data-lines="[&quot;Ask me anything about your house.&quot;, &quot;I answer right here, free.&quot;, &quot;Need a hand? Call or text me.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Ask me anything about your house.</figcaption></figure>
     </div>
@@ -941,9 +945,9 @@ document.documentElement.classList.add("js")
         <label>Town (optional)<input name="t" maxlength="40" placeholder="Clinton Twp"></label>
       </div>
       <button class="btn red" type="submit">Ask Kevin</button>
-      <p class="hint">Your question goes to Kevin by email. Good ones get answered here, usually within a day. No personal info, please.</p>
+      <p class="hint">Your question goes to Kevin by email and shows here after a quick check, so neighbors can answer it too. No personal info, please.</p>
     </form>
-    <ol class="how"><li>Ask your question.</li><li>Kevin answers it here.</li><li>Need a hand? Call or text Kevin for a free quote.</li></ol>
+    <ol class="how"><li>Ask your question.</li><li>Kevin and neighbors answer it here. Tap "Answer this" on any question to add yours.</li><li>Need a hand? Call or text Kevin for a free quote.</li></ol>
     <div class="chips" id="qa-chips" role="group" aria-label="Pick a topic"></div>
     <p class="qa-count" id="qa-count" aria-live="polite"></p>
     <div class="thread" id="qa-list"></div>
@@ -1300,17 +1304,22 @@ const ROOM_FAQ={"windows": [["My door sticks at the top. What do I do?", "Tighte
 {
 const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"deals",t:"Money-Saving Deals",d:"Neighbors share local deals and savings tips. Posts are reviewed before they show. No paid ads, no personal info."},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
 const SHORT={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor","fences-decks":"Fences & Decks",deals:"Deals",tools:"Tools",contractors:"Contractors",other:"Other"};
-/* Answered neighbor questions, newest first. Add one only after Steve OKs it:
-   {room:'floors',q:'...',who:'Sue',town:'Macomb',date:'Jan 2, 2027',a:"Kevin's answer"} */
+/* Neighbor questions, newest first. Add one only after Steve OKs it. a = Kevin's answer (optional, shows first, featured).
+   answers = neighbor answers, each added only after Steve OKs it.
+   {room:'floors',q:'...',who:'Sue',town:'Macomb',date:'Jan 2, 2027',a:"Kevin's answer or ''",answers:[{who:'Dan',town:'Shelby Twp',t:'...'}]} */
 var QUESTIONS=[];
+/* Neighbor answers to Kevin's starter questions, newest first. Add one only after Steve OKs it. q must match the question text exactly:
+   {q:'How do I stop a squeaky floor?',who:'Dan',town:'Shelby Twp',t:'...'} */
+var ANSWERS=[];
 const $=id=>document.getElementById(id),list=$('qa-list'),chips=$('qa-chips'),cnt=$('qa-count'),form=$('ask-form'),sel=$('ask-topic');
 const MAIL='kevinsgotyoucoveredmi@gmail.com';
 const name=s=>SHORT[s]||(ROOMS.find(r=>r.s===s)||{}).t||'Other';
 const all=[];
-for(const x of QUESTIONS)all.push({room:x.room,q:x.q,a:x.a,who:(x.who||'A neighbor')+(x.town?', '+x.town:'')+(x.date?' · '+x.date:'')});
-for(const r of ROOMS)for(const [q,a] of (ROOM_FAQ[r.s]||[]))all.push({room:r.s,q,a,who:''});
+for(const x of QUESTIONS)all.push({room:x.room,q:x.q,a:x.a||'',nb:x.answers||[],open:true,who:(x.who||'A neighbor')+(x.town?', '+x.town:'')+(x.date?' · '+x.date:'')});
+for(const r of ROOMS)for(const [q,a] of (ROOM_FAQ[r.s]||[]))all.push({room:r.s,q,a,who:'',open:true,nb:ANSWERS.filter(n=>n.q===q)});
 sel.innerHTML='';for(const r of ROOMS){const o=document.createElement('option');o.value=r.s;o.textContent=r.t;sel.append(o)}sel.value='other';
 let cur='all';
+const ansMail=x=>'mailto:'+MAIL+'?subject='+encodeURIComponent('Answer for: '+x.q)+'&body='+encodeURIComponent('Question: '+x.q+'\n\nMy answer:\n\n\nFirst name (optional):\nTown (optional):\n\n(Sent from Ask a Pro on kevinsgotyoucoveredmi.com. Answers show on the page after a quick check.)');
 const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const draw=()=>{
   chips.innerHTML='';
@@ -1325,8 +1334,11 @@ const draw=()=>{
     const d=mk('details','qa');if(k<2)d.open=true;
     const sm=mk('summary','qa-q');sm.append(mk('span','qa-tag',name(x.room)),mk('span','qa-qt',x.q));d.append(sm);
     if(x.who)d.append(mk('p','qa-m','Asked by '+x.who));
-    const ans=mk('div','qa-a');const hd=mk('div','qa-k');const im=mk('img');im.src='photos/kevin-cartoon-thumbs-v2.jpg';im.alt='';im.width=44;im.height=44;im.loading='lazy';hd.append(im,mk('span','qa-badge',"★ Kevin's answer"));ans.append(hd,mk('p',null,x.a));
-    const cta=mk('div','qa-cta');const c1=mk('a','btn red','Call Kevin');c1.href='tel:+15862757067';const c2=mk('a','btn ghost','Text Kevin');c2.href='sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I saw your answer about: '+x.q);cta.append(c1,c2);ans.append(cta);d.append(ans);
+    if(x.a){const ans=mk('div','qa-a');const hd=mk('div','qa-k');const im=mk('img');im.src='photos/kevin-cartoon-thumbs-v2.jpg';im.alt='';im.width=44;im.height=44;im.loading='lazy';hd.append(im,mk('span','qa-badge',"★ Kevin's answer"));ans.append(hd,mk('p',null,x.a));
+    const cta=mk('div','qa-cta');const c1=mk('a','btn red','Call Kevin');c1.href='tel:+15862757067';const c2=mk('a','btn ghost','Text Kevin');c2.href='sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I saw your answer about: '+x.q);cta.append(c1,c2);ans.append(cta);d.append(ans)}
+    if((x.nb||[]).length)d.append(mk('p','qa-cnt',x.nb.length+' neighbor answer'+(x.nb.length===1?'':'s')));
+    for(const n of (x.nb||[])){const nd=mk('div','qa-nb');const np=mk('p');np.append(mk('b',null,'Neighbor answer'),' · '+(n.who||'A neighbor')+(n.town?', '+n.town:'')+': ',n.t);nd.append(np);d.append(nd)}
+    if(x.open){if(!x.a&&!(x.nb||[]).length)d.append(mk('p','qa-wait','No answers yet. Know how to fix it?'));const ab=mk('a','btn ghost ansbtn',x.a?'Add your answer':'Answer this');ab.href=ansMail(x);d.append(ab)}
     list.append(d)});
 };
 form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form),q=String(f.get('q')||'').trim();if(!q)return;const n=String(f.get('n')||'').trim(),t=String(f.get('t')||'').trim(),tp=ROOMS.find(r=>r.s===f.get('topic'))||{t:'Other'};
