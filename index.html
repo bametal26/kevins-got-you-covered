@@ -472,6 +472,14 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 @keyframes tv-brk{0%,46%{opacity:0;transform:scale(.4)}54%,100%{opacity:1;transform:none}}
 @keyframes tv-set{0%,58%{opacity:0;transform:translateY(-70px)}66%{opacity:1;transform:translateY(0)}70%{transform:translateY(-6px)}74%,100%{opacity:1;transform:none}}
 @keyframes tv-on{0%,76%{opacity:0}84%,100%{opacity:1}}
+.toon-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.toon-cap{font-size:13px;font-weight:800;color:var(--muted)}
+.hero .toon-cap{color:#fff}
+.toon-btn{width:36px;height:36px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:13px;font-weight:900;cursor:pointer;flex:none}
+.toon svg.scene{transition:opacity .4s ease}
+.toon svg.scene.out{opacity:0}
+.scene.paused *{animation-play-state:paused!important}
+@media(max-width:760px){.toon-cap{font-size:11px}.toon-btn{width:30px;height:30px;font-size:11px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -1251,12 +1259,37 @@ open((location.hash.split('/')[0]==='#community')?(location.hash.split('/')[1]||
 }
 </script>
 <script>
+/* Cartoon Kevin player: the visible box plays one project after another, non-stop. */
 {
-const toons=[...document.querySelectorAll('.toon svg.scene')];
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
-const play=sv=>{if(rm.matches)return;sv.classList.remove('play');void sv.getBoundingClientRect();sv.classList.add('play')};
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!e.target.dataset.seen){e.target.dataset.seen='1';play(e.target)}else if(!e.isIntersecting)delete e.target.dataset.seen}},{threshold:.35});toons.forEach(t=>io.observe(t))}
-for(const t of toons){t.addEventListener('click',()=>play(t));const b=t.parentNode.querySelector('.replay');if(b)b.addEventListener('click',()=>play(t))}
+const ORDER=['bench','window','tv','paint','measure','photo','chat','wave'];
+const NAME={bench:'Building a bench',window:'Installing a window',tv:'Mounting a TV',paint:'Painting a wall',measure:'Measuring up',photo:'Snapping job photos',chat:'Helping a neighbor',wave:'Kevin says hi'};
+const DUR={bench:9000,window:9000,tv:10000,paint:10600,measure:9400,photo:8200,chat:11200,wave:6800};
+const figs=[...document.querySelectorAll('.toon')],pool={};
+for(const f of figs){const sv=f.querySelector('svg.scene');const n=sv.getAttribute('class').match(/s-([a-z]+)/)[1];pool[n]=sv;f.dataset.start=n;f.querySelector('.replay')?.remove()}
+/* the paint box shares the About tab with the wave box, so it only plays in the rotation */
+const pf=figs.find(f=>f.dataset.start==='paint');if(pf){pf.remove();figs.splice(figs.indexOf(pf),1)}
+for(const f of figs){
+  const bar=document.createElement('div');bar.className='toon-bar';
+  bar.innerHTML='<span class="toon-cap" aria-live="polite"></span><button type="button" class="toon-btn" aria-label="Pause the cartoon">❚❚</button>';
+  f.appendChild(bar);
+}
+let fig=null,cur='',timer=0,t0=0,left=0,paused=false;
+const cap=()=>fig&&(fig.querySelector('.toon-cap').textContent=NAME[cur]||'');
+const mount=(n,anim)=>{const sv=pool[n];cur=n;for(const x of fig.querySelectorAll('svg.scene'))if(x!==sv)x.remove();fig.insertBefore(sv,fig.firstChild);sv.classList.remove('play','out');if(anim&&!rm.matches){void sv.getBoundingClientRect();sv.classList.add('play')}cap()};
+const schedule=ms=>{clearTimeout(timer);left=ms;t0=Date.now();timer=setTimeout(next,ms)};
+function next(){if(!fig||paused)return;const sv=pool[cur],n=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];sv.classList.add('out');
+  timer=setTimeout(()=>{if(!fig)return;mount(n,true);schedule(DUR[n])},400)}
+const start=f=>{stop();fig=f;paused=false;setBtn();mount(f.dataset.start,true);if(!rm.matches)schedule(DUR[cur])};
+function stop(){clearTimeout(timer);if(fig)pool[cur]?.classList.remove('paused');fig=null}
+function setBtn(){if(!fig)return;const b=fig.querySelector('.toon-btn');b.textContent=paused?'▶':'❚❚';b.setAttribute('aria-label',paused?'Play the cartoon':'Pause the cartoon');pool[cur]?.classList.toggle('paused',paused)}
+for(const f of figs){
+  f.querySelector('.toon-btn').addEventListener('click',e=>{e.stopPropagation();if(fig!==f)return start(f);paused=!paused;setBtn();
+    if(paused){clearTimeout(timer);left-=Date.now()-t0}else if(!rm.matches)schedule(Math.max(400,left))});
+  f.addEventListener('click',e=>{if(e.target.closest('.toon-btn'))return;if(fig!==f)return start(f);if(rm.matches){const n=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];return mount(n,false)}paused=false;setBtn();clearTimeout(timer);next()});
+}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(fig!==e.target)start(e.target)}else if(fig===e.target)stop()}},{threshold:.35});figs.forEach(f=>io.observe(f))}
+else if(figs[0])start(figs[0]);
 }
 </script>
 </body>
