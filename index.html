@@ -142,16 +142,41 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .area{background:var(--soft)}
 .towns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
 .towns li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 0}
-figure{margin:0;background:var(--soft);border-radius:16px;overflow:hidden}
-figure img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:24px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.ba>div{position:relative}
-.ba span{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:800;padding:3px 9px;border-radius:999px}
-.ba>div:last-child span{background:var(--red)}
-figcaption{padding:10px 14px;font-weight:700;font-size:15px}
-@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figcaption{font-size:14px;padding:8px 10px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chips button:focus-visible,.card button:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.card{margin:0;background:var(--soft);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06);transition:opacity .5s ease,transform .5s ease}
+.card.pre{opacity:.35;transform:translateY(14px)}
+.card[hidden]{display:none}
+.card figcaption{padding:10px 14px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card figcaption small{font-weight:600;color:var(--muted);font-size:13px}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot img,.ba img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.ba{position:relative;aspect-ratio:1/1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;height:100%}
+.ba .bef{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;font-weight:900;font-size:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba:focus-within{outline:3px solid #ffd84d;outline-offset:-3px}
+.ba .tag{position:absolute;top:10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;pointer-events:none}
+.ba .tag.b{left:10px}.ba .tag.a{right:10px;background:var(--red)}
+.zoom{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--red);cursor:pointer;min-height:44px;padding:0 4px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb[hidden]{display:none}
+.lb .top{display:flex;justify-content:flex-end;padding:10px}
+.lb figure{margin:0;display:grid;place-items:center;padding:0 56px;min-height:0}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lb .cap{text-align:center;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));font-weight:700}
+.lb button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;width:48px;height:48px;font-size:24px;cursor:pointer}
+.lb button:focus-visible{outline:3px solid #ffd84d}
+.lb .prev,.lb .next{position:absolute;top:50%;margin-top:-24px}
+.lb .prev{left:8px}.lb .next{right:8px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card figcaption{font-size:14px;padding:8px 10px}.lb figure{padding:0 8px}.lb .prev,.lb .next{top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.card,.card.pre{transition:none;opacity:1;transform:none}}
 .quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
 form{display:grid;gap:14px;background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,28px)}
 label{display:grid;gap:6px;font-weight:700;font-size:15px}
@@ -275,24 +300,16 @@ footer a{color:#fff}
 <section class="band" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <h2 id="work-h">Kevin's recent work</h2>
-    <p class="sub">These are real jobs Kevin did, with more photos coming. Before and after shots first.</p>
-    <div class="pairs">
-      <figure class="pair"><div class="ba"><div><img src="photos/yard-before.jpg" alt="Backyard before: bare dirt and dead grass" width="900" height="1200" loading="lazy" decoding="async"><span>Before</span></div><div><img src="photos/yard-after-fence-lawn.jpg" alt="Backyard after: regraded with new lawn and a privacy fence" width="900" height="1200" loading="lazy" decoding="async"><span>After</span></div></div><figcaption>Yard regraded, new lawn and privacy fence</figcaption></figure>
-      <figure class="pair"><div class="ba"><div><img src="photos/hot-tub-pad-before.jpg" alt="Hot tub pad frame with base panels laid, before the tub" width="1200" height="900" loading="lazy" decoding="async"><span>Before</span></div><div><img src="photos/hot-tub-pad-after.jpg" alt="Hot tub sitting level on the finished pad" width="1200" height="900" loading="lazy" decoding="async"><span>After</span></div></div><figcaption>Hot tub pad built and leveled</figcaption></figure>
-      <figure class="pair"><div class="ba"><div><img src="photos/basement-floor-coating-in-progress.jpg" alt="Basement floor mid-job, being cleaned and prepped" width="1200" height="1600" loading="lazy" decoding="async"><span>Before</span></div><div><img src="photos/basement-floor-coating-done.jpg" alt="Basement floor finished with a gray coating" width="1200" height="1600" loading="lazy" decoding="async"><span>After</span></div></div><figcaption>Basement floor coating</figcaption></figure>
+    <p class="sub">These are real jobs Kevin did, with more photos coming. Drag the slider on a before and after to see the difference, and tap any photo to see it bigger.</p>
+    <div class="chips" role="group" aria-label="Filter photos">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="ba" aria-pressed="false">Before &amp; After</button>
+      <button type="button" data-f="outdoor" aria-pressed="false">Outdoor</button>
+      <button type="button" data-f="indoor" aria-pressed="false">Indoor</button>
     </div>
-    <div class="gallery">
-      <figure><img src="photos/garage-storage-build.jpg" alt="Garage with overhead storage racks and metal shelving" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Garage overhead storage and shelving</figcaption></figure>
-      <figure><img src="photos/new-flooring.jpg" alt="Room with new wood-look flooring" width="1200" height="900" loading="lazy" decoding="async"><figcaption>New flooring</figcaption></figure>
-      <figure><img src="photos/backyard-deck.jpg" alt="New wood deck behind a house" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Backyard deck</figcaption></figure>
-      <figure><img src="photos/fence-and-deck.jpg" alt="Wood privacy fence and deck corner over a green lawn" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Fence and deck corner</figcaption></figure>
-      <figure><img src="photos/tree-planting.jpg" alt="Young tree planted in a backyard" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Tree planting</figcaption></figure>
-      <figure><img src="photos/kitchen-cabinets.jpg" alt="Kitchen with white cabinets" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>Kitchen cabinets</figcaption></figure>
-      <figure><img src="photos/shower-tile-niches.jpg" alt="Tiled shower walls with two built-in shelf niches" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Shower tile and built-in niches</figcaption></figure>
-      <figure><img src="photos/door.jpg" alt="Entry door with trim and a keypad deadbolt" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Door, trim and smart lock</figcaption></figure>
-      <figure><img src="photos/smart-lock.jpg" alt="Keypad smart deadbolt and matching knob installed on a door" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Smart lock installed</figcaption></figure>
-      <figure><img src="photos/curtain-rod.jpg" alt="Curtain rod hung level across a wide window" width="1200" height="1008" loading="lazy" decoding="async"><figcaption>Curtain rod hung</figcaption></figure>
-    </div>
+    <div class="pairs" id="pairs"></div>
+    <div class="gallery" id="gallery"></div>
+    <noscript><p class="sub">Turn on JavaScript to see Kevin's job photos.</p></noscript>
   </div>
 </section>
 
@@ -396,6 +413,14 @@ footer a{color:#fff}
 
 <footer>© <span id="yr">2027</span> Kevin's Got You Covered · Macomb County Handyman · <a href="tel:+15862757067">(586) 275-7067</a></footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="top"><button type="button" id="lb-x" aria-label="Close">&times;</button></div>
+  <figure><img id="lb-img" alt=""></figure>
+  <div class="cap" id="lb-cap"></div>
+  <button type="button" class="prev" id="lb-p" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="next" id="lb-n" aria-label="Next photo">&#8250;</button>
+</div>
+
 <div class="callbar" aria-label="Contact Kevin">
   <a class="c" href="tel:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
   <a class="t" href="sms:+15862757067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z"/></svg>Text</a>
@@ -419,6 +444,78 @@ $('qf').addEventListener('input',update);
 $('qf').addEventListener('change',update);
 $('qf').addEventListener('submit',e=>e.preventDefault());
 update();
+}
+</script>
+<script>
+/* Kevin's job photos. To add photos, put the files in the photos/ folder and add a line below.
+   Before and after:  {pair:['before-file.jpg','after-file.jpg'], cap:'What Kevin did', tags:['outdoor']},
+   Single photo:      {src:'file.jpg', alt:'What the photo shows', cap:'Short caption', tags:['indoor']},
+   Tags: 'outdoor' or 'indoor'. Pairs show under Before & After automatically. */
+const WORK=[
+  {pair:['yard-before.jpg','yard-after-fence-lawn.jpg'],alt:['Backyard before: bare dirt and dead grass','Backyard after: regraded with new lawn and a privacy fence'],cap:'Yard regraded, new lawn and privacy fence',tags:['outdoor']},
+  {pair:['hot-tub-pad-before.jpg','hot-tub-pad-after.jpg'],alt:['Hot tub pad frame with base panels laid','Hot tub sitting level on the finished pad'],cap:'Hot tub pad built and leveled',tags:['outdoor']},
+  {pair:['basement-floor-coating-in-progress.jpg','basement-floor-coating-done.jpg'],alt:['Basement floor mid-job, being cleaned and prepped','Basement floor finished with a gray coating'],cap:'Basement floor coating',tags:['indoor']},
+  {src:'garage-storage-build.jpg',alt:'Garage with overhead storage racks and metal shelving',cap:'Garage overhead storage and shelving',tags:['indoor']},
+  {src:'new-flooring.jpg',alt:'Room with new wood-look flooring',cap:'New flooring',tags:['indoor']},
+  {src:'backyard-deck.jpg',alt:'New wood deck behind a house',cap:'Backyard deck',tags:['outdoor']},
+  {src:'fence-and-deck.jpg',alt:'Wood privacy fence and deck corner over a green lawn',cap:'Fence and deck corner',tags:['outdoor']},
+  {src:'tree-planting.jpg',alt:'Young tree planted in a backyard',cap:'Tree planting',tags:['outdoor']},
+  {src:'kitchen-cabinets.jpg',alt:'Kitchen with white cabinets',cap:'Kitchen cabinets',tags:['indoor']},
+  {src:'shower-tile-niches.jpg',alt:'Tiled shower walls with two built-in shelf niches',cap:'Shower tile and built-in niches',tags:['indoor']},
+  {src:'door.jpg',alt:'Entry door with trim and a keypad deadbolt',cap:'Door, trim and smart lock',tags:['indoor']},
+  {src:'smart-lock.jpg',alt:'Keypad smart deadbolt and matching knob installed on a door',cap:'Smart lock installed',tags:['indoor']},
+  {src:'curtain-rod.jpg',alt:'Curtain rod hung level across a wide window',cap:'Curtain rod hung',tags:['indoor']}
+];
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P='photos/';
+const pairs=WORK.filter(w=>w.pair),singles=WORK.filter(w=>!w.pair);
+$('pairs').innerHTML=pairs.map((w,i)=>`<figure class="card pre" data-tags="${esc(w.tags.join(' '))} ba" data-i="${WORK.indexOf(w)}">
+  <div class="ba" style="--x:50%">
+    <img src="${P+esc(w.pair[1])}" alt="${esc((w.alt||[])[1]||'After: '+w.cap)}" loading="lazy" decoding="async">
+    <img class="bef" src="${P+esc(w.pair[0])}" alt="${esc((w.alt||[])[0]||'Before: '+w.cap)}" loading="lazy" decoding="async">
+    <span class="tag b">Before</span><span class="tag a">After</span>
+    <span class="line"></span><span class="knob" aria-hidden="true">&#8596;</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: ${esc(w.cap)}">
+  </div>
+  <figcaption><span>${esc(w.cap)}</span><button type="button" class="zoom">View larger</button></figcaption>
+</figure>`).join('');
+$('gallery').innerHTML=singles.map(w=>`<figure class="card pre" data-tags="${esc(w.tags.join(' '))}" data-i="${WORK.indexOf(w)}">
+  <button type="button" class="shot" aria-label="View larger: ${esc(w.cap)}"><img src="${P+esc(w.src)}" alt="${esc(w.alt||w.cap)}" loading="lazy" decoding="async"></button>
+  <figcaption><span>${esc(w.cap)}</span></figcaption>
+</figure>`).join('');
+for(const r of document.querySelectorAll('.ba input'))r.addEventListener('input',e=>e.target.parentNode.style.setProperty('--x',e.target.value+'%'));
+/* filters */
+let filter='all';
+const cards=()=>[...document.querySelectorAll('#work .card')];
+for(const b of document.querySelectorAll('.chips button'))b.addEventListener('click',()=>{
+  filter=b.dataset.f;
+  for(const o of document.querySelectorAll('.chips button'))o.setAttribute('aria-pressed',String(o===b));
+  for(const c of cards())c.hidden=!(filter==='all'||c.dataset.tags.split(' ').includes(filter));
+});
+/* fade in */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}},{rootMargin:'0px 0px -5% 0px'});
+  for(const c of cards())io.observe(c);
+}else for(const c of cards())c.classList.remove('pre');
+/* lightbox */
+let list=[],at=0,last=null;
+const build=()=>{list=[];for(const c of cards()){if(c.hidden)continue;const w=WORK[+c.dataset.i];
+  if(w.pair){list.push({src:P+w.pair[0],alt:(w.alt||[])[0]||'',cap:'Before: '+w.cap,i:+c.dataset.i});list.push({src:P+w.pair[1],alt:(w.alt||[])[1]||'',cap:'After: '+w.cap,i:+c.dataset.i})}
+  else list.push({src:P+w.src,alt:w.alt||w.cap,cap:w.cap,i:+c.dataset.i});}};
+const show=()=>{const it=list[at];$('lb-img').src=it.src;$('lb-img').alt=it.alt;$('lb-cap').textContent=it.cap+'  ('+(at+1)+' of '+list.length+')'};
+const open=(i,el)=>{build();at=Math.max(0,list.findIndex(x=>x.i===i));last=el;$('lb').hidden=false;document.body.style.overflow='hidden';show();$('lb-x').focus()};
+const close=()=>{$('lb').hidden=true;document.body.style.overflow='';if(last)last.focus()};
+const step=d=>{at=(at+d+list.length)%list.length;show()};
+document.getElementById('work').addEventListener('click',e=>{const b=e.target.closest('.shot,.zoom');if(!b)return;open(+b.closest('.card').dataset.i,b)});
+$('lb-x').addEventListener('click',close);$('lb-p').addEventListener('click',()=>step(-1));$('lb-n').addEventListener('click',()=>step(1));
+$('lb').addEventListener('click',e=>{if(e.target===$('lb')||e.target.tagName==='FIGURE')close()});
+document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key==='Tab'){const f=[$('lb-x'),$('lb-p'),$('lb-n')],k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)step(dx<0?1:-1)});
 }
 </script>
 </body>
