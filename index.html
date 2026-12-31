@@ -509,7 +509,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .faq-k{display:flex;align-items:center;gap:10px;font-weight:900;margin:0 0 8px}.faq-k img{border-radius:50%;border:3px solid var(--red);background:#ffd84d}
 .faq details{border-top:1px solid var(--line);padding:8px 0}.faq summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .faq details p{margin:4px 0 6px}
-.how{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 14px;padding-left:20px;font-weight:700;color:var(--muted)}
+.how{display:grid;gap:4px;margin:8px 0 14px;padding-left:22px;font-weight:700;color:var(--muted)}
 
 .thread{display:grid;gap:10px;margin:0 0 14px}.qa{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .qa-q{font-weight:800;margin:0}.qa-m{margin:2px 0 6px;font-size:13px;color:var(--muted)}.qa p:last-child{margin:0}
@@ -517,7 +517,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .askf label{display:grid;gap:4px;font-weight:700}
 .askf input,.askf textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
 .askf .btn{justify-self:start}
-.ask-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ask-top .talk{margin:0}.ask-top>div{flex:1 1 260px}
+.ask-top{display:flex;gap:16px;align-items:center}.ask-top .talk{float:none;flex:0 0 auto;margin:30px 0 0}.ask-top>div{flex:1 1 auto;min-width:0}
 .askbig{max-width:none;border:3px solid var(--red);background:var(--soft);margin:14px 0 6px}
 .askbig .askq{font-size:20px;font-weight:900;color:var(--red)}
 .askbig textarea{font-size:17px;min-height:96px}
@@ -927,11 +927,11 @@ document.documentElement.classList.add("js")
 <section class="band" aria-labelledby="com-h">
   <div class="wrap">
     <div class="ask-top">
-    <figure class="talk" data-lines="[&quot;Ask your fix-it question here.&quot;, &quot;Neighbors helping neighbors.&quot;, &quot;Got a tip? Share it with the rest.&quot;, &quot;Pros with spare time, jump in.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Ask your fix-it question here.</figcaption></figure>
       <div>
       <h2 id="com-h" tabindex="-1">Ask a Pro · Neighbors helping neighbors</h2>
       <p class="sub">Got a fix-it question? Ask Kevin. He answers right here on the page, free, so the whole neighborhood can learn.</p>
       </div>
+      <figure class="talk" data-lines="[&quot;Ask me anything about your house.&quot;, &quot;I answer right here, free.&quot;, &quot;Need a hand? Call or text me.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Ask me anything about your house.</figcaption></figure>
     </div>
     <form class="askf askbig" id="ask-form">
       <label class="askq">Ask a question<textarea name="q" rows="3" required maxlength="1500" placeholder="Example: My bathroom door won't latch. What do I do?"></textarea></label>
