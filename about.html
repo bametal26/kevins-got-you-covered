@@ -618,7 +618,7 @@ details.qa.need{border-color:#e8b800}
 .safety{background:var(--soft)}
 .calcp{display:flex;gap:18px;align-items:center}.calcp img{width:84px;height:84px;border-radius:20px;flex:0 0 auto;border:3px solid var(--red)}.calcp p{margin:6px 0 12px}@media(max-width:520px){.calcp{align-items:flex-start}.calcp img{width:64px;height:64px}}
 .sexmap{padding-block:clamp(22px,3vw,36px);background:var(--soft)}
-.smap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.smap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
 .smap-map{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit;border:3px solid var(--red);border-radius:18px;padding:12px;background:var(--bg)}
 .smap-map:hover{box-shadow:0 6px 20px rgba(0,0,0,.15)}.smap-map svg{width:100%;max-width:190px;height:auto}
 .smap-co{fill:#f3d9d6;stroke:#b3261e;stroke-width:4;stroke-linejoin:round}.smap-lake{fill:#cfe3f5}
@@ -633,6 +633,7 @@ details.qa.need{border-color:#e8b800}
 .hubs{padding-block:clamp(22px,3vw,36px)}.hub-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:18px}
 .hub{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--soft);text-decoration:none;color:var(--ink)}.hub:hover{border-color:var(--red)}
 .hub b{font-size:21px;font-weight:900}.hub span:not(.hub-eye){color:var(--muted)}.hub-eye{font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.smap-live{margin:0;border:3px solid var(--red);border-radius:18px;overflow:hidden;background:var(--bg)}.smap-live iframe{display:block;width:100%;aspect-ratio:1/1;border:0}.smap-live figcaption{font-size:13px;color:var(--muted);padding:8px 12px}.smap{margin:6px 0 22px}.smap-txt h3{font-size:clamp(22px,2.6vw,30px);margin:0 0 10px}
 .safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
 .safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
 .safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -949,28 +950,22 @@ document.documentElement.classList.add("js")
     <p class="mn-salv"><a class="btn red" href="/community">See deals your neighbors found</a></p>
   </div>
 </section>
-<section class="band sexmap" id="offender-check" aria-labelledby="sexmap-h">
-  <div class="wrap smap">
-    <a class="smap-map" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener" aria-label="Tap to see the official Macomb County map on the Michigan State Police site">
-      <svg viewBox="0 0 220 260" role="img" aria-hidden="true"><path class="smap-lake" d="M150 150 C175 150 200 165 220 175 L220 260 L150 260 C152 232 160 215 172 205 C160 195 148 178 150 150Z"/><path class="smap-co" d="M18 10 H196 V118 C188 126 178 128 170 136 C158 140 150 148 150 160 C150 180 160 194 168 206 C156 214 148 230 146 250 H18 Z"/><text x="82" y="120" text-anchor="middle" class="smap-t">MACOMB</text><text x="82" y="142" text-anchor="middle" class="smap-t">COUNTY</text><text x="196" y="232" text-anchor="middle" class="smap-w">Lake</text><text x="196" y="246" text-anchor="middle" class="smap-w">St. Clair</text></svg>
-      <span class="smap-tap">Tap to see the official Macomb County map</span>
-    </a>
-    <div class="smap-txt">
-      <p class="safe-eye">Family safety</p>
-      <h2 id="sexmap-h">Check sex offenders near you</h2>
-      <p>The Michigan State Police keep the official list and map. To see all of Macomb County, type <b>Macomb</b> in the <b>County</b> box under <b>Search the Registry</b> and tap Search. For a map around your house, use <b>See a Neighborhood Map</b>: type your address, pick how far around it to look, and tap Search.</p>
-      <p><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">Check sex offenders near you</a></p>
-      <p class="smap-small">Near a state line? Use the <a href="https://www.nsopw.gov/" target="_blank" rel="noopener">national search (NSOPW)</a>. Report numbers are in the Family safety box further down this page. The State Police say not to use the registry to harass anyone.</p>
-    </div>
-  </div>
-</section>
 <section class="band safety" id="family-safety" aria-labelledby="safe-h">
   <div class="wrap">
     <div class="safe-top"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="84" height="84" loading="lazy" decoding="async"><div><p class="safe-eye">Family safety</p><h2 id="safe-h">Know who's near your home and school</h2><p class="safe-k">"I've lived in Mount Clemens my whole life, and these are the families I work for. Keeping our kids safe matters to me." · Kevin</p></div></div>
+    <div class="smap" id="offender-check">
+      <figure class="smap-live">
+        <iframe title="Live map of Macomb County" src="https://www.openstreetmap.org/export/embed.html?bbox=-83.12%2C42.44%2C-82.70%2C42.90&amp;layer=mapnik" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <figcaption>Live map of Macomb County. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</figcaption>
+      </figure>
+      <div class="smap-txt">
+        <h3 id="sexmap-h">Check sex offenders near you</h3>
+        <p>The Michigan State Police keep the official list and map. To see all of Macomb County, type <b>Macomb</b> in the <b>County</b> box under <b>Search the Registry</b> and tap Search. For a map around your house, use <b>See a Neighborhood Map</b>: type your address, pick how far around it to look, and tap Search.</p>
+        <p><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">See sex offenders on the official State Police map</a></p>
+        <p class="smap-small">Near a state line? Use the <a href="https://www.nsopw.gov/" target="_blank" rel="noopener">national search (NSOPW)</a>. The State Police say registry information must not be used to unlawfully injure, harass, or commit a crime against anyone named in it.</p>
+      </div>
+    </div>
     <div class="safe-grid">
-      <div class="safe-card"><h3>Look up registered offenders</h3><p>Type an address to see registered sex offenders nearby, with names and addresses, straight from the official registry. It's kept up to date there.</p>
-        <div class="safe-btns"><a class="btn red" href="https://mspsor.com/" target="_blank" rel="noopener">Michigan registry (State Police)</a><a class="btn ghost" href="https://www.nsopw.gov/" target="_blank" rel="noopener">National registry (U.S. DOJ)</a></div>
-        <p class="safe-note">The Michigan State Police say registry information must not be used to unlawfully injure, harass, or commit a crime against anyone named in it.</p></div>
       <div class="safe-card"><h3>See something? Report it</h3><p>Call the people trained to handle it. Please don't confront anyone yourself, and don't post accusations on this site.</p>
         <ul class="safe-calls">
           <li><a href="tel:911"><b>911</b><span>Danger right now</span></a></li>
