@@ -2,7 +2,7 @@
    Put <div id="kgyc-nav"></div><script src="/nav.js"></script> right after <body>. The page list comes from build_pages.py. */
 (function(){
 'use strict';
-var LINKS=[["/", "Home"], ["/services", "Services"], ["/our-work", "Our work"], ["/real-cost", "Real cost"], ["/deals", "Deals & Safety"], ["/community", "Community"], ["/ask-a-pro", "Ask a Pro"], ["/jobs", "Jobs"], ["/calculator", "Calculator"], ["/send-photos", "Send photos"], ["/about", "About"]];
+var LINKS=[["/", "Home", 1], ["/services", "Services", 1], ["/our-work", "Our work", 1], ["/real-cost", "Real cost", 0], ["/deals", "Deals & Safety", 1], ["/community", "Community", 1], ["/ask-a-pro", "Ask a Pro", 0], ["/jobs", "Jobs", 0], ["/calculator", "Calculator", 1], ["/send-photos", "Send photos", 0], ["/about", "About", 1]];
 var host=document.getElementById('kgyc-nav');if(!host)return;
 var css='.kn-top,.kn-menu{text-align:left}.kn-top{position:sticky;top:0;z-index:40;background:#b3261e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(4vw,14px) 10px;font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'+
 '.kn-l{display:flex;align-items:center;gap:10px;min-width:0}'+
@@ -12,7 +12,7 @@ var css='.kn-top,.kn-menu{text-align:left}.kn-top{position:sticky;top:0;z-index:
 '.kn-logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;text-decoration:none;color:#fff;min-width:0}.kn-logo svg{width:32px;height:32px;flex:none}.kn-logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
 '.kn-links{display:flex;gap:2px;font-weight:700;font-size:15px}.kn-links a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:10px;white-space:nowrap}.kn-links a:hover{background:rgba(255,255,255,.16)}.kn-links a[aria-current=page]{background:#fff;color:#b3261e}'+
 '.kn-call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#b3261e;font-weight:900;text-decoration:none;white-space:nowrap;flex:0 0 auto}.kn-call svg{width:20px;height:20px}'+
-'@media(max-width:1640px){.kn-links{display:none}}@media(max-width:560px){.kn-call span{display:none}.kn-call{width:48px;padding:0;justify-content:center;border-radius:12px}}'+
+'@media(max-width:1360px){.kn-links{display:none}}@media(max-width:560px){.kn-call span{display:none}.kn-call{width:48px;padding:0;justify-content:center;border-radius:12px}}'+
 '.kn-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}'+
 '.kn-menu{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);background:var(--bg,#fff);color:var(--ink,#1c1c1c);z-index:61;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:8px 0 28px rgba(0,0,0,.3);overflow-y:auto;animation:knin .25s ease;padding-left:18px;padding-right:18px;box-sizing:border-box;font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'+
 '@keyframes knin{from{transform:translateX(-100%)}to{transform:none}}@media(prefers-reduced-motion:reduce){.kn-menu{animation:none}.kn-btn span{transition:none}}'+
@@ -30,7 +30,7 @@ function items(cls){return LINKS.map(function(l){return '<a href="'+l[0]+'"'+(cu
 var phone='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 host.innerHTML='<nav class="kn-top" aria-label="Main"><div class="kn-l"><button type="button" class="kn-btn" aria-expanded="false" aria-controls="kn-menu" aria-label="Open menu"><span></span><span></span><span></span></button>'+
  '<a class="kn-logo" href="/" aria-label="Kevin\'s Got You Covered, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg><span>Kevin\'s Got You Covered</span></a></div>'+
- '<div class="kn-links">'+items().join('')+'</div>'+
+ '<div class="kn-links">'+LINKS.filter(function(l){return l[2]}).map(function(l){return '<a href="'+l[0]+'"'+(cur(l[0])?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'</div>'+
  '<a class="kn-call" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067">'+phone+'<span>(586) 275-7067</span></a></nav>'+
  '<div class="kn-shade" hidden></div><div class="kn-menu" id="kn-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="kn-head"><b>Menu</b><button type="button" class="kn-x" aria-label="Close menu">×</button></div>'+
  '<ul>'+items().map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>'+
