@@ -480,6 +480,10 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .toon svg.scene.out{opacity:0}
 .scene.paused *{animation-play-state:paused!important}
 @media(max-width:760px){.toon-cap{font-size:11px}.toon-btn{width:30px;height:30px;font-size:11px}}
+.kvid{margin:0;width:100%;max-width:560px;justify-self:center}
+.kvid-box{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#ffd84d 0,#ffb347 30%,#8f1d17 75%);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.kvid-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px}
+.kvid-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -545,7 +549,14 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <p class="proud"><span class="flag" role="img" aria-label="American flag"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i></span>Proudly serving Macomb County · Locally owned</p>
     <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span><span>No markup on materials</span></div>
   </div>
-  <figure class="toon big" data-toon="bench"><svg class="scene s-bench" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin catching falling boards and drilling them into a bench"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+  <figure class="kvid" id="kvid">
+    <div class="kvid-box"><img class="kvid-poster" src="photos/cartoon-kevin-superhero.png" alt="Cartoon Kevin in a red cape, holding a drill and a level in front of a house" width="160" height="199"><video class="kvid-v" muted playsinline preload="none" aria-label="Cartoon Kevin fixing one project after another" hidden></video></div>
+    <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered</span><button type="button" class="toon-btn" id="kvid-btn" aria-label="Pause the video" hidden>❚❚</button></div>
+  </figure>
+</header>
+<section class="band save" id="why" aria-labelledby="save-h">
+  <div class="wrap">
+    <figure class="toon" data-toon="bench"><svg class="scene s-bench" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin catching falling boards and drilling them into a bench"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
 <rect class="bl1" x="124" y="146" width="10" height="40" fill="#9a6a3a" stroke="#1c1c1c" stroke-width="2.5"/>
 <rect class="bl2" x="186" y="146" width="10" height="40" fill="#9a6a3a" stroke="#1c1c1c" stroke-width="2.5"/>
 <g class="btop"><rect x="114" y="136" width="92" height="11" rx="2" fill="#c99a62" stroke="#1c1c1c" stroke-width="2.5"/><path d="M122 141h76" stroke="#9a6a3a" stroke-width="1.5"/></g>
@@ -553,9 +564,6 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <g class="du1"><circle cx="134" cy="132" r="3" fill="#e8d3b0"/><circle cx="140" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="129" cy="128" r="2" fill="#e8d3b0"/></g><g class="du2"><circle cx="196" cy="132" r="3" fill="#e8d3b0"/><circle cx="202" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="191" cy="128" r="2" fill="#e8d3b0"/></g>
 <g transform="translate(6 12)"><g class="kv"><use href="#kev"/><g class="drillgrp"><g class=""><path d="M76 82 L98 92" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L98 92" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="98" cy="92" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><g class="jit"><rect x="94" y="90" width="14" height="22" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="96" y="112" width="10" height="7" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M101 119v9" stroke="#1c1c1c" stroke-width="2.5"/><rect x="97" y="94" width="3" height="10" rx="1" fill="#ffd84d" stroke="none"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
 <g class="spark"><path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
-</header>
-<section class="band save" id="why" aria-labelledby="save-h">
-  <div class="wrap">
     <div class="meet"><img src="photos/kevin-headshot.jpg" alt="Kevin" width="96" height="96" loading="lazy" decoding="async"><div><p class="meet-k">Meet Kevin</p><h2 id="save-h">Why people call Kevin</h2></div></div>
     <p class="sub">Kevin isn't a big company with a sales team. He's the guy who knows how to get it done and how to keep it from costing you a fortune.</p>
     <div class="grid4">
@@ -1290,6 +1298,27 @@ for(const f of figs){
 }
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(fig!==e.target)start(e.target)}else if(fig===e.target)stop()}},{threshold:.35});figs.forEach(f=>io.observe(f))}
 else if(figs[0])start(figs[0]);
+}
+</script>
+<script>
+/* Cartoon Kevin videos on Home. Add a clip = add one line: {src:'video/name.mp4',cap:'What he is doing'}.
+   Clips play in order, then loop back to the first. With no clips, the still picture shows. */
+const KEVIN_CLIPS=[
+];
+{
+const v=document.querySelector('#kvid video'),poster=document.querySelector('#kvid .kvid-poster'),btn=document.getElementById('kvid-btn'),cap=document.getElementById('kvid-cap');
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+if(v&&KEVIN_CLIPS.length){
+  let i=0,paused=rm.matches,inView=true;
+  const load=n=>{i=(n+KEVIN_CLIPS.length)%KEVIN_CLIPS.length;v.src=KEVIN_CLIPS[i].src;cap.textContent=KEVIN_CLIPS[i].cap||"Kevin's Got You Covered";if(!paused&&inView)v.play().catch(()=>{paused=true;setBtn()})};
+  const setBtn=()=>{btn.textContent=paused?'▶':'❚❚';btn.setAttribute('aria-label',paused?'Play the video':'Pause the video')};
+  v.hidden=false;btn.hidden=false;v.preload='auto';v.poster=poster.getAttribute('src');poster.hidden=true;
+  v.addEventListener('ended',()=>load(i+1));
+  v.addEventListener('error',()=>{if(KEVIN_CLIPS.length>1)load(i+1);else{v.hidden=true;poster.hidden=false;btn.hidden=true}});
+  btn.addEventListener('click',()=>{paused=!paused;setBtn();if(paused)v.pause();else v.play().catch(()=>{})});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(!inView)v.pause();else if(!paused)v.play().catch(()=>{})},{threshold:.3}).observe(v);
+  setBtn();load(0);
+}
 }
 </script>
 </body>

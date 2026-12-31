@@ -52,3 +52,11 @@ Uses Cusdis comments. Steps:
 3. In index.html, search `CUSDIS_APP_ID='CUSDIS_APP_ID'` and paste the App ID in place of the second `CUSDIS_APP_ID`.
 The tab has 9 topic rooms (Windows & Doors, Floors, and so on). Each room opens room.html in a frame with its own Cusdis thread (page id community-<room>). Links like #community/windows open a room.
 Until the App ID is set, each room says "This room opens soon" with a Text Kevin link. Approve or delete posts in the Cusdis dashboard.
+
+## Cartoon Kevin videos (Home tab)
+
+The top of the Home tab has a video player. Clips play in order, then loop back to the first.
+1. Put the MP4 in a `video/` folder (keep it small, no sound).
+2. In index.html, search `const KEVIN_CLIPS=[` and add one line per clip:
+   `{src:'video/kevin-tv-mount.mp4',cap:'Mounting a TV'},`
+With no clips, the still picture `photos/cartoon-kevin-superhero.png` shows.
