@@ -590,6 +590,8 @@ details.qa summary{cursor:pointer;list-style:none;display:grid;gap:4px}details.q
 .bg-box h3 svg{width:22px;height:22px;flex:0 0 22px}
 .bg-box h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:19px;color:var(--red)}
 .bg-box ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.why .bg-box li{display:list-item;grid-template-columns:none;padding:0;margin:0}
+.why .bg-box li b{display:inline;margin:0}
 .qa-empty{color:var(--muted)}
 
 </style>
@@ -1030,7 +1032,7 @@ document.documentElement.classList.add("js")
         <li><span class="check" aria-hidden="true">✓</span><span><b>Local</b>Born and raised in Mount Clemens, and working for neighbors all over Macomb County.</span></li>
       </ul>
       <div class="bg-box"><h3><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4L10.6 6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Kevin's background</h3>
-        <ul><li><b>Born and raised in Mount Clemens.</b> He's lived there his whole life.</li><li><b>25 years at American Axle</b> as a repair machinist.</li><li><b>15 years at The Salvation Army.</b></li></ul></div>
+        <ul><li><b>Born and raised in Mount Clemens.</b> He's lived there his whole life.</li><li><b>25 years at American Axle</b> as a repair machinist.</li><li><b>15 years at The Salvation Army</b> as Maintenance Manager.</li></ul></div>
     </div>
     <figure class="kevin-photo"><img src="photos/kevin-on-the-job.jpg" alt="Kevin rolling a gray coating onto a basement floor" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>Kevin on the job: coating a basement floor</figcaption></figure>
   </div>
@@ -1671,7 +1673,7 @@ var MONEY_NEWS={
     {t:'Michigan 2-1-1: call or text 2-1-1',url:'https://mi211.org/',d:'Free, confidential help finding food, rent and utility help.'}
   ],
   movers:[],
-  salvation:{show:true,t:'Kevin spent 15 years working with The Salvation Army. If you can, support your local corps.',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/'}
+  salvation:{show:true,t:'Kevin spent 15 years as Maintenance Manager at The Salvation Army. If you can, support your local corps.',url:'https://www.salvationarmyusa.org/mi/mount-clemens/church-st-corps/'}
 };
 {
 const N=MONEY_NEWS,$=id=>document.getElementById(id),mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
