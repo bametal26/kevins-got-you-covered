@@ -369,10 +369,134 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .back{margin:0 0 12px}
 #room-h:focus{outline:none}
 .room-frame{display:block;width:100%;min-height:420px;border:0;background:transparent}
+.toon{margin:0 0 10px 16px;float:right;width:200px}
+.toon.big{float:none;margin:0;width:100%;max-width:440px;justify-self:center}
+.toon svg{width:100%;height:auto;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scene .bg{fill:#fbf7f1;stroke:#e6ddd0;stroke-width:2}
+.hero .scene .bg{fill:#fff7ec;stroke:none}
+@media(max-width:760px){.toon{width:128px;margin:0 0 6px 10px}.toon.big{max-width:300px}}
+.scene *{transform-box:fill-box}
+/* resting state = last frame. .play runs the loops. */
+.s-paint .coat{transform-origin:0% 50%}
+.s-paint.play .coat{animation:pt-coat 3.4s 3 both}
+.s-paint.play .roller{animation:pt-roll 3.4s 3 both}
+@keyframes pt-coat{0%{transform:scaleX(0)}85%,100%{transform:scaleX(1)}}
+@keyframes pt-roll{0%{transform:translate(0,0)}10%{transform:translate(8px,90px)}20%{transform:translate(16px,0)}30%{transform:translate(24px,90px)}40%{transform:translate(32px,0)}50%{transform:translate(40px,90px)}60%{transform:translate(48px,0)}70%{transform:translate(56px,90px)}85%{transform:translate(64px,40px)}100%{transform:translate(0,0)}}
+.s-measure .tape{transform-origin:0% 50%}
+.s-measure.play .tape{animation:ms-tape 3s 3 both}
+.s-measure.play .k1{animation:ms-k 3s 3 both;animation-delay:0s}.s-measure.play .k2{animation:ms-k 3s 3 both;animation-delay:.25s}.s-measure.play .k3{animation:ms-k 3s 3 both;animation-delay:.5s}.s-measure.play .k4{animation:ms-k 3s 3 both;animation-delay:.75s}
+@keyframes ms-tape{0%,10%{transform:scaleX(0)}55%,85%{transform:scaleX(1)}92%{transform:scaleX(.96)}100%{transform:scaleX(1)}}
+@keyframes ms-k{0%,60%,100%{fill:#ffd84d}65%,72%{fill:#fff}}
+.s-photo .flash{opacity:0}
+.s-photo.play .flash{animation:ph-flash 2.6s 3 both}
+.s-photo.play .snap{animation:ph-snap 2.6s 3 both}
+@keyframes ph-flash{0%,40%{opacity:0}44%{opacity:1}56%,100%{opacity:0}}
+@keyframes ph-snap{0%,48%{opacity:0;transform:translateX(-40px) scale(.3)}62%{opacity:1;transform:translateX(4px) scale(1.05)}70%,100%{opacity:1;transform:none}}
+.s-chat.play .u1{animation:ct-1 3.6s 3 both}.s-chat.play .u2{animation:ct-2 3.6s 3 both}.s-chat.play .u3{animation:ct-3 3.6s 3 both}
+@keyframes ct-1{0%,8%{opacity:0;transform:scale(.3)}18%,100%{opacity:1;transform:none}}
+@keyframes ct-2{0%,36%{opacity:0;transform:scale(.3)}46%,100%{opacity:1;transform:none}}
+@keyframes ct-3{0%,64%{opacity:0;transform:scale(.3)}74%,100%{opacity:1;transform:none}}
+.s-wave .wavearm{transform-origin:0% 100%}
+.s-wave.play .wavearm{animation:wv-arm .7s 8 ease-in-out}
+.s-wave.play .lid{animation:wv-lid 2.8s 2 both;transform-origin:0% 100%}
+@keyframes wv-arm{50%{transform:rotate(-14deg)}}
+@keyframes wv-lid{0%,40%,100%{transform:none}55%,80%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){.scene.play *{animation:none!important}}
+
+.toon{position:relative}
+.replay{position:absolute;right:8px;bottom:8px;font:inherit;font-size:13px;font-weight:800;min-height:32px;padding:0 12px;border-radius:999px;border:2px solid #1c1c1c;background:#fff;color:#1c1c1c;cursor:pointer;opacity:.9}
+.replay:hover{opacity:1;background:#ffd84d}
+.toon.big .replay{bottom:12px;right:12px}
+@keyframes drop{0%{opacity:0;transform:translateY(-150px)}10%{opacity:1}70%{transform:translateY(0)}82%{transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes jit{50%{transform:translate(1.4px,-1px)}}
+.scene .drillgrp,.scene .du1,.scene .du2,.scene .lvl,.scene .restarm,.scene .reach,.scene .mk{opacity:0}
+.scene .thumb{opacity:1}
+/* bench: 8s */
+.s-bench.play .bl1{animation:drop 1.2s ease-in both}
+.s-bench.play .bl2{animation:drop 1.2s .5s ease-in both}
+.s-bench.play .btop{animation:drop 1.3s 1.1s ease-in both}
+.s-bench.play .kv{animation:bn-kv 8s both}
+.s-bench.play .drillgrp{animation:bn-drill 8s both}
+.s-bench.play .jit{animation:jit .12s 66 linear}
+.s-bench.play .thumb{animation:thumbon 8s both}
+.s-bench.play .sc1{animation:bn-s1 8s both}.s-bench.play .sc2{animation:bn-s2 8s both}
+.s-bench.play .du1{animation:bn-d1 8s both}.s-bench.play .du2{animation:bn-d2 8s both}
+.s-bench.play .spark{animation:sparkin 8s both;transform-origin:50% 50%}
+@keyframes bn-kv{0%,30%{transform:none}36%,55%{transform:translateX(22px)}62%,80%{transform:translateX(84px)}88%,100%{transform:none}}
+@keyframes bn-drill{0%,85%{opacity:1}88%,100%{opacity:0}}
+@keyframes thumbon{0%,86%{opacity:0}90%,100%{opacity:1}}
+@keyframes bn-s1{0%,50%{opacity:0}53%,100%{opacity:1}}
+@keyframes bn-s2{0%,75%{opacity:0}78%,100%{opacity:1}}
+@keyframes bn-d1{0%,38%{opacity:0;transform:none}42%{opacity:1}54%{opacity:0;transform:translate(8px,-10px)}100%{opacity:0}}
+@keyframes bn-d2{0%,64%{opacity:0;transform:none}68%{opacity:1}79%{opacity:0;transform:translate(8px,-10px)}100%{opacity:0}}
+@keyframes sparkin{0%,88%{opacity:0;transform:scale(.2) rotate(0)}94%{opacity:1;transform:scale(1.25) rotate(40deg)}100%{opacity:1;transform:none}}
+/* window: 8s */
+.s-window .shine{opacity:0}
+.s-window.play .frame{animation:wn-frame 8s both;transform-origin:50% 50%}
+.s-window.play .lvl{animation:wn-lvl 8s both}
+.s-window.play .bub{animation:wn-bub 8s both}
+.s-window.play .glass{animation:wn-glass 8s both}
+.s-window.play .shine{animation:wn-shine 8s both}
+.s-window.play .reach{animation:wn-reach 8s both}
+.s-window.play .restarm{animation:wn-rest 8s both}
+@keyframes wn-rest{0%,20%{opacity:1}24%,56%{opacity:0}60%,84%{opacity:1}88%,100%{opacity:0}}
+.s-window.play .thumb{animation:thumbon 8s both}
+.s-window.play .spark{animation:sparkin 8s both;transform-origin:50% 50%}
+@keyframes wn-frame{0%,6%{opacity:0;transform:translateY(-60px) rotate(-6deg)}16%{opacity:1;transform:translateY(0) rotate(-6deg)}30%{transform:rotate(-6deg)}50%,100%{opacity:1;transform:none}}
+@keyframes wn-lvl{0%,22%{opacity:0;transform:rotate(-6deg)}26%{opacity:1;transform:rotate(-6deg)}50%{opacity:1;transform:none}58%,100%{opacity:0;transform:none}}
+@keyframes wn-bub{0%,26%{transform:translateX(-5px)}50%,100%{transform:none}}
+@keyframes wn-reach{0%,20%{opacity:0}24%,56%{opacity:1}60%,100%{opacity:0}}
+@keyframes wn-glass{0%,60%{opacity:0;transform:translateX(90px)}74%,100%{opacity:1;transform:none}}
+@keyframes wn-shine{0%,78%{opacity:0;transform:translateX(-50px)}80%{opacity:.85}90%{opacity:.85;transform:translateX(70px)}92%,100%{opacity:0;transform:translateX(70px)}}
+/* tv: 9s */
+.s-tv.play .mk{animation:tv-mk 9s both}
+.s-tv.play .kv{animation:tv-kv 9s both}
+.s-tv.play .drillgrp{animation:tv-drill 9s both}
+.s-tv.play .jit{animation:jit .12s 36 linear}
+.s-tv.play .restarm{animation:tv-rest 9s both}
+.s-tv.play .thumb{animation:thumbon 9s both}
+.s-tv.play .du1{animation:tv-d1 9s both}.s-tv.play .du2{animation:tv-d2 9s both}
+.s-tv.play .h1{animation:tv-h1 9s both}.s-tv.play .h2{animation:tv-h2 9s both}
+.s-tv.play .brk{animation:tv-brk 9s both;transform-origin:50% 50%}
+.s-tv.play .tvset{animation:tv-set 9s both}
+.s-tv.play .on{animation:tv-on 9s both}
+.s-tv.play .spark{animation:sparkin 9s both;transform-origin:50% 50%}
+@keyframes tv-mk{0%,3%{opacity:0}8%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes tv-kv{0%,12%{transform:none}16%,26%{transform:translateX(10px)}30%,42%{transform:translateX(50px)}48%,100%{transform:none}}
+@keyframes tv-drill{0%,44%{opacity:1}47%,100%{opacity:0}}
+@keyframes tv-rest{0%,46%{opacity:0}48%,84%{opacity:1}86%,100%{opacity:0}}
+@keyframes tv-d1{0%,16%{opacity:0;transform:none}19%{opacity:1}27%{opacity:0;transform:translate(6px,-8px)}100%{opacity:0}}
+@keyframes tv-d2{0%,30%{opacity:0;transform:none}33%{opacity:1}42%{opacity:0;transform:translate(6px,-8px)}100%{opacity:0}}
+@keyframes tv-h1{0%,25%{opacity:0}27%,100%{opacity:1}}
+@keyframes tv-h2{0%,40%{opacity:0}42%,100%{opacity:1}}
+@keyframes tv-brk{0%,46%{opacity:0;transform:scale(.4)}54%,100%{opacity:1;transform:none}}
+@keyframes tv-set{0%,58%{opacity:0;transform:translateY(-70px)}66%{opacity:1;transform:translateY(0)}70%{transform:translateY(-6px)}74%,100%{opacity:1;transform:none}}
+@keyframes tv-on{0%,76%{opacity:0}84%,100%{opacity:1}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<g id="kev" stroke="#1c1c1c" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="38" cy="168" rx="12" ry="5" fill="#1c1c1c"/><ellipse cx="62" cy="168" rx="12" ry="5" fill="#1c1c1c"/>
+  <rect x="30" y="108" width="18" height="58" rx="5" fill="#2b2f36" stroke-width="2.5"/><rect x="52" y="108" width="18" height="58" rx="5" fill="#2b2f36" stroke-width="2.5"/>
+  <path d="M28 82 L20 104" stroke="#1c1c1c" stroke-width="12"/><path d="M28 82 L20 104" stroke="#f3c6a0" stroke-width="8"/><circle cx="19" cy="107" r="5.5" fill="#f3c6a0" stroke-width="2.5"/>
+  <path d="M26 62 Q50 54 74 62 L77 112 L23 112 Z" fill="#fff" stroke-width="3"/>
+  <path d="M28 62 L17 80 L28 85 L34 70 Z" fill="#fff" stroke-width="3"/>
+  <rect x="23" y="103" width="54" height="9" rx="2" fill="#b3261e" stroke-width="2.5"/><rect x="45" y="104" width="10" height="7" rx="1.5" fill="#ffd84d" stroke-width="2"/>
+  <rect x="44" y="48" width="12" height="11" fill="#f3c6a0" stroke-width="2.5"/>
+  <path d="M38 56 Q50 64 62 56" fill="none" stroke-width="2.5"/>
+  <ellipse cx="50" cy="34" rx="17" ry="20" fill="#f3c6a0" stroke-width="3"/>
+  <ellipse cx="33.5" cy="37" rx="3.5" ry="5" fill="#f3c6a0" stroke-width="2.5"/>
+  <path d="M33 33 C29 14 42 6 55 8 C69 10 73 22 68 31 C64 22 56 19 47 21 C41 22 36 27 34 33 Z" fill="#eef1f4" stroke-width="2.5"/>
+  <path d="M33 33 C29 42 30 51 36 55 C34 46 35 40 37 36 Z" fill="#eef1f4" stroke-width="2.5"/>
+  <path d="M44 14 C50 11 58 12 63 17 M40 19 C47 15 55 15 61 20" fill="none" stroke="#9aa3ab" stroke-width="1.6"/>
+  <rect x="39" y="30" width="10" height="7.5" rx="2.5" fill="#fff" fill-opacity=".35" stroke-width="2"/><rect x="53" y="30" width="10" height="7.5" rx="2.5" fill="#fff" fill-opacity=".35" stroke-width="2"/>
+  <path d="M49 33 L53 33" stroke-width="2"/>
+  <circle cx="44" cy="34" r="1.6" fill="#1c1c1c" stroke="none"/><circle cx="58" cy="34" r="1.6" fill="#1c1c1c" stroke="none"/>
+  <path d="M44 44 Q51 50 58 44" fill="none" stroke-width="2.5"/>
+  <path d="M72 62 L83 80 L72 85 L66 70 Z" fill="#fff" stroke-width="3"/>
+</g></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main" class="top">
@@ -413,29 +537,14 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <p class="proud"><span class="flag" role="img" aria-label="American flag"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i></span>Proudly serving Macomb County · Locally owned</p>
     <div class="badges"><span>Open 24/7</span><span>Price before work starts</span><span>Small jobs welcome</span><span>No markup on materials</span></div>
   </div>
-  <svg class="art" viewBox="0 0 520 400" role="img" aria-label="Drawing of a house with a ladder, a toolbox and tools">
-    <defs>
-      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf7f1"/><stop offset="1" stop-color="#ece4d8"/></linearGradient>
-    </defs>
-    <circle cx="420" cy="80" r="46" fill="#ffd84d" opacity=".9"/>
-    <rect x="0" y="330" width="520" height="70" fill="#8f1d17"/>
-    <ellipse cx="250" cy="334" rx="210" ry="12" fill="#000" opacity=".18"/>
-    <path d="M90 190 250 70 410 190Z" fill="#2b2b2b"/>
-    <path d="M250 70 410 190h-30L250 92Z" fill="#000" opacity=".25"/>
-    <rect x="115" y="185" width="270" height="148" fill="url(#wall)"/>
-    <rect x="300" y="185" width="85" height="148" fill="#000" opacity=".06"/>
-    <path d="M78 196 250 64 422 196" fill="none" stroke="#ffd84d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="315" y="98" width="30" height="50" fill="#3a3a3a"/>
-    <rect x="220" y="245" width="60" height="88" rx="4" fill="#1f5fa0"/>
-    <rect x="226" y="252" width="48" height="34" rx="2" fill="#2f74bb"/>
-    <circle cx="268" cy="292" r="4" fill="#ffd84d"/>
-    <g fill="#bfe0f5" stroke="#2b2b2b" stroke-width="5"><rect x="140" y="215" width="58" height="50"/><rect x="305" y="215" width="58" height="50"/></g>
-    <path d="M169 215v50M140 240h58M334 215v50M305 240h58" stroke="#2b2b2b" stroke-width="4"/>
-    <g stroke="#c9c2b6" stroke-width="7" stroke-linecap="round"><path d="M410 330 368 150M450 330 408 150"/><path d="M402 300h40M395 270h40M388 240h40M381 210h40M374 180h40" stroke-width="5"/></g>
-    <g transform="translate(70 272)"><path d="M22 6h50" stroke="#2b2b2b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 6v12M68 6v12" stroke="#2b2b2b" stroke-width="6"/><rect x="0" y="16" width="94" height="46" rx="6" fill="#ffd84d"/><rect x="0" y="16" width="94" height="13" rx="4" fill="#e3b92c"/><rect x="40" y="25" width="14" height="10" rx="2" fill="#2b2b2b"/></g>
-    <g transform="translate(180 318) rotate(-12)"><rect x="0" y="0" width="62" height="9" rx="4" fill="#9a6a3a"/><path d="M58 -10h16v28H58z" fill="#3a3a3a"/><path d="M74 -10c8 2 12 6 12 12h-12z" fill="#3a3a3a"/></g>
-    <g transform="translate(300 322) rotate(8)"><rect x="0" y="0" width="64" height="9" rx="4" fill="#8e9aa6"/><path d="M62 -6a12 12 0 1 1 0 21l6-6v-9z" fill="#8e9aa6"/></g>
-  </svg>
+  <figure class="toon big" data-toon="bench"><svg class="scene s-bench" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin catching falling boards and drilling them into a bench"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<rect class="bl1" x="124" y="146" width="10" height="40" fill="#9a6a3a" stroke="#1c1c1c" stroke-width="2.5"/>
+<rect class="bl2" x="186" y="146" width="10" height="40" fill="#9a6a3a" stroke="#1c1c1c" stroke-width="2.5"/>
+<g class="btop"><rect x="114" y="136" width="92" height="11" rx="2" fill="#c99a62" stroke="#1c1c1c" stroke-width="2.5"/><path d="M122 141h76" stroke="#9a6a3a" stroke-width="1.5"/></g>
+<g class="sc1"><circle cx="129" cy="141" r="4" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M126 141h6" stroke="#1c1c1c" stroke-width="1.5"/></g><g class="sc2"><circle cx="191" cy="141" r="4" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M188 141h6" stroke="#1c1c1c" stroke-width="1.5"/></g>
+<g class="du1"><circle cx="134" cy="132" r="3" fill="#e8d3b0"/><circle cx="140" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="129" cy="128" r="2" fill="#e8d3b0"/></g><g class="du2"><circle cx="196" cy="132" r="3" fill="#e8d3b0"/><circle cx="202" cy="126" r="2.3" fill="#e8d3b0"/><circle cx="191" cy="128" r="2" fill="#e8d3b0"/></g>
+<g transform="translate(6 12)"><g class="kv"><use href="#kev"/><g class="drillgrp"><g class=""><path d="M76 82 L98 92" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L98 92" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="98" cy="92" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><g class="jit"><rect x="94" y="90" width="14" height="22" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="96" y="112" width="10" height="7" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M101 119v9" stroke="#1c1c1c" stroke-width="2.5"/><rect x="97" y="94" width="3" height="10" rx="1" fill="#ffd84d" stroke="none"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
+<g class="spark"><path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
 </header>
 <section class="band save" id="why" aria-labelledby="save-h">
   <div class="wrap">
@@ -453,6 +562,16 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <div class="view" id="v-services" data-view="v-services" aria-label="Services">
 <section class="band" id="services" aria-labelledby="svc-h">
   <div class="wrap">
+    <figure class="toon" data-toon="window"><svg class="scene s-window" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin installing a window, leveling it and sliding in the glass"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<defs><clipPath id="winclip"><rect x="124" y="52" width="60" height="72"/></clipPath></defs>
+<rect x="96" y="20" width="116" height="166" fill="#ece4d8" stroke="#1c1c1c" stroke-width="2.5"/><path d="M96 40h116M96 150h116M96 168h116" stroke="#d9d3c9" stroke-width="2"/>
+<rect x="122" y="50" width="64" height="76" fill="#3b3b3b"/>
+<g class="glass"><rect x="124" y="52" width="60" height="72" fill="#bfe0f5"/><path d="M154 52v72M124 88h60" stroke="#fff" stroke-width="4"/></g>
+<g clip-path="url(#winclip)"><path class="shine" d="M110 130 L140 40 L152 40 L122 130 Z" fill="#fff" opacity=".85"/></g>
+<g class="frame"><rect x="119" y="47" width="70" height="82" fill="none" stroke="#fff" stroke-width="7"/><rect x="115.5" y="43.5" width="77" height="89" fill="none" stroke="#1c1c1c" stroke-width="2"/><rect x="122.5" y="50.5" width="63" height="75" fill="none" stroke="#1c1c1c" stroke-width="2"/></g>
+<g class="lvl"><rect x="126" y="30" width="56" height="9" rx="2" fill="#ffd84d" stroke="#1c1c1c" stroke-width="2"/><rect x="148" y="32" width="12" height="5" rx="2.5" fill="#c9f0c0" stroke="#1c1c1c" stroke-width="1.2"/><circle class="bub" cx="154" cy="34.5" r="1.8" fill="#fff" stroke="#1c1c1c" stroke-width=".8"/></g>
+<g transform="translate(0 12)"><g class="kv"><use href="#kev"/><g class="restarm"><g class=""><path d="M76 82 L84 106" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L84 106" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="106" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="reach"><g class=""><path d="M76 82 L108 30" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L108 30" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="108" cy="30" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
+<g class="spark"><path d="M196 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
     <h2 id="svc-h">Handyman services in Macomb County</h2>
     <p class="sub">Book one job or hand Kevin the whole honey-do list. Every job gets a clear price before any work starts.</p>
     <div class="chips" id="svc-chips" role="group" aria-label="Show services">
@@ -498,6 +617,17 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <div class="view" id="v-work" data-view="v-work" aria-label="Our work">
 <section class="band" id="work" aria-labelledby="work-h">
   <div class="wrap">
+    <figure class="toon" data-toon="tv"><svg class="scene s-tv" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin mounting a TV from start to finish"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<rect x="86" y="16" width="126" height="170" fill="#f4f1ec" stroke="#1c1c1c" stroke-width="2.5"/>
+<g class="mk"><path d="M133 67l6 6M139 67l-6 6M173 67l6 6M179 67l-6 6" stroke="#b3261e" stroke-width="2"/></g>
+<circle class="h1" cx="136" cy="70" r="2.6" fill="#1c1c1c"/><circle class="h2" cx="176" cy="70" r="2.6" fill="#1c1c1c"/>
+<g class="brk"><rect x="128" y="62" width="56" height="18" rx="2" fill="#5f6b76" stroke="#1c1c1c" stroke-width="2"/><path d="M134 66v10M178 66v10" stroke="#ffd84d" stroke-width="3"/></g>
+<g class="tvset"><rect x="104" y="40" width="104" height="62" rx="4" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="2.5"/><rect x="109" y="45" width="94" height="52" fill="#2b2f36"/>
+ <g class="on"><rect x="109" y="45" width="94" height="52" fill="#7fb2e6"/><circle cx="186" cy="58" r="6" fill="#ffd84d"/><path d="M109 97 C130 76 150 82 168 90 C182 84 194 86 203 92 V97 Z" fill="#3f7d3a"/></g>
+ <rect x="150" y="102" width="12" height="4" fill="#1c1c1c"/></g>
+<g class="du1"><circle cx="140" cy="64" r="3" fill="#e8d3b0"/><circle cx="146" cy="58" r="2.3" fill="#e8d3b0"/><circle cx="135" cy="60" r="2" fill="#e8d3b0"/></g><g class="du2"><circle cx="180" cy="64" r="3" fill="#e8d3b0"/><circle cx="186" cy="58" r="2.3" fill="#e8d3b0"/><circle cx="175" cy="60" r="2" fill="#e8d3b0"/></g>
+<g transform="translate(-6 12)"><g class="kv"><use href="#kev"/><g class="drillgrp"><g class=""><path d="M76 82 L100 62" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L100 62" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="62" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><g class="jit"><rect x="96" y="50" width="26" height="13" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="101" y="62" width="9" height="15" rx="2" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><rect x="122" y="53" width="6" height="7" fill="#8e9aa6" stroke="#1c1c1c" stroke-width="2"/><path d="M128 56.5h4" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="restarm"><g class=""><path d="M76 82 L84 106" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L84 106" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="106" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g class="thumb"><path d="M76 82 L92 64" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L92 64" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><rect x="88" y="52" width="11" height="13" rx="4" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/><path d="M93 52 v-8" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/><path d="M93 52 v-8" stroke="#f3c6a0" stroke-width="3.6" stroke-linecap="round"/></g></g></g>
+<g class="spark"><path d="M196 118l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
     <h2 id="work-h">Kevin's recent work</h2>
     <p class="sub">These are real jobs Kevin did, with more photos coming. Drag the slider on a before and after to see the difference, and tap any photo to see it bigger.</p>
     <div class="chips" role="group" aria-label="Filter photos">
@@ -517,6 +647,14 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <div class="view" id="v-cost" data-view="v-cost" aria-label="Real cost">
 <section class="band cost" id="cost" aria-labelledby="cost-h">
   <div class="wrap">
+    <figure class="toon" data-toon="measure"><svg class="scene s-measure" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin pulling out a tape measure next to a calculator"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<g transform="translate(150 118)"><rect x="0" y="0" width="44" height="58" rx="6" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><rect x="6" y="6" width="32" height="13" rx="2" fill="#bfe0f5"/><text class="calc-t" x="35" y="16.5" text-anchor="end" font-size="11" font-weight="900" fill="#1c1c1c">$</text>
+<g fill="#ffd84d"><rect class="k k1" x="6" y="24" width="9" height="8" rx="2"/><rect class="k k2" x="18" y="24" width="9" height="8" rx="2"/><rect class="k k3" x="30" y="24" width="8" height="8" rx="2"/><rect x="6" y="35" width="9" height="8" rx="2"/><rect class="k k4" x="18" y="35" width="9" height="8" rx="2"/><rect x="30" y="35" width="8" height="8" rx="2"/><rect x="6" y="46" width="32" height="7" rx="2" fill="#b3261e"/></g></g>
+<g transform="translate(4 12)"><use href="#kev"/><g class=""><path d="M76 82 L98 88" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L98 88" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="98" cy="88" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g>
+ <rect class="tape" x="104" y="88" width="96" height="7" fill="#ffd84d" stroke="#1c1c1c" stroke-width="2"/>
+ <g class="tape tick"><path d="M114 88v4M124 88v4M134 88v4M144 88v4M154 88v4M164 88v4M174 88v4M184 88v4M194 88v4" stroke="#1c1c1c" stroke-width="1.5"/></g>
+ <rect x="92" y="80" width="18" height="18" rx="5" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><circle cx="101" cy="89" r="3" fill="#ffd84d"/>
+</g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
     <h2 id="cost-h">See the real cost</h2>
     <p class="sub">No made-up numbers. Measure your room, look up the price at Home Depot, Lowe's or Menards, and see exactly where your money goes before you call.</p>
     <div class="stores">
@@ -613,6 +751,10 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <section class="band" id="quote" aria-labelledby="quote-h">
   <div class="wrap quote">
     <div>
+    <figure class="toon" data-toon="photo"><svg class="scene s-photo" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin taking a photo of the job with his phone"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<g transform="translate(-4 12)"><use href="#kev"/><g class=""><path d="M76 82 L96 60" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 60" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="60" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g><rect x="92" y="38" width="16" height="28" rx="3" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><rect x="94.5" y="41" width="11" height="20" rx="1.5" fill="#bfe0f5"/></g>
+<circle class="flash" cx="104" cy="52" r="26" fill="#fff8d6"/>
+<g class="snap" transform="translate(132 60)"><rect x="0" y="0" width="72" height="62" rx="4" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><rect x="6" y="6" width="60" height="40" fill="#bfe0f5"/><path d="M14 46 L36 26 L58 46 Z" fill="#b3261e" stroke="#1c1c1c" stroke-width="1.5"/><rect x="28" y="34" width="16" height="12" fill="#fff" stroke="#1c1c1c" stroke-width="1.5"/><circle cx="58" cy="54" r="9" fill="#2fbf5b" stroke="#1c1c1c" stroke-width="2"/><path d="M54 54l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
       <h2 id="quote-h">Get a free quote</h2>
       <p class="sub">Fill this in and tap Text or Email. It opens a message to Kevin with your details already typed. Before you hit send, attach a photo or a sketch of the job.</p>
       <div class="photo">
@@ -741,6 +883,11 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <section class="band" aria-labelledby="com-h">
   <div class="wrap">
     <div id="com-lobby">
+    <figure class="toon" data-toon="chat"><svg class="scene s-chat" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin and a neighbor chatting with speech bubbles"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<g transform="translate(-6 16) scale(.92)"><use href="#kev"/><g class=""><path d="M76 82 L86 104" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L86 104" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="86" cy="104" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g><g transform="translate(150 66) scale(.8)"><ellipse cx="22" cy="132" rx="10" ry="4" fill="#1c1c1c"/><ellipse cx="42" cy="132" rx="10" ry="4" fill="#1c1c1c"/><rect x="14" y="86" width="36" height="46" rx="5" fill="#2b2f36" stroke="#1c1c1c" stroke-width="2.5"/><path d="M10 46 Q32 38 54 46 L56 92 L8 92 Z" fill="#1f5fa0" stroke="#1c1c1c" stroke-width="3"/><circle cx="32" cy="24" r="17" fill="#c58b5e" stroke="#1c1c1c" stroke-width="3"/><path d="M15 20 C16 6 48 6 49 20 C42 14 22 14 15 20 Z" fill="#3a2a18" stroke="#1c1c1c" stroke-width="2.5"/><circle cx="26" cy="26" r="1.8" fill="#1c1c1c"/><circle cx="38" cy="26" r="1.8" fill="#1c1c1c"/><path d="M26 33 Q32 37 38 33" fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round"/></g>
+<g class="bub u1" transform="translate(130 18)"><path d="M0 8a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H18l-8 8v-8H8a8 8 0 0 1-8-8z" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><text x="26" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#1f5fa0">?</text></g>
+<g class="bub u2" transform="translate(66 10)"><path d="M0 8a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H38v8l-8-8H8a8 8 0 0 1-8-8z" fill="#ffd84d" stroke="#1c1c1c" stroke-width="2.5"/><path d="M18 24 l12-12 M27 9a5 5 0 1 0 6 6" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/><path d="M36 22l3 3 6-7" fill="none" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/></g>
+<g class="bub u3" transform="translate(150 50)"><path d="M0 7a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H14l-6 6v-6H7a7 7 0 0 1-7-7z" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><path d="M20 21c-6-4-9-7-9-10a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 3-3 6-9 10z" fill="#b3261e"/></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
       <h2 id="com-h">Community Center · Neighbors helping neighbors</h2>
       <p class="sub">Pick a room. Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful.</p>
       <div class="rooms"><a class="room-tile" href="#community/windows" data-room="windows"><b>Windows &amp; Doors</b><span>Sticky windows, drafts, storm doors, locks</span></a><a class="room-tile" href="#community/floors" data-room="floors"><b>Floors</b><span>Vinyl plank, laminate, squeaks, transitions</span></a><a class="room-tile" href="#community/paint-drywall" data-room="paint-drywall"><b>Paint &amp; Drywall</b><span>Holes, cracks, color, prep</span></a><a class="room-tile" href="#community/kitchen-bath" data-room="kitchen-bath"><b>Kitchen &amp; Bath</b><span>Cabinets, tile, hardware, caulk (no plumbing)</span></a><a class="room-tile" href="#community/outdoor" data-room="outdoor"><b>Outdoor &amp; Yard</b><span>Drainage, gutters, planting, cleanup</span></a><a class="room-tile" href="#community/fences-decks" data-room="fences-decks"><b>Fences &amp; Decks</b><span>Boards, posts, stain, repairs</span></a><a class="room-tile" href="#community/tools" data-room="tools"><b>Tools &amp; Tips</b><span>What to buy, how to use it, money savers</span></a><a class="room-tile" href="#community/contractors" data-room="contractors"><b>Contractors: Need a Hand / Got Time</b><span>Find help for a job, or offer your time</span></a><a class="room-tile" href="#community/other" data-room="other"><b>Anything Else</b><span>Any other fix-it question</span></a></div>
@@ -760,6 +907,9 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <section class="band" style="background:var(--soft)" aria-labelledby="why-h">
   <div class="wrap why">
     <div>
+    <figure class="toon" data-toon="wave"><svg class="scene s-wave" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin waving next to his toolbox"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<g transform="translate(130 128)"><rect class="lid" x="0" y="0" width="74" height="12" rx="3" fill="#8f1d17" stroke="#1c1c1c" stroke-width="2.5"/><rect x="0" y="12" width="74" height="44" rx="4" fill="#b3261e" stroke="#1c1c1c" stroke-width="2.5"/><rect x="28" y="-8" width="18" height="8" rx="3" fill="none" stroke="#1c1c1c" stroke-width="3"/><rect x="31" y="22" width="12" height="6" rx="1.5" fill="#ffd84d" stroke="#1c1c1c" stroke-width="1.5"/></g>
+<g transform="translate(14 12)"><use href="#kev"/><g class="wavearm"><path d="M76 82 L96 50" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 50" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><path d="M90 30 v12 M95 28 v14 M100 30 v12" stroke="#1c1c1c" stroke-width="6.5" stroke-linecap="round"/><path d="M90 30 v12 M95 28 v14 M100 30 v12" stroke="#f3c6a0" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="96" cy="46" rx="8" ry="7" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g></g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
       <h2 id="why-h">One guy you can count on</h2>
       <ul>
         <li><span class="check" aria-hidden="true">✓</span><span><b>The guy you call is the guy who shows up</b>Kevin works on his own, so you always know who's in your home.</span></li>
@@ -774,6 +924,12 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 </section>
 <section class="band" id="how" aria-labelledby="how-h">
   <div class="wrap">
+    <figure class="toon" data-toon="paint"><svg class="scene s-paint" viewBox="0 0 220 200" role="img" aria-label="Cartoon Kevin rolling gray paint onto a wall"><rect x="2" y="2" width="216" height="196" rx="18" class="bg"/><path d="M10 186 H210" stroke="#d9d3c9" stroke-width="3"/>
+<rect x="100" y="22" width="108" height="160" rx="4" fill="#f4f1ec" stroke="#1c1c1c" stroke-width="2.5"/>
+<rect class="coat" x="102" y="24" width="104" height="156" fill="#8e9aa6"/>
+<g transform="translate(4 12)"><use href="#kev"/><g class=""><path d="M76 82 L96 78" stroke="#1c1c1c" stroke-width="12" stroke-linecap="round"/><path d="M76 82 L96 78" stroke="#f3c6a0" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="78" r="5.5" fill="#f3c6a0" stroke="#1c1c1c" stroke-width="2.5"/></g>
+ <g class="roller"><path d="M96 78 L112 52" stroke="#7a4a24" stroke-width="4.5" stroke-linecap="round"/><path d="M112 52 L120 52 L120 20" fill="none" stroke="#1c1c1c" stroke-width="3"/><rect x="113" y="8" width="14" height="46" rx="6" fill="#6f7b86" stroke="#1c1c1c" stroke-width="2.5"/></g>
+</g></svg><button type="button" class="replay" aria-label="Replay the cartoon">▶ Replay</button></figure>
     <h2 id="how-h">How it works</h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Tell Kevin what needs doing</h3><p>Call, text or send the quote form below. Photos or a quick sketch of the job are encouraged: they help Kevin give you the right price.</p></div>
@@ -1092,6 +1248,15 @@ const open=slug=>{
 };
 document.addEventListener('route',e=>{if(e.detail.view==='community')open(e.detail.sub)});
 open((location.hash.split('/')[0]==='#community')?(location.hash.split('/')[1]||''):'');
+}
+</script>
+<script>
+{
+const toons=[...document.querySelectorAll('.toon svg.scene')];
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const play=sv=>{if(rm.matches)return;sv.classList.remove('play');void sv.getBoundingClientRect();sv.classList.add('play')};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!e.target.dataset.seen){e.target.dataset.seen='1';play(e.target)}else if(!e.isIntersecting)delete e.target.dataset.seen}},{threshold:.35});toons.forEach(t=>io.observe(t))}
+for(const t of toons){t.addEventListener('click',()=>play(t));const b=t.parentNode.querySelector('.replay');if(b)b.addEventListener('click',()=>play(t))}
 }
 </script>
 </body>
