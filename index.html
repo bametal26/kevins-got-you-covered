@@ -322,7 +322,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .car-b button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;font-weight:900;cursor:pointer}
 @media(max-width:900px){.gallery{grid-template-columns:none;gap:12px}}
 @media(max-width:760px){
-  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:6px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;top:auto;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:6px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#fff;text-decoration:none;font-weight:800;font-size:11px;text-align:center;line-height:1.1}
   .tabbar svg{width:22px;height:22px}
   .tabbar a[aria-current="page"]{background:#fff;color:var(--red)}
@@ -341,7 +341,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 @media(min-width:1001px) and (max-width:1200px){nav.top .links a{padding:8px 8px;font-size:14px}nav.top .logo span{display:none}}
 @media(min-width:761px) and (max-width:1000px){
   nav.top .links{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;top:auto;left:0;right:0;bottom:0;z-index:15;background:var(--red);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
   .tabbar svg{width:22px;height:22px}
   .tabbar a[aria-current="page"]{background:#fff;color:var(--red)}
@@ -495,6 +495,25 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .askf label{display:grid;gap:4px;font-weight:700}
 .askf input,.askf textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
 .askf .btn{justify-self:start}
+.ask-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ask-top .talk{margin:0}.ask-top>div{flex:1 1 260px}
+.askbig{max-width:none;border:3px solid var(--red);background:var(--soft);margin:14px 0 6px}
+.askbig .askq{font-size:20px;font-weight:900;color:var(--red)}
+.askbig textarea{font-size:17px;min-height:96px}
+.ask-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.askf select{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.qa-count{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:700}
+details.qa summary{cursor:pointer;list-style:none;display:grid;gap:4px}details.qa summary::-webkit-details-marker{display:none}
+.qa-qt{font-weight:900;font-size:17px}.qa-qt::after{content:" ▾";color:var(--red)}details.qa[open] .qa-qt::after{content:" ▴"}
+.qa-tag{justify-self:start;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--red)}
+.qa-a{margin:10px 0 0;padding:12px 14px;border:2px solid var(--red);background:var(--soft);border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.08)}.qa-a p{margin:8px 0 0}
+.qa-k{display:flex;align-items:center;gap:10px}.qa-k img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--red);background:#fff}
+.qa-badge{background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px}
+.qa-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qa-cta .btn{font-size:14px;padding:8px 16px}
+.qa-empty{color:var(--muted)}
+
 </style>
 <script>try{
 document.documentElement.classList.add("js")
@@ -877,25 +896,31 @@ document.documentElement.classList.add("js")
   </div>
 </section>
 </div>
-<div class="view" id="community" data-view="community" aria-label="Community Center">
+<div class="view" id="community" data-view="community" aria-label="Ask a Pro">
 <section class="band" aria-labelledby="com-h">
   <div class="wrap">
-    <div id="com-lobby">
+    <div class="ask-top">
     <figure class="talk" data-lines="[&quot;Ask your fix-it question here.&quot;, &quot;Neighbors helping neighbors.&quot;, &quot;Got a tip? Share it with the rest.&quot;, &quot;Pros with spare time, jump in.&quot;]"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Ask your fix-it question here.</figcaption></figure>
-      <h2 id="com-h">Community Center · Neighbors helping neighbors</h2>
-      <p class="sub">Pick a room. Anyone can ask and anyone can answer, not just Kevin. Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful.</p>
-      <div class="rooms"><a class="room-tile" href="#community/windows" data-room="windows"><b>Windows &amp; Doors</b><span>Sticky windows, drafts, storm doors, locks</span></a><a class="room-tile" href="#community/floors" data-room="floors"><b>Floors</b><span>Vinyl plank, laminate, squeaks, transitions</span></a><a class="room-tile" href="#community/paint-drywall" data-room="paint-drywall"><b>Paint &amp; Drywall</b><span>Holes, cracks, color, prep</span></a><a class="room-tile" href="#community/kitchen-bath" data-room="kitchen-bath"><b>Kitchen &amp; Bath</b><span>Cabinets, tile, hardware, caulk (no plumbing)</span></a><a class="room-tile" href="#community/outdoor" data-room="outdoor"><b>Outdoor &amp; Yard</b><span>Drainage, gutters, planting, cleanup</span></a><a class="room-tile" href="#community/fences-decks" data-room="fences-decks"><b>Fences &amp; Decks</b><span>Boards, posts, stain, repairs</span></a><a class="room-tile" href="#community/tools" data-room="tools"><b>Tools &amp; Tips</b><span>What to buy, how to use it, money savers</span></a><a class="room-tile" href="#community/contractors" data-room="contractors"><b>Contractors: Need a Hand / Got Time</b><span>Find help for a job, or offer your time</span></a><a class="room-tile" href="#community/deals" data-room="deals"><b>Money-Saving Deals</b><span>Neighbors share local deals and savings tips</span></a><a class="room-tile" href="#community/other" data-room="other"><b>Anything Else</b><span>Any other fix-it question</span></a></div>
-      <p class="hint">Questions go to Kevin, and good ones get answered right here on the page. Plumbing, gas and electrical questions: call a licensed pro.</p>
+      <div>
+      <h2 id="com-h" tabindex="-1">Ask a Pro · Neighbors helping neighbors</h2>
+      <p class="sub">Got a fix-it question? Ask Kevin. He answers right here on the page, free, so the whole neighborhood can learn.</p>
+      </div>
     </div>
-    <div id="com-room" hidden>
-      <a class="btn ghost back" href="#community">← All rooms</a>
-      <h2 id="room-h" tabindex="-1"></h2>
-      <p class="sub" id="room-d"></p>
-      <div class="faq" id="room-faq" hidden><p class="faq-k"><img src="photos/kevin-cartoon-thumbs-v2.jpg" alt="" width="44" height="44">Kevin answers: common questions</p><div id="room-faq-list"></div></div>
-      <div class="thread" id="room-thread" hidden></div>
-      <ol class="how"><li>Ask your question.</li><li>Kevin answers here on the page.</li><li>Neighbors can add tips the same way.</li></ol>
-      <div class="board" id="room-board"></div>
-    </div>
+    <form class="askf askbig" id="ask-form">
+      <label class="askq">Ask a question<textarea name="q" rows="3" required maxlength="1500" placeholder="Example: My bathroom door won't latch. What do I do?"></textarea></label>
+      <div class="ask-row">
+        <label>Topic<select name="topic" id="ask-topic"></select></label>
+        <label>First name (optional)<input name="n" autocomplete="given-name" maxlength="40"></label>
+        <label>Town (optional)<input name="t" maxlength="40" placeholder="Clinton Twp"></label>
+      </div>
+      <button class="btn red" type="submit">Ask Kevin</button>
+      <p class="hint">Your question goes to Kevin by email. Good ones get answered here, usually within a day. No personal info, please.</p>
+    </form>
+    <ol class="how"><li>Ask your question.</li><li>Kevin answers it here.</li><li>Need a hand? Call or text Kevin for a free quote.</li></ol>
+    <div class="chips" id="qa-chips" role="group" aria-label="Pick a topic"></div>
+    <p class="qa-count" id="qa-count" aria-live="polite"></p>
+    <div class="thread" id="qa-list"></div>
+    <p class="hint">Plumbing, gas and electrical questions: call a licensed pro.</p>
   </div>
 </section>
 </div>
@@ -1247,32 +1272,40 @@ const CUSDIS_APP_ID='CUSDIS_APP_ID';
 const ROOM_FAQ={"windows": [["My door sticks at the top. What do I do?", "Tighten the screws on the top hinge first. If a screw just spins, swap it for a 3 in. screw so it grabs the wall framing. That usually pulls the door back square."], ["Cold air coming in around a window?", "Hold your hand near it on a windy day to find the draft. Gaps between the window frame and the trim get caulk. Gaps where the window moves get weatherstripping. Rope caulk is a cheap fix to get through winter."]], "floors": [["How do I stop a squeaky floor?", "Most squeaks are loose subfloor. If you can get under it from the basement, tap a thin shim with a little glue into the gap between the joist and the floor. From above, a squeak-repair kit drives a screw that snaps off below the surface."], ["Vinyl plank or laminate for a basement?", "Vinyl plank. It handles moisture much better than laminate. Check the floor is flat first, and follow the flatness spec printed on the box."]], "paint-drywall": [["How do I fix a nail pop?", "Drive a drywall screw into the stud about 1 to 2 in. from the nail, then set the nail just below the surface. Cover both with joint compound, let it dry, sand, prime and paint."], ["Small hole from a doorknob?", "Stick on a self-adhesive mesh patch. Spread 2 or 3 thin coats of joint compound, each one a little wider, letting each dry. Sand smooth, then prime and paint."], ["Do I need primer?", "Yes over patches, bare drywall, stains or a big color change. Over clean painted walls in a similar color, a paint-and-primer is usually fine."]], "kitchen-bath": [["The caulk around my tub is moldy.", "Cut out all the old caulk, clean the joint and let it dry completely. Then run a new bead of 100% silicone kitchen and bath caulk. Never caulk over old caulk."], ["A cabinet door sags or won't close right.", "Most cabinet hinges have adjusting screws: one moves the door side to side, one moves it in and out. Turn them a quarter turn at a time."], ["Water leaking under the sink?", "Turn off the shutoff valves under the sink and put a bucket down. Leaks and pipe work are for a licensed plumber."]], "outdoor": [["Water pools by my foundation.", "Make sure downspouts let out a few feet away from the house. Extensions are cheap. The dirt next to the house should slope away from the walls."], ["When should I clean gutters?", "Late fall after the leaves drop, and again in spring. Use a sturdy ladder and have someone hold it."]], "fences-decks": [["How often should I stain my deck?", "When water stops beading up and soaks right in, it's time. Clean it, let it dry, and stain on a dry day. Follow the temperature and dry time on the can."], ["My fence post wobbles.", "Usually the post is rotted at the ground or the concrete broke loose. Text Kevin a photo and he'll tell you if it can be braced or needs a new post."]], "tools": [["What tools should every house have?", "Tape measure, drill and driver, level, utility knife, hammer, screwdriver set, adjustable wrench, stud finder and a putty knife. That covers most small jobs."], ["How do I find a stud?", "Use a stud finder, or measure from a corner. Studs are usually 16 in. apart. Check with a small nail in a spot that will be covered."]], "contractors": [["How does this room work?", "Local contractors and handymen can post when they need a hand on a job or have open time. Keep it to jobs and help, no paid ads."], ["Can someone without a license do a big job?", "In Michigan, a residential job of $600 or more (labor and materials) needs a licensed residential builder. Ask to see the license."]], "deals": [["Cheapest way to save on gas?", "Meijer mPerks is free, and its points can take up to $1 off a gallon of gas at Meijer."], ["How do I save on materials?", "Buy them yourself and skip the contractor markup. Check the store's clearance section, and ask Kevin what to get before you buy."], ["Got a good local deal?", "Send it with the form below. Kevin adds good ones here so your neighbors can save too."]], "other": [["Electrical question?", "You can reset a tripped breaker or press Reset on a GFCI outlet. If it trips again, smells hot or an outlet feels warm, turn it off and call a licensed electrician."], ["Not sure where to ask?", "Ask here. Kevin or a neighbor will point you the right way."]]};
 {
 const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"deals",t:"Money-Saving Deals",d:"Neighbors share local deals and savings tips. Posts are reviewed before they show. No paid ads, no personal info."},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
-/* Cusdis is off for now (its server was down Dec 31). Set CUSDIS_ON=true to switch back. */
-const CUSDIS_ON=false;
-const live=CUSDIS_ON&&CUSDIS_APP_ID&&CUSDIS_APP_ID!=='CUSDIS_APP_ID';
-/* Answered questions, newest first. Add one only after Steve OKs it: {room:'floors',q:'...',who:'A neighbor',town:'',date:'Jan 2, 2027',a:'...'} */
+const SHORT={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor","fences-decks":"Fences & Decks",deals:"Deals",tools:"Tools",contractors:"Contractors",other:"Other"};
+/* Answered neighbor questions, newest first. Add one only after Steve OKs it:
+   {room:'floors',q:'...',who:'Sue',town:'Macomb',date:'Jan 2, 2027',a:"Kevin's answer"} */
 var QUESTIONS=[];
-const $=id=>document.getElementById(id),lobby=$('com-lobby'),room=$('com-room'),board=$('room-board');
-const sms=t=>'sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I have a '+t+' question: ');
-let cur='';
-const open=slug=>{
-  const r=ROOMS.find(x=>x.s===slug);
-  if(!r){lobby.hidden=false;room.hidden=true;cur='';return}
-  lobby.hidden=true;room.hidden=false;
-  if(cur===slug)return;cur=slug;
-  $('room-h').textContent=r.t;$('room-d').textContent=r.d;
-  {const F=ROOM_FAQ[r.s]||[],box=$('room-faq'),L=$('room-faq-list');L.innerHTML='';for(const [q,a] of F){const d=document.createElement('details');const sm=document.createElement('summary');sm.textContent=q;const pa=document.createElement('p');const b=document.createElement('b');b.textContent="Kevin's answer: ";pa.append(b,a);d.append(sm,pa);L.append(d)}box.hidden=!F.length;const f0=L.querySelector('details');if(f0)f0.open=true}
-  {const T=$('room-thread');T.innerHTML='';for(const x of QUESTIONS.filter(x=>x.room===r.s)){const it=document.createElement('div');it.className='qa';const h=document.createElement('p');h.className='qa-q';h.textContent=x.q;const m=document.createElement('p');m.className='qa-m';m.textContent=(x.who||'A neighbor')+(x.town?', '+x.town:'')+(x.date?' · '+x.date:'');const a=document.createElement('p');const b=document.createElement('b');b.textContent="Kevin's answer: ";a.append(b,x.a);it.append(h,m,a);T.append(it)}T.hidden=!T.children.length}
-  if(!live){board.innerHTML='';const f=document.createElement('form');f.className='askf';f.innerHTML='<label>Your first name (optional)<input name="n" autocomplete="given-name" maxlength="40"></label><label>Your town (optional)<input name="t" maxlength="40" placeholder="Clinton Township"></label><label>Your question<textarea name="q" rows="4" required maxlength="1500" placeholder="Ask anything about this topic"></textarea></label><button class="btn red" type="submit">Send my question</button><p class="hint">Good questions get answered here on the page, usually within a day. No personal info, please. Or email <a href="mailto:kevinsgotyoucoveredmi@gmail.com">kevinsgotyoucoveredmi@gmail.com</a>.</p>';
-    f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),q=String(d.get('q')||'').trim();if(!q)return;const n=String(d.get('n')||'').trim(),t=String(d.get('t')||'').trim();
-      const body='Room: '+r.t+'\nName: '+(n||'(not given)')+'\nTown: '+(t||'(not given)')+'\n\nQuestion:\n'+q+'\n\n(Sent from the Community Center on kevinsgotyoucoveredmi.com)';
-      location.href='mailto:kevinsgotyoucoveredmi@gmail.com?subject='+encodeURIComponent('Community question: '+r.t)+'&body='+encodeURIComponent(body)});
-    board.append(f)}
-  else{board.innerHTML='';const f=document.createElement('iframe');f.className='room-frame';f.title=r.t+' discussion';f.loading='lazy';
-    f.src='room.html?room='+encodeURIComponent(r.s)+'&app='+encodeURIComponent(CUSDIS_APP_ID);board.appendChild(f);
-    f.addEventListener('load',()=>{try{const d=f.contentDocument,fit=()=>{f.style.height=Math.max(420,d.documentElement.scrollHeight)+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}})}
-  $('room-h').focus({preventScroll:true});
+const $=id=>document.getElementById(id),list=$('qa-list'),chips=$('qa-chips'),cnt=$('qa-count'),form=$('ask-form'),sel=$('ask-topic');
+const MAIL='kevinsgotyoucoveredmi@gmail.com';
+const name=s=>SHORT[s]||(ROOMS.find(r=>r.s===s)||{}).t||'Other';
+const all=[];
+for(const x of QUESTIONS)all.push({room:x.room,q:x.q,a:x.a,who:(x.who||'A neighbor')+(x.town?', '+x.town:'')+(x.date?' · '+x.date:'')});
+for(const r of ROOMS)for(const [q,a] of (ROOM_FAQ[r.s]||[]))all.push({room:r.s,q,a,who:''});
+sel.innerHTML='';for(const r of ROOMS){const o=document.createElement('option');o.value=r.s;o.textContent=r.t;sel.append(o)}sel.value='other';
+let cur='all';
+const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const draw=()=>{
+  chips.innerHTML='';
+  const mkChip=(v,t,n)=>{const b=mk('button','chip',t+(n!=null?' ('+n+')':''));b.type='button';b.setAttribute('aria-pressed',String(cur===v));b.addEventListener('click',()=>{cur=v;if(v!=='all')sel.value=v;history.replaceState(null,'',v==='all'?'#community':'#community/'+v);draw()});chips.append(b)};
+  mkChip('all','All',all.length);
+  for(const r of ROOMS){const n=all.filter(x=>x.room===r.s).length;mkChip(r.s,name(r.s),n)}
+  const L=all.filter(x=>cur==='all'||x.room===cur);
+  list.innerHTML='';
+  cnt.textContent=cur==='all'?'Showing all '+L.length+' questions':L.length+' question'+(L.length===1?'':'s')+' about '+name(cur);
+  if(!L.length){const p=mk('p','qa-empty','No questions here yet. Be the first to ask one above.');list.append(p)}
+  L.forEach((x,k)=>{
+    const d=mk('details','qa');if(k<2)d.open=true;
+    const sm=mk('summary','qa-q');sm.append(mk('span','qa-tag',name(x.room)),mk('span','qa-qt',x.q));d.append(sm);
+    if(x.who)d.append(mk('p','qa-m','Asked by '+x.who));
+    const ans=mk('div','qa-a');const hd=mk('div','qa-k');const im=mk('img');im.src='photos/kevin-cartoon-thumbs-v2.jpg';im.alt='';im.width=44;im.height=44;im.loading='lazy';hd.append(im,mk('span','qa-badge',"★ Kevin's answer"));ans.append(hd,mk('p',null,x.a));
+    const cta=mk('div','qa-cta');const c1=mk('a','btn red','Call Kevin');c1.href='tel:+15862757067';const c2=mk('a','btn ghost','Text Kevin');c2.href='sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I saw your answer about: '+x.q);cta.append(c1,c2);ans.append(cta);d.append(ans);
+    list.append(d)});
 };
+form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form),q=String(f.get('q')||'').trim();if(!q)return;const n=String(f.get('n')||'').trim(),t=String(f.get('t')||'').trim(),tp=ROOMS.find(r=>r.s===f.get('topic'))||{t:'Other'};
+  const body='Topic: '+tp.t+'\nName: '+(n||'(not given)')+'\nTown: '+(t||'(not given)')+'\n\nQuestion:\n'+q+'\n\n(Sent from Ask a Pro on kevinsgotyoucoveredmi.com)';
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Ask a Pro question: '+tp.t)+'&body='+encodeURIComponent(body)});
+const open=slug=>{cur=ROOMS.some(r=>r.s===slug)?slug:'all';if(cur!=='all')sel.value=cur;draw()};
 document.addEventListener('route',e=>{if(e.detail.view==='community')open(e.detail.sub)});
 open((location.hash.split('/')[0]==='#community')?(location.hash.split('/')[1]||''):'');
 }
