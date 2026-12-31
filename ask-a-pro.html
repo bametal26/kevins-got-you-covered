@@ -294,7 +294,7 @@ html.js .view:not(.on){display:none}
 html.js .view.on{animation:vin .3s ease}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html.js .view.on{animation:none}}
-nav.top .links{gap:4px}
+nav.top .links{gap:4px}@media(max-width:1180px){nav.top .links{display:none}}
 nav.top .links a{padding:8px 12px;border-radius:999px;opacity:1;font-weight:700}
 nav.top .links a[aria-current="page"]{background:#fff;color:var(--red);text-decoration:none}
 nav.top .links a:hover{text-decoration:none;background:rgba(255,255,255,.16)}
@@ -650,7 +650,7 @@ document.documentElement.classList.add("js")
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
     <span>Kevin's Got You Covered</span>
   </a></div>
-  <div class="links" role="list"><a role="listitem" href="/" data-tab="home">Home</a><a role="listitem" href="/services" data-tab="services">Services</a><a role="listitem" href="/our-work" data-tab="work">Our work</a><a role="listitem" href="/real-cost" data-tab="cost">Real cost</a><a role="listitem" href="/send-photos" data-tab="send">Send photos</a><a role="listitem" href="/ask-a-pro" data-tab="community">Ask a Pro</a><a role="listitem" href="/jobs" data-tab="jobs">Jobs</a><a role="listitem" href="/calculator">Calculator</a><a role="listitem" href="/about" data-tab="about">About</a></div>
+  <div class="links" role="list"><a href="/" data-tab="home" role="listitem">Home</a><a href="/services" data-tab="services" role="listitem">Services</a><a href="/our-work" data-tab="work" role="listitem">Our work</a><a href="/real-cost" data-tab="cost" role="listitem">Real cost</a><a href="/ask-a-pro" data-tab="community" role="listitem">Ask a Pro</a><a href="/jobs" data-tab="jobs" role="listitem">Jobs</a><a href="/calculator" role="listitem">Calculator</a><a href="/send-photos" data-tab="send" role="listitem">Send photos</a><a href="/about" data-tab="about" role="listitem">About</a></div>
   <div class="navr">
     <a class="btn solid ncall" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(586) 275-7067</span></a>
   </div>
@@ -658,7 +658,7 @@ document.documentElement.classList.add("js")
 <div class="menu-shade" id="menu-shade" hidden></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-head"><b>Menu</b><button type="button" class="menu-x" id="menu-x" aria-label="Close menu">×</button></div>
-  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro (community)</a></li><li><a href="/jobs" data-tab="jobs">Local Jobs</a></li><li><a href="/calculator">Free Calculator</a></li><li><a href="/about" data-tab="about">About Kevin</a></li></ul>
+  <ul><li><a href="/" data-tab="home">Home</a></li><li><a href="/services" data-tab="services">Services</a></li><li><a href="/our-work" data-tab="work">Our work</a></li><li><a href="/real-cost" data-tab="cost">Real cost</a></li><li><a href="/ask-a-pro" data-tab="community">Ask a Pro</a></li><li><a href="/jobs" data-tab="jobs">Jobs</a></li><li><a href="/calculator">Calculator</a></li><li><a href="/send-photos" data-tab="send">Send photos</a></li><li><a href="/about" data-tab="about">About</a></li></ul>
   <div class="menu-cta">
     <a class="btn yellow" href="tel:+15862757067">Call Kevin</a>
     <a class="btn red" href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20found%20you%20on%20your%20website.%20">Text Kevin</a>
