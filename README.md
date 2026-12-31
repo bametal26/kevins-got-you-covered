@@ -44,10 +44,11 @@ Customers type their own measurements and store prices; nothing is made up.
 TradingView ticker tape, loaded only when the visitor scrolls near the bottom. Symbols are in the `cfg` list in the ticker script (search `embed-widget-ticker-tape`).
 If TradingView doesn't load, the ticker hides itself. The green KGYC chip is our own and is not a real stock.
 
-## Ask a Pro (community board)
+## Community Center (Ask a Pro tab)
 
 Uses Cusdis comments. Steps:
 1. Make a free account at cusdis.com with Kevin's Gmail and add a website.
 2. Copy the App ID from the Cusdis dashboard.
 3. In index.html, search `CUSDIS_APP_ID='CUSDIS_APP_ID'` and paste the App ID in place of the second `CUSDIS_APP_ID`.
-Until then, the tab says "Community board opening soon" with a Text Kevin link. Approve or delete posts in the Cusdis dashboard.
+The tab has 9 topic rooms (Windows & Doors, Floors, and so on). Each room opens room.html in a frame with its own Cusdis thread (page id community-<room>). Links like #community/windows open a room.
+Until the App ID is set, each room says "This room opens soon" with a Text Kevin link. Approve or delete posts in the Cusdis dashboard.

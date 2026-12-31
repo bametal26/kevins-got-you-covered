@@ -239,8 +239,9 @@ footer a{color:#fff}
 .photo h3{margin-bottom:6px}
 .photo .actions{margin-top:14px}
 .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.btn.store{min-height:56px;font-size:18px;color:var(--red);border-color:var(--red);background:var(--bg)}
-.btn.store:hover{background:var(--red);color:#fff}
+.btn.store{min-height:56px;font-size:19px;font-weight:900;border:0;color:#fff}
+.btn.store.hd{background:#F96302}.btn.store.lw{background:#004990}.btn.store.mn{background:#00843D;color:#FFD200}
+.btn.store:hover{filter:brightness(1.08);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .tally{margin-top:10px;background:#fff;border-radius:12px;padding:8px}
 .tally iframe{display:block;width:100%;border:0}
 .small{font-size:14px;margin-top:8px}
@@ -360,6 +361,14 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .kevin-photo img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .kevin-photo figcaption{margin-top:8px;font-weight:700;color:var(--muted);font-size:15px;text-align:center}
 @media(max-width:420px){.meet img{width:72px;height:72px}}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:20px}
+.room-tile{display:grid;gap:4px;align-content:start;background:var(--soft);border-radius:16px;padding:16px 18px;text-decoration:none;border:2px solid transparent;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-height:92px}
+.room-tile b{font-size:18px;color:var(--red)}.room-tile span{color:var(--muted);font-size:14px}
+.room-tile:hover,.room-tile:focus-visible{border-color:var(--red);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+@media(prefers-reduced-motion:reduce){.room-tile{transition:none}.room-tile:hover{transform:none}}
+.back{margin:0 0 12px}
+#room-h:focus{outline:none}
+.room-frame{display:block;width:100%;min-height:420px;border:0;background:transparent}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -511,9 +520,9 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
     <h2 id="cost-h">See the real cost</h2>
     <p class="sub">No made-up numbers. Measure your room, look up the price at Home Depot, Lowe's or Menards, and see exactly where your money goes before you call.</p>
     <div class="stores">
-      <a class="btn store" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot ↗</a>
-      <a class="btn store" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's ↗</a>
-      <a class="btn store" href="https://www.menards.com" target="_blank" rel="noopener">Menards ↗</a>
+      <a class="btn store hd" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot</a>
+      <a class="btn store lw" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's</a>
+      <a class="btn store mn" href="https://www.menards.com" target="_blank" rel="noopener">Menards</a>
     </div>
     <div class="chips" role="group" aria-label="Pick a job">
       <button type="button" data-job="floor" aria-pressed="true">New flooring</button>
@@ -623,9 +632,9 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
           <h3>Found something you want installed?</h3>
           <p>Find it at the store, copy the link or take a screenshot, then send it to Kevin below. Buy it yourself and Kevin installs it, or ask Kevin to pick it up for you (small pickup fee).</p>
           <div class="stores">
-            <a class="btn store" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot ↗</a>
-            <a class="btn store" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's ↗</a>
-            <a class="btn store" href="https://www.menards.com" target="_blank" rel="noopener">Menards ↗</a>
+            <a class="btn store hd" href="https://www.homedepot.com" target="_blank" rel="noopener">Home Depot</a>
+            <a class="btn store lw" href="https://www.lowes.com" target="_blank" rel="noopener">Lowe's</a>
+            <a class="btn store mn" href="https://www.menards.com" target="_blank" rel="noopener">Menards</a>
           </div>
           <h3 id="send-h" style="margin-top:22px">Send Kevin your project</h3>
           <p>Upload photos, screenshots, sketches or store links. It goes straight to Kevin.</p>
@@ -728,19 +737,21 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
   </div>
 </section>
 </div>
-<div class="view" id="community" data-view="community" aria-label="Ask a Pro">
+<div class="view" id="community" data-view="community" aria-label="Community Center">
 <section class="band" aria-labelledby="com-h">
   <div class="wrap">
-    <h2 id="com-h">Ask a Pro · Neighbors helping neighbors</h2>
-    <p class="sub">Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful; posts are reviewed to keep out spam.</p>
-    <div class="chips" id="com-chips" role="group" aria-label="Start a post">
-      <a class="chip" data-start="Fix-it question: " href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20have%20a%20fix-it%20question%3A%20">Ask a fix-it question</a>
-      <a class="chip" data-start="Contractor looking for help: " href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%27m%20a%20contractor%20looking%20for%20help%20with%20a%20job%3A%20">Contractor looking for help</a>
-      <a class="chip" data-start="Got time to help: " href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%27m%20a%20local%20tradesperson%20with%20some%20time%20to%20help%3A%20">Got time to help</a>
+    <div id="com-lobby">
+      <h2 id="com-h">Community Center · Neighbors helping neighbors</h2>
+      <p class="sub">Pick a room. Homeowners, ask your fix-it questions. Local contractors, jump in when you've got time, share tips, or find a hand for a job. Kevin invites everyone. Be respectful.</p>
+      <div class="rooms"><a class="room-tile" href="#community/windows" data-room="windows"><b>Windows &amp; Doors</b><span>Sticky windows, drafts, storm doors, locks</span></a><a class="room-tile" href="#community/floors" data-room="floors"><b>Floors</b><span>Vinyl plank, laminate, squeaks, transitions</span></a><a class="room-tile" href="#community/paint-drywall" data-room="paint-drywall"><b>Paint &amp; Drywall</b><span>Holes, cracks, color, prep</span></a><a class="room-tile" href="#community/kitchen-bath" data-room="kitchen-bath"><b>Kitchen &amp; Bath</b><span>Cabinets, tile, hardware, caulk (no plumbing)</span></a><a class="room-tile" href="#community/outdoor" data-room="outdoor"><b>Outdoor &amp; Yard</b><span>Drainage, gutters, planting, cleanup</span></a><a class="room-tile" href="#community/fences-decks" data-room="fences-decks"><b>Fences &amp; Decks</b><span>Boards, posts, stain, repairs</span></a><a class="room-tile" href="#community/tools" data-room="tools"><b>Tools &amp; Tips</b><span>What to buy, how to use it, money savers</span></a><a class="room-tile" href="#community/contractors" data-room="contractors"><b>Contractors: Need a Hand / Got Time</b><span>Find help for a job, or offer your time</span></a><a class="room-tile" href="#community/other" data-room="other"><b>Anything Else</b><span>Any other fix-it question</span></a></div>
+      <p class="hint">Newest posts show after a quick spam check. Plumbing, gas and electrical questions: call a licensed pro.</p>
     </div>
-    <p class="hint" id="com-tip" hidden></p>
-    <div class="board" id="com-board">
-      <p class="soon" id="com-soon"><b>Community board opening soon.</b> <a href="sms:+15862757067?&body=Hi%20Kevin%2C%20I%20have%20a%20question%3A%20">Text Kevin your question.</a></p>
+    <div id="com-room" hidden>
+      <a class="btn ghost back" href="#community">← All rooms</a>
+      <h2 id="room-h" tabindex="-1"></h2>
+      <p class="sub" id="room-d"></p>
+      <div class="board" id="room-board"></div>
+      <p class="hint">Newest posts show after a quick spam check.</p>
     </div>
   </div>
 </section>
@@ -1028,15 +1039,18 @@ calc();
 {
 const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('[data-tab]')];
 const show=(hash,scroll)=>{
-  const el=hash&&document.getElementById(hash.slice(1));
+  const base=(hash||'').split('/')[0],sub=(hash||'').split('/')[1]||'';
+  const el=base&&document.getElementById(base.slice(1));
   const v=(el&&el.closest('.view'))||views[0];
   for(const x of views)x.classList.toggle('on',x===v);
   const key=v.id.replace(/^v-/,'');
   for(const t of tabs){if(t.dataset.tab===key)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+  document.dispatchEvent(new CustomEvent('route',{detail:{view:v.id,sub}}));
+  if(scroll&&sub){window.scrollTo(0,0);return}
   if(scroll){if(el&&el!==v&&!el.matches('.view > section:first-child')){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
 };
 const go=h=>{if(location.hash!==h)history.pushState(null,'',h);show(h,true)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;const el=document.getElementById(h.slice(1));if(!el||!el.closest('.view'))return;e.preventDefault();closeMenu();go(h)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;const el=document.getElementById(h.split('/')[0].slice(1));if(!el||!el.closest('.view'))return;e.preventDefault();closeMenu();go(h)});
 addEventListener('popstate',()=>show(location.hash,true));
 show(location.hash,!!location.hash);
 /* menu */
@@ -1054,27 +1068,31 @@ for(const b of document.querySelectorAll('[data-car]'))b.addEventListener('click
 }
 </script>
 <script>
-/* Community board (Cusdis). Paste the App ID from the Cusdis dashboard here.
-   While it says CUSDIS_APP_ID, the page shows "Community board opening soon" instead. */
+/* Community Center (Cusdis). Paste the App ID from the Cusdis dashboard here.
+   While it says CUSDIS_APP_ID, each room shows "This room opens soon" with a Text Kevin link.
+   Each room loads room.html in a frame, so every room keeps its own thread (page id community-<room>). */
 const CUSDIS_APP_ID='CUSDIS_APP_ID';
 {
+const ROOMS=[{s:"windows",t:"Windows & Doors",d:"Sticky windows, drafts, storm doors, locks"},{s:"floors",t:"Floors",d:"Vinyl plank, laminate, squeaks, transitions"},{s:"paint-drywall",t:"Paint & Drywall",d:"Holes, cracks, color, prep"},{s:"kitchen-bath",t:"Kitchen & Bath",d:"Cabinets, tile, hardware, caulk (no plumbing)"},{s:"outdoor",t:"Outdoor & Yard",d:"Drainage, gutters, planting, cleanup"},{s:"fences-decks",t:"Fences & Decks",d:"Boards, posts, stain, repairs"},{s:"tools",t:"Tools & Tips",d:"What to buy, how to use it, money savers"},{s:"contractors",t:"Contractors: Need a Hand / Got Time",d:"Find help for a job, or offer your time"},{s:"other",t:"Anything Else",d:"Any other fix-it question"}];
 const live=CUSDIS_APP_ID&&CUSDIS_APP_ID!=='CUSDIS_APP_ID';
-const board=document.getElementById('com-board'),tip=document.getElementById('com-tip');
-let loaded=false;
-const load=()=>{if(!live||loaded)return;loaded=true;
-  board.innerHTML='<div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="'+CUSDIS_APP_ID+'" data-page-id="community" data-page-url="https://kevinsgotyoucoveredmi.com/#community" data-page-title="Ask a Pro"></div>';
-  const sc=document.createElement('script');sc.src='https://cusdis.com/js/cusdis.es.js';sc.async=true;sc.defer=true;
-  sc.onerror=()=>{loaded=false;board.innerHTML=document.getElementById('com-soon-tpl').innerHTML};document.body.appendChild(sc)};
-if(live){
-  for(const c of document.querySelectorAll('#com-chips .chip'))c.addEventListener('click',e=>{e.preventDefault();const t=c.dataset.start;
-    tip.hidden=false;tip.textContent='Start your post with "'+t+'" in the comment box below.';
-    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{tip.textContent='Copied "'+t+'". Paste it in the comment box below.'},()=>{})});
-  const v=document.getElementById('community');
-  const chk=()=>{if(v.classList.contains('on'))load()};
-  addEventListener('hashchange',chk);addEventListener('popstate',chk);document.addEventListener('click',()=>setTimeout(chk,0));chk();
-}
+const $=id=>document.getElementById(id),lobby=$('com-lobby'),room=$('com-room'),board=$('room-board');
+const sms=t=>'sms:+15862757067?&body='+encodeURIComponent('Hi Kevin, I have a '+t+' question: ');
+let cur='';
+const open=slug=>{
+  const r=ROOMS.find(x=>x.s===slug);
+  if(!r){lobby.hidden=false;room.hidden=true;cur='';return}
+  lobby.hidden=true;room.hidden=false;
+  if(cur===slug)return;cur=slug;
+  $('room-h').textContent=r.t;$('room-d').textContent=r.d;
+  if(!live){board.innerHTML='<p class="soon"><b>This room opens soon.</b> <a></a></p>';const l=board.querySelector('a');l.href=sms(r.t);l.textContent='Text Kevin your '+r.t+' question.'}
+  else{board.innerHTML='';const f=document.createElement('iframe');f.className='room-frame';f.title=r.t+' discussion';f.loading='lazy';
+    f.src='room.html?room='+encodeURIComponent(r.s)+'&app='+encodeURIComponent(CUSDIS_APP_ID);board.appendChild(f);
+    f.addEventListener('load',()=>{try{const d=f.contentDocument,fit=()=>{f.style.height=Math.max(420,d.documentElement.scrollHeight)+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}})}
+  $('room-h').focus({preventScroll:true});
+};
+document.addEventListener('route',e=>{if(e.detail.view==='community')open(e.detail.sub)});
+open((location.hash.split('/')[0]==='#community')?(location.hash.split('/')[1]||''):'');
 }
 </script>
-<template id="com-soon-tpl"><p class="soon"><b>Community board opening soon.</b> <a href="sms:+15862757067?&amp;body=Hi%20Kevin%2C%20I%20have%20a%20question%3A%20">Text Kevin your question.</a></p></template>
 </body>
 </html>

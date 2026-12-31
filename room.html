@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Community room · Kevin's Got You Covered</title>
+<style>html,body{margin:0;background:transparent;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}</style>
+</head>
+<body>
+<div id="cusdis_thread"></div>
+<script>
+{
+const ROOMS={windows:"Windows & Doors",floors:"Floors","paint-drywall":"Paint & Drywall","kitchen-bath":"Kitchen & Bath",outdoor:"Outdoor & Yard","fences-decks":"Fences & Decks",tools:"Tools & Tips",contractors:"Contractors: Need a Hand / Got Time",other:"Anything Else"};
+const q=new URLSearchParams(location.search),slug=q.get('room'),app=q.get('app')||'';
+const el=document.getElementById('cusdis_thread');
+if(ROOMS[slug]&&/^[A-Za-z0-9-]{8,64}$/.test(app)){
+  el.dataset.host='https://cusdis.com';el.dataset.appId=app;el.dataset.pageId='community-'+slug;
+  el.dataset.pageUrl='https://kevinsgotyoucoveredmi.com/#community/'+slug;el.dataset.pageTitle=ROOMS[slug]+" · Kevin's Got You Covered Community";
+  const s=document.createElement('script');s.src='https://cusdis.com/js/cusdis.es.js';s.async=true;document.body.appendChild(s);
+}else{el.textContent='This room is not open yet.'}
+}
+</script>
+</body>
+</html>
