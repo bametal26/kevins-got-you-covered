@@ -473,6 +473,28 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .deal .pick{position:absolute;top:10px;right:10px;transform:rotate(8deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 6px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
 .deal .soon{padding:0 16px;color:var(--muted)}.deal .soon a{color:var(--red);font-weight:800}
 .mn-grid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gasboard{background:#0e1726;color:#e8ecf2;border-radius:18px;padding:16px 16px 12px;margin:16px 0 8px;border:1px solid #b89b5e;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.gb-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border-bottom:1px solid rgba(184,155,94,.5);padding-bottom:10px}
+.gb-top h3{margin:0;color:#e8d6a0;font-size:20px;letter-spacing:.06em;text-transform:uppercase}.gb-sub{font-size:13px;opacity:.8}
+.gb-dot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.7);animation:gbp 1.8s infinite}
+@keyframes gbp{70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+@media(prefers-reduced-motion:reduce){.gb-dot{animation:none}}
+.gb-list{list-style:none;margin:0;padding:0}
+.gb-row{display:grid;grid-template-columns:1.2fr 1.3fr auto;gap:8px 14px;align-items:center;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.gb-row.best{background:linear-gradient(90deg,rgba(46,204,113,.16),transparent);border-radius:12px}
+.gb-n{display:grid;gap:2px}.gb-n b{font-size:17px;color:#fff}.gb-n span{font-size:13px;opacity:.8}
+.gb-best{justify-self:start;margin-top:2px;background:#2ecc71;color:#0e1726!important;opacity:1!important;font-weight:900;font-size:12px!important;padding:2px 8px;border-radius:999px}
+.gb-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.gb-p{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;font-size:24px;color:#e8d6a0}.gb-p sup{font-size:.55em}
+.gb-prem{font-size:13px;opacity:.85}.gb-prem .gb-p{font-size:14px;color:#e8ecf2}
+.gb-d{font-weight:800;font-size:13px}.gb-d.dn{color:#2ecc71}.gb-d.up{color:#ff6b6b}
+.gb-na{font-size:14px;opacity:.85}
+.gb-a{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.btn.gold{background:#b89b5e;color:#0e1726;font-weight:900;padding:8px 14px;font-size:14px;border-radius:10px;text-decoration:none}
+.gb-src{font-size:12px;color:#c9d3e0!important;font-weight:600!important}
+.gb-row.other{grid-template-columns:1.2fr 2fr}
+.gb-foot{margin:10px 0 0;font-size:12px;opacity:.75}
+@media(max-width:560px){.gb-row{grid-template-columns:1fr auto}.gb-pr{grid-column:1/-1;grid-row:2}.gb-a{grid-row:1;grid-column:2}.gb-row.other{grid-template-columns:1fr}}
 .mn-card{background:var(--soft);border-radius:16px;padding:18px 20px;border-top:6px solid #0e1726}
 .mn-card h3{margin:0 0 10px;font-size:21px}
 .mn-card ul{margin:0;padding-left:18px;display:grid;gap:8px}
@@ -660,6 +682,11 @@ document.documentElement.classList.add("js")
     <p class="pros-k">Kevin's Money News</p>
     <h2 id="money-h">Save a few bucks this week</h2>
     <p class="sub" id="mn-checked"></p>
+    <div class="gasboard" id="gas-board" aria-labelledby="gas-h">
+      <div class="gb-top"><span class="gb-dot" aria-hidden="true"></span><h3 id="gas-h">Kevin's Gas Watch</h3><span class="gb-sub">Warehouse clubs near Mount Clemens · regular gas</span></div>
+      <ol class="gb-list" id="gas-list"></ol>
+      <p class="gb-foot" id="gas-foot"></p>
+    </div>
     <h3 class="mn-h">Kevin's deals of the week</h3>
     <div class="deals" id="mn-deals"></div>
     <div class="mn-grid">
@@ -1474,6 +1501,19 @@ addEventListener('load',()=>{setH();setTimeout(top,0)});addEventListener('pagesh
 }catch(err){console.warn("Site feature skipped:",err)}</script>
 <script>try{
 /* Kevin's Money News. Refresh this list weekly: only real prices read from the stores' own pages, with the date checked. */
+/* GAS board. Prices read from each club's own website. Update the time and prices each check. reg/prem in dollars, e.g. 2.999 */
+var GAS={
+  checked:'Dec 31, 3:25 PM',
+  note:'Costco and Sam\'s Club gas stations are closed New Year\'s Day, Jan 1.', /* set to '' when it no longer applies */
+  avg:3.38, /* Metro Detroit average, regular, from AAA */
+  stations:[
+    {name:'Costco',city:'Roseville',addr:'27118 Gratiot Ave, Roseville, MI 48066',reg:2.999,prem:4.099,src:'https://www.costco.com/w/-/mi/roseville/394',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2027118%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
+    {name:'Sam\'s Club',city:'Roseville',addr:'31720 Gratiot Ave, Roseville, MI 48066',reg:3.029,prem:4.189,src:'https://www.samsclub.com/club/6662-roseville-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2031720%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
+    {name:'Sam\'s Club',city:'Utica',addr:'45600 Utica Park Blvd, Utica, MI 48315',reg:3.059,prem:4.169,src:'https://www.samsclub.com/club/6664-utica-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2045600%20Utica%20Park%20Blvd%2C%20Utica%2C%20MI%2048315'},
+    {name:'Costco',city:'Shelby Twp (Lakeside)',addr:'45460 Market St, Shelby Township, MI 48315',reg:3.099,prem:4.189,src:'https://www.costco.com/w/-/mi/shelby-township/374',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2045460%20Market%20St%2C%20Shelby%20Township%2C%20MI%2048315'},
+    {name:'BJ\'s',city:'Chesterfield',addr:'45101 Towne Center Blvd, Chesterfield, MI 48047',reg:null,prem:null,src:'https://www.bjs.com/cl/chesterfield/0385',dir:'https://www.google.com/maps/dir/?api=1&destination=BJ%27s%2C%2045101%20Towne%20Center%20Blvd%2C%20Chesterfield%2C%20MI%2048047',note:'Price shows in the BJ\'s app, not on its website. Gas hours Mon to Sat 6:30 am to 10 pm, Sun 6:30 am to 9 pm.'}
+  ]
+};
 var MONEY_NEWS={
   checked:'Dec 31, 2026',
   deals:{
@@ -1515,6 +1555,17 @@ for(const k of ['hd','lw','mn']){const st=N.deals[k],card=mk('div','deal '+k);ca
     card.append(ul);const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
   else{const p=mk('p','soon','Deals coming soon. ');p.append(link(st.more,'See '+st.name+' deals now'));card.append(p)}
   box.append(card)}
+{const L=$('gas-list'),Gs=GAS.stations,priced=Gs.filter(x=>x.reg).sort((a,b)=>a.reg-b.reg),rest=Gs.filter(x=>!x.reg),low=priced.length?priced[0].reg:0;
+const fmt=v=>{const c=Math.round(v*1000),d=Math.floor(c/1000),m=String(Math.floor((c%1000)/10)).padStart(2,'0'),t=c%10;const e=mk('span','gb-p');e.append('$'+d+'.'+m);if(t)e.append(mk('sup','',String(t)));return e};
+for(const x of priced.concat(rest)){const li=mk('li','gb-row'+(x.reg&&x.reg===low?' best':''));
+  const nm=mk('div','gb-n');nm.append(mk('b','',x.name),mk('span','',x.city));if(x.reg&&x.reg===low)nm.append(mk('span','gb-best','Cheapest right now'));li.append(nm);
+  const pr=mk('div','gb-pr');
+  if(x.reg){pr.append(fmt(x.reg));const df=Math.round((GAS.avg-x.reg)*100);pr.append(mk('span','gb-d'+(df>=0?' dn':' up'),(df>=0?'▼ ':'▲ ')+Math.abs(df)+'¢ vs avg'));if(x.prem){const pp=mk('span','gb-prem','Premium ');pp.append(fmt(x.prem));pr.append(pp)}}
+  else pr.append(mk('span','gb-na',x.note||'No price posted'));
+  li.append(pr);
+  const ac=mk('div','gb-a');const dr=link(x.dir,'Directions');dr.className='btn gold';ac.append(dr);const sr=link(x.src,'Club page');sr.className='gb-src';ac.append(sr);li.append(ac);L.append(li)}
+const oth=mk('li','gb-row other');const on=mk('div','gb-n');on.append(mk('b','','Marathon, BP, Speedway and others'),mk('span','','Prices change by the hour at regular stations'));oth.append(on,mk('div','gb-pr gb-na','Check the free GasBuddy app for the cheapest one near you right now.'));L.append(oth);
+$('gas-foot').textContent='Prices checked '+GAS.checked+' on each club\'s own website, and may change. Club pumps are for members. Metro Detroit average $'+GAS.avg.toFixed(2)+' (AAA).'+(GAS.note?' '+GAS.note:'')}
 const g=$('mn-gas'),G=N.gas;g.append(mk('h3','','Gas prices'));const big=mk('div','gasbig');big.append(mk('b','','$'+G.metro),mk('span','','Metro Detroit average, regular'));g.append(big);
 const row=mk('div','gasrow');row.append(mk('span','','Michigan $'+G.mi),mk('span','','Week ago $'+G.week),mk('span','','Year ago $'+G.year));g.append(row);
 const gp=mk('p','');gp.append('For the cheapest stations near you, check the free GasBuddy app. ');gp.append(link(G.src,'AAA Michigan prices'));g.append(gp);
