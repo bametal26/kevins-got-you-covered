@@ -95,7 +95,7 @@
 --red:#b3261e;--red2:light-dark(#8f1d17,#2a0f0d);--ink:light-dark(#1c1c1c,#f2efe9);--bg:light-dark(#ffffff,#141313);--soft:light-dark(#f4f1ec,#1f1d1c);--line:light-dark(#d9d3c9,#3a3532);--blue:light-dark(#1f5fa0,#7fb2e6);--muted:light-dark(#555,#b9b3ab);--field:light-dark(#fff,#262322)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
+html{scroll-padding-top:var(--navh,96px);scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
@@ -1360,6 +1360,14 @@ document.querySelectorAll('.pros-list').forEach(ul=>{
   if(!PROS.length)ul.closest('.pros').hidden=true;
 });
 
+}catch(err){console.warn("Site feature skipped:",err)}</script>
+<script>try{
+/* Keep the top of each page out from under the sticky header: measure it, and land view links at the very top. */
+const nav=document.querySelector('nav');
+const setH=()=>{if(nav)document.documentElement.style.setProperty('--navh',(nav.offsetHeight+10)+'px')};
+setH();addEventListener('resize',setH);
+const top=()=>{const h=location.hash.split('/')[0],el=h&&document.getElementById(h.slice(1));if(!h||(el&&(el.classList.contains('view')||el.matches('.view > :first-child'))))window.scrollTo(0,0)};
+addEventListener('load',()=>{setH();setTimeout(top,0)});addEventListener('pageshow',()=>setTimeout(top,0));
 }catch(err){console.warn("Site feature skipped:",err)}</script>
 </body>
 </html>
