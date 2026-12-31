@@ -295,12 +295,12 @@ html.js .view.on{animation:vin .3s ease}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html.js .view.on{animation:none}}
 nav.top .links{gap:4px}nav.top .links a{white-space:nowrap;padding:8px 10px}nav.top .logo span{white-space:nowrap}@media(max-width:1480px){nav.top .links{display:none}}
-nav.top .links a{padding:8px 12px;border-radius:999px;opacity:1;font-weight:700}
+nav.top .links a{padding:8px 12px;border-radius:10px;opacity:1;font-weight:700}
 nav.top .links a[aria-current="page"]{background:#fff;color:var(--red);text-decoration:none}
 nav.top .links a:hover{text-decoration:none;background:rgba(255,255,255,.16)}
 nav.top .links a[aria-current="page"]:hover{background:#fff}
 .navr,.navl{display:flex;align-items:center;gap:10px}
-.ncall{min-height:44px;padding:0 16px}
+.ncall{min-height:44px;padding:0 16px;border-radius:10px}
 .menu-btn{width:48px;height:48px;border-radius:12px;border:2px solid #fff;background:transparent;display:grid;place-content:center;gap:5px;cursor:pointer;padding:0}
 .menu-btn span{display:block;width:22px;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .25s}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -317,7 +317,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .menu ul a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:800;font-size:18px}
 .menu ul a[aria-current="page"]{background:var(--red);color:#fff}
 .menu ul a:not([aria-current]):hover{background:var(--soft)}
-.menu-cta{display:grid;gap:10px;margin-top:6px}
+.menu-cta{display:grid;gap:10px;margin-top:6px}.menu-cta .btn{border-radius:12px}
 .menu-note{color:var(--muted);font-size:14px;text-align:center}
 .tabbar{display:none}
 .pairs,.gallery{display:grid;grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 2px 14px;gap:14px;scrollbar-width:thin}
@@ -617,6 +617,16 @@ details.qa.need{border-color:#e8b800}
 .projoin{margin-top:28px;padding-top:20px;border-top:2px solid var(--line)}.projoin h3{margin:0 0 6px}
 .safety{background:var(--soft)}
 .calcp{display:flex;gap:18px;align-items:center}.calcp img{width:84px;height:84px;border-radius:20px;flex:0 0 auto;border:3px solid var(--red)}.calcp p{margin:6px 0 12px}@media(max-width:520px){.calcp{align-items:flex-start}.calcp img{width:64px;height:64px}}
+.sexmap{padding-block:clamp(22px,3vw,36px);background:var(--soft)}
+.smap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.smap-map{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit;border:3px solid var(--red);border-radius:18px;padding:12px;background:var(--bg)}
+.smap-map:hover{box-shadow:0 6px 20px rgba(0,0,0,.15)}.smap-map svg{width:100%;max-width:190px;height:auto}
+.smap-co{fill:#f3d9d6;stroke:#b3261e;stroke-width:4;stroke-linejoin:round}.smap-lake{fill:#cfe3f5}
+.smap-t{font:900 18px Archivo,system-ui,sans-serif;fill:#8f1d17}.smap-w{font:700 11px Archivo,system-ui,sans-serif;fill:#1f5fa0}
+.smap-tap{font-weight:900;color:var(--red);text-align:center;font-size:15px}
+.smap-txt h2{margin:4px 0 10px}.smap-txt p{margin:0 0 12px}.smap-small{font-size:15px;color:var(--muted)}
+.btn.big{min-height:58px;font-size:19px;padding:0 28px}
+@media(max-width:600px){.smap{grid-template-columns:minmax(0,1fr)}.smap-map{order:2}.smap-txt .btn.big{width:100%}}
 .safe-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}.safe-top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 auto}
 .safe-top h2{margin:2px 0 6px}.safe-eye{margin:0;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.safe-k{margin:0;font-style:italic}
 .safe-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -701,6 +711,21 @@ document.documentElement.classList.add("js")
     <div class="toon-bar"><span class="toon-cap" id="kvid-cap">Kevin's Got You Covered · cartoon videos coming soon</span></div>
   </figure>
 </header>
+<section class="band sexmap" id="offender-check" aria-labelledby="sexmap-h">
+  <div class="wrap smap">
+    <a class="smap-map" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener" aria-label="Tap to see the official Macomb County map on the Michigan State Police site">
+      <svg viewBox="0 0 220 260" role="img" aria-hidden="true"><path class="smap-lake" d="M150 150 C175 150 200 165 220 175 L220 260 L150 260 C152 232 160 215 172 205 C160 195 148 178 150 150Z"/><path class="smap-co" d="M18 10 H196 V118 C188 126 178 128 170 136 C158 140 150 148 150 160 C150 180 160 194 168 206 C156 214 148 230 146 250 H18 Z"/><text x="82" y="120" text-anchor="middle" class="smap-t">MACOMB</text><text x="82" y="142" text-anchor="middle" class="smap-t">COUNTY</text><text x="196" y="232" text-anchor="middle" class="smap-w">Lake</text><text x="196" y="246" text-anchor="middle" class="smap-w">St. Clair</text></svg>
+      <span class="smap-tap">Tap to see the official Macomb County map</span>
+    </a>
+    <div class="smap-txt">
+      <p class="safe-eye">Family safety</p>
+      <h2 id="sexmap-h">Check sex offenders near you</h2>
+      <p>The Michigan State Police keep the official map. Under <b>See a Neighborhood Map</b>, type your address, pick how far around it to look, and tap Map.</p>
+      <p><a class="btn red big" href="https://mspsor.com/Home/Search" target="_blank" rel="noopener">Check sex offenders near you</a></p>
+      <p class="smap-small">Near a state line? Use the <a href="https://www.nsopw.gov/" target="_blank" rel="noopener">national search (NSOPW)</a>. Report numbers are in the <a href="#family-safety">Family safety box</a> below. Use this to keep your family safe. Harassing anyone on the list is against the law.</p>
+    </div>
+  </div>
+</section>
 <section class="band save" id="why" aria-labelledby="save-h">
   <div class="wrap">
     <figure class="talk" data-greet data-lines="[&quot;Measure twice, buy once.&quot;, &quot;Send me a photo, I'll take a look.&quot;, &quot;Got a squeaky door? I got you covered.&quot;, &quot;Small jobs welcome. Honey-do lists too.&quot;, &quot;Buy it yourself and I'll put it in.&quot;]"><img src="photos/kevin-cartoon-tools.jpg" alt="Cartoon Kevin" width="320" height="320" loading="lazy" decoding="async"><figcaption class="bubble" aria-live="polite">Measure twice, buy once.</figcaption></figure>
