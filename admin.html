@@ -45,11 +45,12 @@ input,textarea,select{font:inherit;width:100%;padding:9px 10px;border:1px solid 
     <button class="btn g" data-f="open" aria-pressed="false">No Kevin answer yet</button>
     <button class="btn g" data-f="jobs" aria-pressed="false">Jobs</button>
     <button class="btn g" data-f="pros" aria-pressed="false">Local Pros</button>
+    <button class="btn g" data-f="deals" aria-pressed="false">Neighbor deals</button>
     <button class="btn g" data-f="bans" aria-pressed="false">Blocked</button>
   </div>
   <p class="msg" id="msg" aria-live="polite"></p>
   <div id="list"></div>
-  <p class="note"><b>Jobs and Local Pros</b> wait for your Approve before they show. Jobs come down after 30 days. When you approve a Local Pro, text them their code with the button.</p>
+  <p class="note"><b>Jobs and Local Pros</b> wait for your Approve before they show. <b>Neighbor deals</b> go live right away and come down after 7 days or their end date; hide or block any bad ones here. Jobs come down after 30 days. When you approve a Local Pro, text them their code with the button.</p>
   <p class="note"><b>What blocking does:</b> it stops that phone or computer's browser and that exact name from posting again. Someone who clears their browser, switches to another device or uses a new name can still post. The swearing and insult filter still checks every post, and you can hide or delete anything here.</p>
 </section>
 </main>
@@ -69,7 +70,7 @@ $('send').addEventListener('click',async()=>{say($('signmsg'),'','Sending...');
   say($('signmsg'),r.error?'err':'ok',r.error?('Could not send: '+r.error.message):'Sent. Check '+ADMIN+' for the sign-in link (look in Spam too).')});
 $('out').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()}));
-let Q=[],A=[],B=[],J=[],PR=[],CODES={};
+let Q=[],A=[],B=[],J=[],PR=[],CODES={},DEALS=[];
 const when=d=>new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const pic=u=>{if(!u||u.indexOf(PHOTO_PREFIX)!==0)return null;const a=mk('a');a.href=u;a.target='_blank';a.rel='noopener';const i=mk('img');i.src=u;i.alt='Posted photo';i.loading='lazy';a.append(i);return a};
 const load=async()=>{say($('msg'),'','Loading...');
@@ -78,9 +79,9 @@ const load=async()=>{say($('msg'),'','Loading...');
     sb.from('bans').select('id,created_at,name,reason').order('created_at',{ascending:false})]);
   const e=q.error||a.error||b.error;if(e){say($('msg'),'err','Could not load: '+e.message);return}
   Q=q.data;A=a.data;B=b.data;
-  const [j,pr,cd]=await Promise.all([sb.from('jobs').select('id,created_at,expires_at,kind,title,details,pay,town,contact,photo_url,approved,hidden').order('created_at',{ascending:false}).limit(500),
-    sb.from('pros').select('id,created_at,name,trade,business,town,phone,website,license,approved,hidden').order('created_at',{ascending:false}).limit(500),sb.rpc('pro_codes')]);
-  J=j.error?[]:j.data;PR=pr.error?[]:pr.data;CODES={};if(!cd.error)for(const r of cd.data)CODES[r.id]=r.code;
+  const [j,pr,cd,dl]=await Promise.all([sb.from('jobs').select('id,created_at,expires_at,kind,title,details,pay,town,contact,photo_url,approved,hidden').order('created_at',{ascending:false}).limit(500),
+    sb.from('pros').select('id,created_at,name,trade,business,town,phone,website,license,approved,hidden').order('created_at',{ascending:false}).limit(500),sb.rpc('pro_codes'),sb.from('deals').select('id,created_at,item,store,town,price,was_price,ends_on,photo_url,likes,hidden').order('created_at',{ascending:false}).limit(300)]);
+  J=j.error?[]:j.data;DEALS=dl&&!dl.error?dl.data:[];PR=pr.error?[]:pr.data;CODES={};if(!cd.error)for(const r of cd.data)CODES[r.id]=r.code;
   const pj=J.filter(x=>!x.approved&&!x.hidden).length,pp=PR.filter(x=>!x.approved&&!x.hidden).length;
   document.querySelector('[data-f=jobs]').textContent='Jobs'+(pj?' ('+pj+' waiting)':'');document.querySelector('[data-f=pros]').textContent='Local Pros'+(pp?' ('+pp+' waiting)':'');say($('msg'),'','');draw()};
 const act=async(fn,ok)=>{say($('msg'),'','Working...');const r=await fn();if(r&&r.error){say($('msg'),'err','That did not work: '+r.error.message);return}say($('msg'),'ok',ok);await load()};
@@ -91,6 +92,16 @@ const tools=(table,p)=>{const r=mk('div','row');r.style.marginTop='8px';
   if(!p.is_kevin&&p.seed_order==null){const bn=mk('button','btn dk','Block + hide');bn.onclick=()=>{const why=prompt('Block this poster? Optional note for yourself (why):','');if(why===null)return;act(()=>sb.rpc('ban_post',{post_table:table,post_id:p.id,why:why||null}),'Blocked and hidden.')};r.append(bn)}
   return r};
 const draw=()=>{const L=$('list');L.innerHTML='';
+  if(filter==='deals'){if(!DEALS.length)L.append(mk('p',null,'No neighbor deals yet.'));
+    for(const x of DEALS){const old=new Date(x.created_at)<new Date(Date.now()-7*864e5)||(x.ends_on&&x.ends_on<new Date().toLocaleDateString('en-CA',{timeZone:'America/Detroit'}));
+      const c=mk('div','card post'+(x.hidden?' hidden':''));c.append(mk('h3',null,x.item+' · $'+Number(x.price).toFixed(2)+(x.was_price?' (was $'+Number(x.was_price).toFixed(2)+')':'')),
+        mk('p','meta',(x.hidden?'Hidden':(old?'Expired':'LIVE'))+' · '+x.store+(x.town?', '+x.town:'')+' · posted '+when(x.created_at)+(x.ends_on?' · ends '+x.ends_on:'')+' · '+x.likes+' said still good'));
+      const ph=pic(x.photo_url);if(ph)c.append(ph);
+      const r=mk('div','row');r.style.marginTop='8px';
+      const h=mk('button','btn g',x.hidden?'Show again':'Hide');h.onclick=()=>act(()=>sb.from('deals').update({hidden:!x.hidden}).eq('id',x.id),x.hidden?'Showing it again.':'Hidden.');
+      const d=mk('button','btn g','Delete');d.onclick=()=>{if(confirm('Delete this deal for good?'))act(()=>sb.from('deals').delete().eq('id',x.id),'Deleted.')};
+      const bn=mk('button','btn dk','Block + hide');bn.onclick=()=>{const why=prompt('Block whoever posted this? Optional note:','');if(why===null)return;act(()=>sb.rpc('ban_item',{item_table:'deals',item_id:x.id,why:why||null}),'Blocked and hidden.')};
+      r.append(h,d,bn);c.append(r);L.append(c)}return}
   if(filter==='jobs'){const L2=J.slice().sort((a,b)=>(a.approved-b.approved)||(new Date(b.created_at)-new Date(a.created_at)));if(!L2.length)L.append(mk('p',null,'No job posts yet.'));
     for(const x of L2){const live=x.approved&&!x.hidden&&new Date(x.expires_at)>new Date();const c=mk('div','card post'+(x.hidden?' hidden':''));
       c.append(mk('span','tag',x.kind==='hiring'?'Hiring':'Looking for work'),mk('h3',null,x.title),mk('p','meta',(x.approved?(live?'LIVE':'Expired'):(x.hidden?'Hidden':'WAITING FOR YOU'))+' · posted '+when(x.created_at)+' · comes down '+when(x.expires_at)+(x.town?' · '+x.town:'')));

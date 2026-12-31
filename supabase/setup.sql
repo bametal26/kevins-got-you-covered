@@ -1,5 +1,5 @@
 -- If Supabase asks, choose Run without RLS; this script turns RLS on itself.
--- Kevin's Got You Covered: Ask a Pro board, Local Pros and Local Jobs
+-- Kevin's Got You Covered: Ask a Pro board, Local Pros, Local Jobs and Neighbor Deal Lookout
 -- Paste this whole script into Supabase > SQL Editor > New query, then press Run.
 -- Safe to run again: it only adds what's missing and refreshes the rules.
 
@@ -83,6 +83,29 @@ create table if not exists public.jobs (
   check (kind <> 'hiring' or (pay is not null and char_length(trim(pay)) > 0))
 );
 create index if not exists jobs_live_idx on public.jobs (approved, hidden, expires_at);
+
+-- Neighbor Deal Lookout: deals neighbors share. They go live right away and come down after 7 days or their end date.
+create table if not exists public.deals (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  item text not null check (char_length(item) between 3 and 120),
+  store text not null check (char_length(store) between 2 and 60),
+  town text check (char_length(town) <= 40),
+  price numeric(10,2) not null check (price >= 0 and price <= 100000),
+  was_price numeric(10,2) check (was_price is null or (was_price > 0 and was_price <= 100000)),
+  ends_on date,
+  photo_url text check (photo_url is null or photo_url like 'https://oyyptqgyuassmnimyzaw.supabase.co/storage/v1/object/public/photos/%'),
+  device_id text,
+  likes int not null default 0,
+  hidden boolean not null default false
+);
+create index if not exists deals_live_idx on public.deals (hidden, created_at);
+create table if not exists public.deal_likes (
+  deal_id uuid not null references public.deals(id) on delete cascade,
+  device_id text not null,
+  created_at timestamptz not null default now(),
+  primary key (deal_id, device_id)
+);
 
 -- 3. Ban check (reads the bans list without letting the public see it)
 create or replace function public.is_banned(dev text, who text) returns boolean
@@ -267,6 +290,8 @@ begin
     select count(*) into n from public.jobs where device_id = dev and created_at > now() - interval '1 day';
   elsif item_table = 'pros' then
     select count(*) into n from public.pros where device_id = dev and created_at > now() - interval '1 day';
+  elsif item_table = 'deals' then
+    select count(*) into n from public.deals where device_id = dev and created_at > now() - interval '1 day';
   else
     n := 0;
   end if;
@@ -407,6 +432,9 @@ begin
   elsif item_table = 'pros' then
     select device_id, name into dev, who from public.pros where id = item_id;
     update public.pros set hidden = true, approved = false where id = item_id;
+  elsif item_table = 'deals' then
+    select device_id into dev from public.deals where id = item_id;
+    update public.deals set hidden = true where id = item_id;
   else
     raise exception 'Unknown list.';
   end if;
@@ -417,6 +445,83 @@ revoke execute on function public.pro_codes() from public, anon;
 grant execute on function public.pro_codes() to authenticated;
 revoke execute on function public.ban_item(text, uuid, text) from public, anon;
 grant execute on function public.ban_item(text, uuid, text) to authenticated;
+
+-- 6d. Neighbor Deal Lookout checks: kind words, no phone numbers or addresses, not banned, 5 a day
+create or replace function public.check_deal() returns trigger
+language plpgsql set search_path = public as $$
+declare today date := (now() at time zone 'America/Detroit')::date;
+begin
+  if public.is_admin() or current_user not in ('anon', 'authenticated') then
+    return new;
+  end if;
+  if new.device_id is null or char_length(new.device_id) not between 8 and 64 then
+    raise exception 'Please refresh the page and try again.';
+  end if;
+  if not public.is_kind(new.item) or not public.is_kind(new.store) or not public.is_kind(coalesce(new.town, '')) then
+    raise exception 'Please keep it kind: no swearing, insults or links.';
+  end if;
+  if public.has_contact(new.item) or public.has_contact(new.store) or public.has_contact(coalesce(new.town, '')) then
+    raise exception 'Please leave out phone numbers, emails and street addresses. The store and town are enough.';
+  end if;
+  if new.ends_on is not null and new.ends_on < today then
+    raise exception 'That end date already passed.';
+  end if;
+  if new.ends_on is not null and new.ends_on > today + 90 then
+    new.ends_on := null;
+  end if;
+  if new.was_price is not null and new.was_price <= new.price then
+    new.was_price := null;
+  end if;
+  if public.is_banned(new.device_id, null) then
+    raise exception 'Posting is turned off for this device.';
+  end if;
+  if public.recent_count('deals', new.device_id) >= 5 then
+    raise exception 'That''s the limit for today. Try again tomorrow.';
+  end if;
+  new.hidden := false;
+  new.likes := 0;
+  new.created_at := now();
+  return new;
+end
+$$;
+drop trigger if exists deals_check on public.deals;
+create trigger deals_check before insert on public.deals
+  for each row execute function public.check_deal();
+
+alter table public.deals enable row level security;
+alter table public.deal_likes enable row level security;
+revoke all on public.deals, public.deal_likes from anon, authenticated;
+grant select (id, created_at, item, store, town, price, was_price, ends_on, photo_url, likes, hidden) on public.deals to anon, authenticated;
+grant insert (item, store, town, price, was_price, ends_on, photo_url, device_id) on public.deals to anon, authenticated;
+grant update (hidden), delete on public.deals to authenticated;
+
+drop policy if exists "read live deals" on public.deals;
+create policy "read live deals" on public.deals for select
+  using ((not hidden and created_at > now() - interval '7 days'
+          and (ends_on is null or ends_on >= (now() at time zone 'America/Detroit')::date)) or public.is_admin());
+drop policy if exists "post deals" on public.deals;
+create policy "post deals" on public.deals for insert with check (true);
+drop policy if exists "admin edits deals" on public.deals;
+create policy "admin edits deals" on public.deals for update using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin deletes deals" on public.deals;
+create policy "admin deletes deals" on public.deals for delete using (public.is_admin());
+
+-- "Still good?" thumbs up: one per device per deal; returns the new count
+create or replace function public.like_deal(d uuid, dev text) returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if dev is null or char_length(dev) not between 8 and 64 then raise exception 'Please refresh the page and try again.'; end if;
+  if not exists (select 1 from public.deals where id = d and not hidden) then raise exception 'That deal is gone.'; end if;
+  if public.is_banned(dev, null) then raise exception 'Posting is turned off for this device.'; end if;
+  insert into public.deal_likes (deal_id, device_id) values (d, dev) on conflict do nothing;
+  if found then update public.deals set likes = likes + 1 where id = d; end if;
+  select likes into n from public.deals where id = d;
+  return n;
+end
+$$;
+revoke execute on function public.like_deal(uuid, text) from public;
+grant execute on function public.like_deal(uuid, text) to anon, authenticated;
 
 -- 7. Photo uploads: public to view, 5 MB max, pictures only, new files only
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -473,8 +578,12 @@ insert into public.answers (question_id, body, name, is_kevin) select id, 'Meije
 insert into public.questions (topic, body, name, seed_key, seed_order) values ('deals', 'How do I save on materials?', 'Kevin', 'deals-2', 20) on conflict (seed_key) do nothing;
 insert into public.answers (question_id, body, name, is_kevin) select id, 'Buy them yourself and skip the contractor markup. Check the store''s clearance section, and ask Kevin what to get before you buy.', 'Kevin', true from public.questions where seed_key = 'deals-2' and not exists (select 1 from public.answers a where a.question_id = public.questions.id and a.is_kevin);
 insert into public.questions (topic, body, name, seed_key, seed_order) values ('deals', 'Got a good local deal?', 'Kevin', 'deals-3', 21) on conflict (seed_key) do nothing;
-insert into public.answers (question_id, body, name, is_kevin) select id, 'Send it with the form below. Kevin adds good ones here so your neighbors can save too.', 'Kevin', true from public.questions where seed_key = 'deals-3' and not exists (select 1 from public.answers a where a.question_id = public.questions.id and a.is_kevin);
+insert into public.answers (question_id, body, name, is_kevin) select id, 'Share it on the Neighbor Deal Lookout: tap Share a deal above, add a photo of the shelf tag, and it goes live for your neighbors right away.', 'Kevin', true from public.questions where seed_key = 'deals-3' and not exists (select 1 from public.answers a where a.question_id = public.questions.id and a.is_kevin);
 insert into public.questions (topic, body, name, seed_key, seed_order) values ('other', 'Electrical question?', 'Kevin', 'other-1', 22) on conflict (seed_key) do nothing;
 insert into public.answers (question_id, body, name, is_kevin) select id, 'You can reset a tripped breaker or press Reset on a GFCI outlet. If it trips again, smells hot or an outlet feels warm, turn it off and call a licensed electrician.', 'Kevin', true from public.questions where seed_key = 'other-1' and not exists (select 1 from public.answers a where a.question_id = public.questions.id and a.is_kevin);
 insert into public.questions (topic, body, name, seed_key, seed_order) values ('other', 'Not sure where to ask?', 'Kevin', 'other-2', 23) on conflict (seed_key) do nothing;
 insert into public.answers (question_id, body, name, is_kevin) select id, 'Ask here. Kevin or a neighbor will point you the right way.', 'Kevin', true from public.questions where seed_key = 'other-2' and not exists (select 1 from public.answers a where a.question_id = public.questions.id and a.is_kevin);
+
+-- Starter answer about sharing deals now points to the Neighbor Deal Lookout
+update public.answers set body = 'Share it on the Neighbor Deal Lookout: tap Share a deal above, add a photo of the shelf tag, and it goes live for your neighbors right away.'
+where is_kevin and body = 'Send it with the form below. Kevin adds good ones here so your neighbors can save too.';
