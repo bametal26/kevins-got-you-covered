@@ -87,6 +87,7 @@
 }
 </script>
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:light dark;
 --red:#b3261e;--red2:light-dark(#8f1d17,#2a0f0d);--ink:light-dark(#1c1c1c,#f2efe9);--bg:light-dark(#ffffff,#141313);--soft:light-dark(#f4f1ec,#1f1d1c);--line:light-dark(#d9d3c9,#3a3532);--blue:light-dark(#1f5fa0,#7fb2e6);--muted:light-dark(#555,#b9b3ab);--field:light-dark(#fff,#262322)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -296,16 +297,17 @@ nav.top .links a{padding:8px 12px;border-radius:999px;opacity:1;font-weight:700}
 nav.top .links a[aria-current="page"]{background:#fff;color:var(--red);text-decoration:none}
 nav.top .links a:hover{text-decoration:none;background:rgba(255,255,255,.16)}
 nav.top .links a[aria-current="page"]:hover{background:#fff}
-.navr{display:flex;align-items:center;gap:10px}
+.navr,.navl{display:flex;align-items:center;gap:10px}
 .ncall{min-height:44px;padding:0 16px}
 .menu-btn{width:48px;height:48px;border-radius:12px;border:2px solid #fff;background:transparent;display:grid;place-content:center;gap:5px;cursor:pointer;padding:0}
 .menu-btn span{display:block;width:22px;height:3px;border-radius:2px;background:#fff;transition:transform .25s,opacity .25s}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu[hidden],.menu-shade[hidden]{display:none!important}
 .menu-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
-.menu{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--bg);color:var(--ink);z-index:31;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:-8px 0 28px rgba(0,0,0,.3);overflow-y:auto;animation:slin .25s ease}
-@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+.menu{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);background:var(--bg);color:var(--ink);z-index:31;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:8px 0 28px rgba(0,0,0,.3);overflow-y:auto;animation:slin .25s ease}
+@keyframes slin{from{transform:translateX(-100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.menu{animation:none}.menu-btn span{transition:none}}
 .menu-head{display:flex;align-items:center;justify-content:space-between}
 .menu-x{width:48px;height:48px;border:0;background:var(--soft);color:var(--ink);border-radius:12px;font-size:28px;cursor:pointer}
@@ -365,14 +367,14 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 <a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main" class="top">
+  <div class="navl"><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <a class="logo" href="#home" aria-label="Kevin's Got You Covered, home">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21 20 7l16 14" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v15h22V19" fill="#fff"/><path d="M17 34v-8h6v8" fill="#b3261e"/></svg>
     <span>Kevin's Got You Covered</span>
-  </a>
+  </a></div>
   <div class="links" role="list"><a role="listitem" href="#home" data-tab="home">Home</a><a role="listitem" href="#services" data-tab="services">Services</a><a role="listitem" href="#work" data-tab="work">Our work</a><a role="listitem" href="#cost" data-tab="cost">Real cost</a><a role="listitem" href="#send" data-tab="send">Send photos</a><a role="listitem" href="#community" data-tab="community">Ask a Pro</a><a role="listitem" href="#about" data-tab="about">About</a></div>
   <div class="navr">
     <a class="btn solid ncall" href="tel:+15862757067" aria-label="Call Kevin at (586) 275-7067"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(586) 275-7067</span></a>
-    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="menu-shade" id="menu-shade" hidden></div>
@@ -955,7 +957,7 @@ filt('pop');
 {
 const box=document.getElementById('tv-box');
 if(box){
-const cfg={symbols:[{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:DJI",title:"Dow 30"},{proName:"CME:LBR1!",title:"Lumber"},{proName:"NYMEX:RB1!",title:"Gasoline"},{proName:"BITSTAMP:BTCUSD",title:"Bitcoin"},{proName:"NYSE:HD",title:"Home Depot"},{proName:"NYSE:LOW",title:"Lowe's"},{proName:"NYSE:GME",title:"GameStop"}],showSymbolLogo:false,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"en"};
+const cfg={symbols:[{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:DJI",title:"Dow 30"},{proName:"BITSTAMP:BTCUSD",title:"Bitcoin"},{proName:"NYSE:HD",title:"Home Depot"},{proName:"NYSE:LOW",title:"Lowe's"},{proName:"NYSE:GME",title:"GameStop"}],showSymbolLogo:false,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"en"};
 let done=false;
 const go=()=>{if(done)return;done=true;
   const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';sc.async=true;sc.text=JSON.stringify(cfg);
