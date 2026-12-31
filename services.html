@@ -470,7 +470,7 @@ nav.top .links a[aria-current="page"]:hover{background:#fff}
 .deals{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .deal{background:var(--soft);border-radius:16px;padding:0 0 14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .deal .tape{--tape:#888;display:block;margin:12px 0 10px -6px;padding:10px 22px;width:max-content;max-width:100%;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;font-stretch:condensed;font-weight:900;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#fff;transform:rotate(-2deg);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(0,0,0,.12)),var(--tape);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 25%,100% 50%,calc(100% - 8px) 75%,100% 100%,0 100%,8px 75%,0 50%,8px 25%)}
-.deal.hd .tape{--tape:#F96302}.deal.lw .tape{--tape:#004990}.deal.mn .tape{--tape:#00843D;color:#FFD200}
+.deal.cl .tape{--tape:#b3261e}.deal.cl{grid-column:1/-1}.deal.cl ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.deal.hd .tape{--tape:#F96302}.deal.lw .tape{--tape:#004990}.deal.mn .tape{--tape:#00843D;color:#FFD200}
 .deal ul{list-style:none;margin:0;padding:0 16px;display:grid;gap:10px}
 .deal li{position:relative;background:var(--bg);border-radius:12px;padding:12px 14px}
 .deal li{padding:0}
@@ -1153,6 +1153,9 @@ var WORK=[
   {pair:['yard-before.jpg','yard-after-fence-lawn.jpg'],alt:['Backyard before: bare dirt and dead grass','Backyard after: regraded with new lawn and a privacy fence'],cap:'Yard regraded, new lawn and privacy fence',tags:['outdoor']},
   {pair:['hot-tub-pad-before.jpg','hot-tub-pad-after.jpg'],alt:['Hot tub pad frame with base panels laid','Hot tub sitting level on the finished pad'],cap:'Hot tub pad built and leveled',tags:['outdoor']},
   {pair:['basement-floor-coating-in-progress.jpg','basement-floor-coating-done.jpg'],alt:['Basement floor mid-job, being cleaned and prepped','Basement floor finished with a gray coating'],cap:'Basement floor coating',tags:['indoor']},
+  {pair:['side-yard-before.jpg','side-yard-after-sod.jpg'],alt:['Side yard before: dead, patchy grass along the fence and boardwalk','Side yard after: fresh green sod along the fence and boardwalk'],cap:'Side yard: dead grass out, fresh sod in',tags:['outdoor']},
+  {src:'bathroom-vanity-lighting.jpg',alt:'Bathroom with a new white vanity, black mirror, light bar and marble-look tile floor',cap:'Bathroom: vanity, mirror, light and tile floor',tags:['indoor']},
+  {src:'fence-privacy-screen.jpg',alt:'Black privacy screen fastened across a chain-link fence between wood fence sections',cap:'Privacy screen on a chain-link fence',tags:['outdoor']},
   {src:'walkway-rock-edging.jpg',alt:'Front walkway lined with black landscape edging and river rock',cap:'Front walkway: landscape edging and river rock',tags:['outdoor']},
   {src:'drywall-patch-in-progress.jpg',alt:'Wall with fresh drywall patches before painting',cap:'Drywall patching before paint',tags:['indoor']},
   {src:'shower-tile-accent-band.jpg',alt:'White marble-look shower tile with a gray mosaic accent band',cap:'Shower tile with mosaic accent band',tags:['indoor']},
@@ -1656,9 +1659,19 @@ var MONEY_NEWS={
       {t:'CRAFTSMAN VERSASTACK Rolling Tool Box',now:99.00,was:139.00,url:'https://www.lowes.com/pd/CRAFTSMAN-VERSASTACK-17-126-in-Plastic-Metal-Wheeled-Lockable-Tool-Box/1001339738',note:'S. Clinton Twp store price.'},
       {t:'CRAFTSMAN 2000 Series 52 in. 10-Drawer Rolling Tool Cabinet',now:449.00,was:539.00,url:'https://www.lowes.com/pd/CRAFTSMAN-CFT-52-In-Blk-10-Drwr-Cabinet/5002905279',note:'S. Clinton Twp store price.'}
     ],more:'https://www.lowes.com/pl/Deals-on-garage-and-tool-storage/2921983497140'},
-    mn:{name:'Menards',items:[],more:'https://www.menards.com/main/rebates.html'}
+    mn:{name:'Menards',items:[
+      {t:'Delta Nicoli One-Handle Pull-Down Kitchen Faucet',now:199.99,was:null,url:'https://www.menards.com/main/search.html?search=Delta+Nicoli+Pull-Down+Kitchen+Faucet',note:'$219.99 sale price, $199.99 after $20 mail-in rebate. Kevin can install it. Opens a Menards search.',pick:1},
+      {t:'Delta Hycroft 2.0 ProCrylic White Shower with Left Drain',now:679.99,was:707.98,url:'https://www.menards.com/main/search.html?search=Delta+Hycroft+2.0+Shower+Left+Drain',note:'Opens a Menards search.'},
+      {t:'CustomCraft Pre-Cut 4 ft Laminate Countertop',now:59.99,was:null,url:'https://www.menards.com/main/search.html?search=CustomCraft+Pre-Cut+4+Laminate+Countertop',note:'Price after mail-in rebate. Opens a Menards search.'},
+      {t:'AULTRA Square Night Light, 6-Pack',now:4.99,was:null,url:'https://www.menards.com/main/search.html?search=AULTRA+Night+Light',note:'Daily Deal. Opens a Menards search.'}
+    ],src:'Menards app, Chesterfield store, checked Dec 31.',more:'https://www.menards.com/main/rebates.html'}
   },
-  gas:{mi:'3.37',metro:'3.38',week:'3.46',year:'2.78',src:'https://gasprices.aaa.com/?state=MI'},
+  clearance:[
+    {store:"Lowe's",t:'Kobalt 24V Brushless Cordless Reciprocating Saw (tool only)',now:69.00,was:129.00,url:'https://www.lowes.com/pd/Kobalt-24-volt-Max-Variable-Brushless-Cordless-Reciprocating-Saw-Tool-Only/5013201385',note:"Closeout. Only 1 showed at S. Clinton Twp.",pick:1},
+    {store:'Menards',t:'Amerelle Toggle Duplex Wallplate, 6-Pack',now:0.50,was:3.36,url:'https://www.menards.com/main/search.html?search=Amerelle+Toggle+Duplex+Wallplate',note:'While supplies last, Chesterfield store (Menards app). Opens a Menards search.'},
+    {store:"Lowe's",t:'Holiday Living 100-Count Warm White LED String Lights',now:3.25,was:12.98,url:'https://www.lowes.com/pd/Holiday-Living-HL-SL-100CT-WARM-WHITE/5018669419',note:'Clearance. Stock up for next year.'}
+  ],
+  gas:{mi:'3.37',metro:'3.38',week:'3.52',year:'2.75',src:'https://gasprices.aaa.com/?state=MI'},
   tips:[
     {t:'Meijer mPerks is free. Points can take up to $1 off a gallon of gas at Meijer.',url:'https://www.meijer.com/mperks'},
     {t:'DTE gas heat customers can get rebates on a home energy assessment and air sealing, through a DTE contractor.',url:'https://www.dteenergy.com/us/en/residential/save-money-energy/get-started-with/home-energy-check-up.html'},
@@ -1683,11 +1696,16 @@ $('mn-checked').textContent='Prices checked '+N.checked+'. Prices change and can
 const box=$('mn-deals');
 for(const k of ['hd','lw','mn']){const st=N.deals[k],card=mk('div','deal '+k);card.append(mk('span','tape',st.name));
   if(st.items.length){const ul=mk('ul');for(const it of st.items){const li=mk('li');const a=link(it.url,'');a.className='deal-card';a.setAttribute('aria-label',it.t+', '+money(it.now)+' at '+st.name+'. Opens the store page.');a.append(mk('span','dt',it.t));
-      const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)),mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
+      const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)));if(it.was)pr.append(mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
       if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal →'));li.append(a);ul.append(li)}
-    card.append(ul);const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
+    card.append(ul);if(st.src)card.append(mk('p','soon',st.src));const more=mk('p','soon');more.append(link(st.more,'See all '+st.name+' deals'));card.append(more)}
   else{const p=mk('p','soon','Deals coming soon. ');p.append(link(st.more,'See '+st.name+' deals now'));card.append(p)}
   box.append(card)}
+if(N.clearance&&N.clearance.length){const card=mk('div','deal cl');card.append(mk('span','tape','Clearance steals'));card.append(mk('p','soon','Clearance stock and prices change by store and sell out fast. Check before you drive.'));const ul=mk('ul');
+  for(const it of N.clearance){const li=mk('li');const a=link(it.url,'');a.className='deal-card';a.setAttribute('aria-label',it.t+', '+money(it.now)+' at '+it.store+'. Opens the store page.');a.append(mk('span','dt',it.store+': '+it.t));
+    const pr=mk('span','pr');pr.append(mk('span','now',money(it.now)));if(it.was)pr.append(mk('span','was',money(it.was)),mk('span','save','Save '+money(it.was-it.now)));a.append(pr);
+    if(it.note)a.append(mk('span','note',it.note));if(it.pick)a.append(mk('span','pick',"Kevin's pick"));a.append(mk('span','vd','View deal →'));li.append(a);ul.append(li)}
+  card.append(ul);box.append(card)}
 {const L=$('gas-list'),Gs=GAS.stations,priced=Gs.filter(x=>x.reg),low=priced.length?Math.min(...priced.map(x=>x.reg)):0;
 let org={lat:GAS.home.lat,lon:GAS.home.lon,label:'from '+GAS.home.label},sortBy='price';
 const mi=(a,b)=>{const R=3958.8,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
