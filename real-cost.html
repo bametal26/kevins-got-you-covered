@@ -1411,12 +1411,12 @@ var WORK=[
 {
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P='photos/';
+const P='photos/',PD=/*dims*/{"backyard-deck.jpg":[1200,900],"backyard-lawn-tree.jpg":[1050,1400],"fence-finished.jpg":[1050,1400],"fence-long-run.jpg":[1050,1400],"flooring-wood-look.jpg":[1050,1400],"garage-storage-build.jpg":[1200,900],"gravel-side-path-fence.jpg":[1400,1050],"hot-tub-pad-after.jpg":[1200,900],"hot-tub-pad-before.jpg":[1200,900],"kevin-cartoon-thumbs-v2.jpg":[320,320],"kevin-cartoon-tools.jpg":[320,320],"kevin-headshot.jpg":[240,240],"kevin-on-the-job.jpg":[1200,1600],"kevin-video-poster-v2.jpg":[896,512],"kitchen-after-white-cabinets.jpg":[720,992],"kitchen-before.jpg":[1200,1600],"kitchen-cabinets.jpg":[1104,1120],"shower-tile-accent-band.jpg":[1200,672],"shower-walk-in-niches.jpg":[1050,1400],"side-yard-after-sod.jpg":[311,552],"side-yard-before.jpg":[1050,1400],"smart-lock-exterior.jpg":[1200,1600],"walkway-rock-edging.jpg":[1200,676],"yard-after-fence-lawn.jpg":[900,1200],"yard-before.jpg":[900,1200]}/*end dims*/,dim=f=>PD[f]?` width="${PD[f][0]}" height="${PD[f][1]}"`:'';
 const pairs=WORK.filter(w=>w.pair),singles=WORK.filter(w=>!w.pair);
 $('pairs').innerHTML=pairs.map((w,i)=>`<figure class="card pre" data-tags="${esc(w.tags.join(' '))} ba" data-i="${WORK.indexOf(w)}">
   <div class="ba" style="--x:50%">
-    <img src="${P+esc(w.pair[1])}" alt="${esc((w.alt||[])[1]||'After: '+w.cap)}" loading="lazy" decoding="async">
-    <img class="bef" src="${P+esc(w.pair[0])}" alt="${esc((w.alt||[])[0]||'Before: '+w.cap)}" loading="lazy" decoding="async">
+    <img src="${P+esc(w.pair[1])}" alt="${esc((w.alt||[])[1]||'After: '+w.cap)}"${dim(w.pair[1])} loading="lazy" decoding="async">
+    <img class="bef" src="${P+esc(w.pair[0])}" alt="${esc((w.alt||[])[0]||'Before: '+w.cap)}"${dim(w.pair[0])} loading="lazy" decoding="async">
     <span class="tag b">Before</span><span class="tag a">After</span>
     <span class="line"></span><span class="knob" aria-hidden="true">&#8596;</span>
     <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: ${esc(w.cap)}">
@@ -1424,7 +1424,7 @@ $('pairs').innerHTML=pairs.map((w,i)=>`<figure class="card pre" data-tags="${esc
   <figcaption><span>${esc(w.cap)}</span><button type="button" class="zoom">View larger</button></figcaption>
 </figure>`).join('');
 $('gallery').innerHTML=singles.map(w=>`<figure class="card pre" data-tags="${esc(w.tags.join(' '))}" data-i="${WORK.indexOf(w)}">
-  <button type="button" class="shot" aria-label="View larger: ${esc(w.cap)}"><img src="${P+esc(w.src)}" alt="${esc(w.alt||w.cap)}" loading="lazy" decoding="async"></button>
+  <button type="button" class="shot" aria-label="View larger: ${esc(w.cap)}"><img src="${P+esc(w.src)}" alt="${esc(w.alt||w.cap)}"${dim(w.src)} loading="lazy" decoding="async"></button>
   <figcaption><span>${esc(w.cap)}</span></figcaption>
 </figure>`).join('');
 for(const r of document.querySelectorAll('.ba input'))r.addEventListener('input',e=>e.target.parentNode.style.setProperty('--x',e.target.value+'%'));
