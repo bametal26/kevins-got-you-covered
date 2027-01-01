@@ -2005,20 +2005,20 @@ addEventListener('load',()=>{setH();setTimeout(top,0)});addEventListener('pagesh
 /* Kevin's Money News. Refresh this list weekly: only real prices read from the stores' own pages, with the date checked. */
 /* GAS board. Prices read from each club's own website. Update the time and prices each check. reg/prem in dollars, e.g. 2.999 */
 var GAS={
-  checked:'Jan 1, 6:50 AM',
+  checked:'Jan 1, 11:50 AM',
   note:'Costco and Sam\'s Club gas stations are closed New Year\'s Day, Jan 1.', /* set to '' when it no longer applies */
-  avg:3.38, /* Metro Detroit average, regular, from AAA */
+  avg:3.36, /* Metro Detroit average, regular, from AAA */
   home:{lat:42.5753,lon:-82.8870,label:'Mount Clemens 48043'}, /* default spot for 'miles away' */
   stations:[
     {name:'Costco',city:'Roseville',addr:'27118 Gratiot Ave, Roseville, MI 48066',lat:42.4957,lon:-82.9365,reg:2.999,prem:4.099,src:'https://www.costco.com/w/-/mi/roseville/394',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2027118%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
     {name:'Sam\'s Club',city:'Roseville',addr:'31720 Gratiot Ave, Roseville, MI 48066',lat:42.5292,lon:-82.9128,reg:2.979,prem:4.089,src:'https://www.samsclub.com/club/6662-roseville-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2031720%20Gratiot%20Ave%2C%20Roseville%2C%20MI%2048066'},
-    {name:'Sam\'s Club',city:'Utica',addr:'45600 Utica Park Blvd, Utica, MI 48315',lat:42.6309,lon:-83.0077,reg:3.059,prem:4.169,src:'https://www.samsclub.com/club/6664-utica-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2045600%20Utica%20Park%20Blvd%2C%20Utica%2C%20MI%2048315'},
+    {name:'Sam\'s Club',city:'Utica',addr:'45600 Utica Park Blvd, Utica, MI 48315',lat:42.6309,lon:-83.0077,reg:3.029,prem:4.149,src:'https://www.samsclub.com/club/6664-utica-mi/fuel-center',dir:'https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Club%2C%2045600%20Utica%20Park%20Blvd%2C%20Utica%2C%20MI%2048315'},
     {name:'Costco',city:'Shelby Twp (Lakeside)',addr:'45460 Market St, Shelby Township, MI 48315',lat:42.6298,lon:-82.9791,reg:3.099,prem:4.189,src:'https://www.costco.com/w/-/mi/shelby-township/374',dir:'https://www.google.com/maps/dir/?api=1&destination=Costco%2C%2045460%20Market%20St%2C%20Shelby%20Township%2C%20MI%2048315'},
     {name:'BJ\'s',city:'Chesterfield',addr:'45101 Towne Center Blvd, Chesterfield, MI 48047',lat:42.6315,lon:-82.8444,reg:null,prem:null,src:'https://www.bjs.com/cl/chesterfield/0385',dir:'https://www.google.com/maps/dir/?api=1&destination=BJ%27s%2C%2045101%20Towne%20Center%20Blvd%2C%20Chesterfield%2C%20MI%2048047',note:'Price shows in the BJ\'s app, not on its website. Gas hours Mon to Sat 6:30 am to 10 pm, Sun 6:30 am to 9 pm.'}
   ]
 };
 var MONEY_NEWS={
-  checked:'Jan 1, 7:50 AM', /* newest check of any part of this section */
+  checked:'Jan 1, 11:50 AM', /* newest check of any part of this section */
   deals:{
     hd:{name:'Home Depot',src:'Online prices checked Jan 1, 7:50 AM.',items:[
       {t:'Glacier Bay 36 in. x 26 in. Medicine Cabinet with Mirror',now:137.70,was:275.40,url:'https://www.homedepot.com/p/Glacier-Bay-36-in-W-x-26-in-H-Rectangular-Medicine-Cabinet-with-Mirror-SP4585/202588214',note:'Clearance. Kevin can hang it.',pick:1},
@@ -2042,7 +2042,7 @@ var MONEY_NEWS={
     {store:'Menards',t:'Amerelle Toggle Duplex Wallplate, 6-Pack',now:0.50,was:3.36,url:'https://www.menards.com/main/search.html?search=Amerelle+Toggle+Duplex+Wallplate',note:'While supplies last, Chesterfield store (Menards app). Opens a Menards search.'},
     {store:"Lowe's",t:'Holiday Living 100-Count Warm White LED String Lights',now:3.25,was:12.98,url:'https://www.lowes.com/pd/Holiday-Living-HL-SL-100CT-WARM-WHITE/5018669419',note:'Clearance. Stock up for next year.'}
   ],
-  gas:{mi:'3.37',metro:'3.38',week:'3.52',year:'2.75',src:'https://gasprices.aaa.com/?state=MI'},
+  gas:{mi:'3.35',metro:'3.36',week:'3.50',year:'2.73',src:'https://gasprices.aaa.com/?state=MI'},
   tips:[
     {t:'Meijer mPerks is free and can take up to $1 off a gallon at Meijer.',url:'https://www.meijer.com/mperks'},
     {t:'DTE gas heat? You can get rebates on a home energy check-up.',url:'https://www.dteenergy.com/us/en/residential/save-money-energy/get-started-with/home-energy-check-up.html'},
