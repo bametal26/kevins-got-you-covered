@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -670,6 +670,11 @@ details.qa.need{border-color:#e8b800}
 .job-kind{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px}.job-kind legend{font-weight:800;margin-bottom:4px}.job-kind label{display:flex;gap:10px;align-items:center;font-weight:800;border:2px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--field);cursor:pointer;flex:1 1 auto}.job-kind label:has(input:checked){border-color:var(--red);background:var(--red);color:#fff}.job-kind input[type=radio]{width:22px;height:22px;min-height:0;min-width:0;padding:0;margin:0;flex:0 0 auto;accent-color:#fff}
 .qa-empty{color:var(--muted)}
 
+@media(max-width:760px){.ask-top{flex-direction:column;align-items:stretch;gap:0}
+html body figure.talk:not(.inline){float:none!important;display:flex!important;flex-direction:row-reverse;align-items:center;gap:14px;width:auto!important;max-width:none!important;margin:14px 0 18px!important}
+html body figure.talk:not(.inline) img{width:110px!important;flex:none}
+html body figure.talk:not(.inline) .bubble{position:relative!important;right:auto!important;left:auto!important;top:auto!important;bottom:auto!important;flex:1 1 auto;min-width:0!important;max-width:none!important;min-height:3.4em;display:flex;flex-direction:column;justify-content:center;font-size:15px;transform-origin:100% 50%}
+html body figure.talk:not(.inline) .bubble::after{right:-12px;left:auto;bottom:auto;top:calc(50% - 8px);transform:rotate(-45deg)}}
 </style>
 <script>try{
 document.documentElement.classList.add("js")
@@ -1844,7 +1849,7 @@ if(v&&KEVIN_CLIPS.length){
   const pick=()=>{if(N<2)return 0;let n;do{n=Math.floor(Math.random()*N)}while(n===i);return n};
   const go=()=>{if(inView)v.play().catch(()=>{})};
   const load=n=>{i=n;v.src=KEVIN_CLIPS[i].src;cap.textContent=KEVIN_CLIPS[i].cap||"Kevin's Got You Covered";go()};
-  v.hidden=false;v.preload='auto';v.muted=true;v.controls=false;for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster-v2.jpg';poster.hidden=true;
+  v.hidden=false;v.preload='none';v.muted=true;v.controls=false;for(const x of document.querySelectorAll('#kvid .kv-rays,#kvid .kv-spark'))x.hidden=true;v.poster='photos/kevin-video-poster-v2.jpg';poster.hidden=true;
   v.addEventListener('ended',()=>load(pick()));
   v.addEventListener('pause',()=>{if(inView&&!v.ended)setTimeout(go,300)});
   v.addEventListener('error',()=>{if(N>1)load(pick());else{v.hidden=true;poster.hidden=false}});
@@ -1853,7 +1858,9 @@ if(v&&KEVIN_CLIPS.length){
   for(const e of ['touchstart','click','scroll'])addEventListener(e,kick,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(!inView)v.pause();else go()},{threshold:.3}).observe(v);
-  load(pick());
+  /* start the clips once the page has finished loading, so text and buttons show first */
+  const start=()=>setTimeout(()=>load(pick()),600);
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 }
 }
 
@@ -2120,7 +2127,7 @@ q.addEventListener('input',f);document.querySelectorAll('.pm-kinds button').forE
 })();
 </script>
 <script>try{(function(){const ta=document.querySelector('#ask-form textarea[name=q]'),box=document.getElementById('kqa');if(!ta||!box)return;let st=0;
-function go(){if(st)return;st=1;const sc=document.createElement('script');sc.src='/quick-answers.js?v=2026-12-31b';sc.onload=()=>{st=2;window.KQA_init&&window.KQA_init(ta,box)};sc.onerror=()=>{st=0};document.head.appendChild(sc)}
+function go(){if(st)return;st=1;const sc=document.createElement('script');sc.src='/quick-answers.js?v=2026-12-31c';sc.onload=()=>{st=2;window.KQA_init&&window.KQA_init(ta,box)};sc.onerror=()=>{st=0};document.head.appendChild(sc)}
 ta.addEventListener('focus',go);ta.addEventListener('input',go)})()}catch(err){console.warn("Quick answers skipped:",err)}</script>
 <script>try{(function(){const f=document.getElementById('rv-form');if(!f)return;
 /* PASTE KEVIN'S GOOGLE REVIEW LINK HERE once his Business Profile is verified (Google Business Profile > Ask for reviews > copy link). Leave '' until then. */

@@ -2,7 +2,7 @@
    Rules: no prices, never says Kevin pulls permits, no code numbers,
    anything electrical, gas, structural, roof-height or risky -> licensed pro.
    Fields: t topic, q question, alt other ways people ask it, a answer, pro = points to a licensed pro. */
-window.KQA_VERSION='2026-12-31b';
+window.KQA_VERSION='2026-12-31c';
 window.KQA=[
 /* ---------- Windows & Doors ---------- */
 {t:'windows',q:"My door sticks or rubs at the top",alt:"door rubbing frame, door hard to close, door scraping, sagging door",a:"Tighten the hinge screws first, top hinge most. If a screw just spins, swap one for a 3 in. screw so it bites the framing. That pulls the door back up. Only plane the door if that doesn't fix it, and paint the bare edge after."},
@@ -87,6 +87,8 @@ window.KQA=[
 {t:'contractors',q:"Do I need a licensed contractor",alt:"licensed or handyman, do I need a license, handyman vs contractor",a:"In Michigan, jobs over $600 total generally need a licensed builder, and electrical, plumbing and HVAC need their own trade license. Small repairs and installs under that are handyman work. Kevin will tell you straight which one your job is."},
 {t:'contractors',q:"How much does it cost to have Kevin do a job",alt:"Kevin price, how much do you charge, quote, estimate, hourly rate",a:"Kevin quotes each job after he sees it, so call or text him with a photo and he'll give you a straight answer. You can buy your own materials to save money. Check our Real cost page to see what parts run."},
 {t:'contractors',q:"Can Kevin come today or this weekend",alt:"are you available, can you come, schedule Kevin, how soon",a:"Call or text Kevin and he'll tell you when he can get there. Sending a photo of the problem first helps him bring the right stuff."},
+{t:'paint-drywall',q:"How do I fix damaged trim or baseboard",alt:"dog chewed trim, chewed baseboard, dented door casing, cracked trim, scratched molding",a:"Small dents and chew marks fill with wood filler. Sand it smooth, prime, and paint. If a piece is chewed up bad or split, pull it and cut a new piece to match, it's cheaper than you'd think. Take a piece of the old one to the store so the profile matches."},
+{t:'contractors',q:"Can you recommend a plumber or electrician",alt:"best plumber, find an electrician, recommend a roofer, who do you trust, licensed pro near me",a:"Kevin lists pros he trusts on the About page, and approved Local Pros answer right here on Ask a Pro with a badge. Whoever you call, check their license on Michigan's LARA site and ask for proof of insurance."},
 /* ---------- Other common ---------- */
 {t:'other',q:"How do I winterize my house",alt:"get ready for winter, winter prep, winterizing checklist",a:"Unhook hoses and shut outside faucets, clean gutters, seal drafts around doors and windows, change the furnace filter, test smoke and CO detectors, and have salt and a shovel ready. Small stuff now saves big bills in January."},
 {t:'other',q:"How do I fix a loose stair railing",alt:"wobbly handrail, stair railing loose, banister shaky",a:"Find what's loose. Bracket screws can go into new holes or longer screws into the stud. A wobbly newel post at the bottom often needs a lag bolt. Fix it soon, people trust railings with their whole weight."},
@@ -132,8 +134,12 @@ function startModel(onReady){if(worker||failed||!okDevice())return;
 async function smartScores(text){const r=await embed([text]);const q=r.data,D=384,best=new Array(QA.length).fill(-1);
   for(let v=0;v<libOwner.length;v++){let s=0;const o=v*D;for(let d=0;d<D;d++)s+=q[d]*lib[o+d];const i=libOwner[v];if(s>best[i])best[i]=s}return best}
 /* ---------- picking ---------- */
-function pickKw(text){const sc=kwScores(text).map((x,i)=>({i,s:x.s,hit:x.hit})).filter(x=>(x.hit>=2&&x.s>=1.6)||x.s>=2.6).sort((a,b)=>b.s-a.s);if(!sc.length)return[];const top=sc[0].s;return sc.filter(x=>x.s>=top*.7).slice(0,3).map(x=>x.i)}
-function pickSmart(text,best){const kw=kwScores(text);const sc=best.map((s,i)=>({i,s:s+Math.min(.06,kw[i].s*.01)})).sort((a,b)=>b.s-a.s);const top=sc[0];if(!top||top.s<.5)return[];return sc.filter(x=>x.s>=Math.max(.5,top.s-.07)).slice(0,3).map(x=>x.i)}
+function pickKw(text){return addCost(text,pickKw0(text))}
+function pickKw0(text){const sc=kwScores(text).map((x,i)=>({i,s:x.s,hit:x.hit})).filter(x=>(x.hit>=2&&x.s>=1.6)||x.s>=2.6).sort((a,b)=>b.s-a.s);if(!sc.length)return[];const top=sc[0].s;return sc.filter(x=>x.s>=top*.7).slice(0,3).map(x=>x.i)}
+
+const COST=QA.findIndex(e=>/cost to have Kevin/.test(e.q)),PRICEQ=/\b(how much|charge|cost|price|quote|estimate|rates?)\b/i;
+function addCost(text,ids){if(COST>=0&&PRICEQ.test(text)&&!ids.includes(COST)){ids=ids.slice(0,2);ids.push(COST)}return ids}
+function pickSmart(text,best){const kw=kwScores(text);const sc=best.map((s,i)=>({i,s:s+Math.min(.06,kw[i].s*.01)})).sort((a,b)=>b.s-a.s);const top=sc[0];if(!top||top.s<.5)return addCost(text,[]);return addCost(text,sc.filter(x=>x.s>=Math.max(.5,top.s-.05)).slice(0,3).map(x=>x.i))}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 window.KQA_init=function(ta,box){if(ta.dataset.kqa)return;ta.dataset.kqa='1';let timer=0,last='',seq=0;
   const smsBody=q=>encodeURIComponent('Hi Kevin, I found you on your website. My question: '+q.slice(0,300));

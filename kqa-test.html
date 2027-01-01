@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>kqa test</title><pre id="o">loading</pre>
-<script src="/quick-answers.js?v=t3"></script>
-<script>
-const Q=window.KQA,T=window.KQA_test,o=document.getElementById('o');
-const tests=["there's water dripping from my ceiling","how much would you charge to fix my fence","what's the weather tomorrow","the light switch sparks when i flip it","my dog chewed up the trim on my door","wind blows under my front door in winter","my shower caulk is black and gross","can you come out saturday","the floor in my kitchen is lifting up","gate scrapes the ground when I open it","hot water tank is leaking","i want to put shelves in my garage","who is the best plumber","my house smells like rotten eggs","paint is coming off my bathroom ceiling","how do i get a permit for a shed","is it ok to take out the wall between kitchen and living room","need a ride to the airport","spot on ceiling turned brown","my sink drains really slow"];
-T.start(async()=>{const st=window.KQA_STATS;let s='stats '+JSON.stringify(st)+'\n';for(const t of tests){const t0=performance.now();const b=await T.smartScores(t);const ms=Math.round(performance.now()-t0);const top=b.map((v,i)=>[v,i]).sort((a,c)=>c[0]-a[0]).slice(0,3);const pick=T.pickSmart(t,b);s+=`\n${t} [${ms}ms]\n  pick: ${pick.map(i=>Q[i].q).join(' | ')||'(none)'}\n  top: ${top.map(x=>x[0].toFixed(2)+' '+Q[x[1]].q).join(' | ')}`}o.textContent=s});
-</script>
