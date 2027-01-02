@@ -118,8 +118,7 @@ p{margin:0}
 .sub{margin-top:10px;color:var(--muted);max-width:42em}
 .band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
-.skip{position:absolute;left:-999px;top:0;background:#ffd84d;color:#1c1c1c;padding:10px 14px;z-index:20}
-.skip:focus{left:8px}
+.skip{position:absolute;left:-999px;top:0;background:#ffd84d;color:#1c1c1c;padding:10px 14px;z-index:40;font-weight:800;border-radius:10px;text-decoration:none}.skip:focus{left:8px;top:8px}
 nav{position:sticky;top:0;z-index:10;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none}
 .logo svg{width:34px;height:34px;flex:none}
@@ -131,7 +130,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .btn.solid{background:#fff;color:var(--red);border-color:#fff}
 .btn.red{background:var(--red);color:#fff;border-color:var(--red)}
 .btn.yellow{background:#ffd84d;color:#1c1c1c;border-color:#ffd84d}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role=tab]:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible{outline:3px solid #ffd84d;outline-offset:3px;box-shadow:0 0 0 3px #1c1c1c}
 .hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,66px)}
 .hero .tag{font-size:clamp(20px,2.4vw,26px);font-weight:800;margin-top:10px;color:#ffd84d}
@@ -686,7 +685,7 @@ document.documentElement.classList.add("js")
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to main content</a>
 
 <nav aria-label="Main" class="top">
   <div class="navl"><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
